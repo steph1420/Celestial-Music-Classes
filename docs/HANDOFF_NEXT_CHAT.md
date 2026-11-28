@@ -88,6 +88,24 @@ T01 is integrated inside `prototype/class-register.html`; open the existing app 
 - Test all interactions and obtain explicit user approval before locking.
 - Tracker: `docs/BUILD_TRACKER.md`; screen list: `docs/UX_BASELINE.md`.
 
+## 6A. Navigation stability baseline — 28 November 2026
+
+All teacher-facing pages must retain the same drawer, in this order:
+1. Today
+2. Class Register
+3. My Students
+4. History
+5. Account & Preferences
+
+Canonical destinations:
+- Today: main teacher app at `index.html?view=today`
+- Class Register: main teacher app at `index.html?view=register`
+- My Students: `student-directory.html` (T05 v1.2)
+- History: `history.html` (History v1.2)
+- Student Profile: `student-profile.html?studentId=...` (T06 v2)
+
+The GitHub Pages entry point now opens the actual teacher app / Class Register, not T05. Do not reintroduce the prior root redirect from My Students to the site root. Keep the route helper consistent on all pages. A local preview must contain all four top-level HTML files in one folder; do not distribute a single isolated page as if the entire app were included. The site build and JavaScript/navigation contract checks passed in Actions run 46168293794.
+
 ## 7. Overall plan and architecture
 
 - V1 product scope is frozen.
