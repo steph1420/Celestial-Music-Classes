@@ -139,7 +139,7 @@ The application should be responsive and mobile-first. An installable/offline PW
 
 ### Existing prototype technology
 
-The existing application baseline is `prototype/music-school-pwa-preview.html`. New screen work must be added inside this app's existing shell, navigation, page routing and shared data model. Do not create a separate mini-app or duplicate application shell for each screen. The screen-specific HTML files remain references for approved interaction details where applicable; integrate them into the main application without redesigning locked behaviour.
+The existing teacher application shell is `prototype/class-register.html`. It is the compact Celestial teacher app shown in the approved Class Register experience: its header, drawer, theme, register and local state are the base to extend. New teacher screens must be added to this app rather than substituted with a different administrator dashboard shell. Reuse actual shared data available in the app; do not invent timetable/session data that does not exist. Keep screen-specific approved prototypes as interaction references where needed, without redesigning locked behaviour.
 
 ## 7. UX principles and locked screens
 
