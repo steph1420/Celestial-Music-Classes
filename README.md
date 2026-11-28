@@ -17,7 +17,8 @@ Celestial is a mobile-first music-school management application for teachers and
 - **Teacher Student Directory v1.1: superseded review refinement.**
 - **Teacher Student Profile v2: approved and locked.**
 - **T09 Lesson Detail / Edit: approved and locked.**
-- **T01 Home / Today: under review, integrated into the existing application shell.**
+- **T01 Home / Today: under review, integrated into the existing teacher application.**
+- **Teacher navigation:** unified across Today, Class Register, My Students, History and Account & Preferences.
 - Production implementation, backend sync, authentication and deployment: not yet authorised/completed.
 
 ## Start here
@@ -31,6 +32,8 @@ Celestial is a mobile-first music-school management application for teachers and
 7. [UX baseline](docs/UX_BASELINE.md) — teacher/admin screen inventory and workflow rules.
 
 ## Existing application and interactive prototypes
+
+The GitHub Pages entry point is the actual teacher app (Class Register). My Students, History and Student Profile are available through the same five-item teacher drawer. For local/offline preview, keep `index.html`, `student-directory.html`, `history.html` and `student-profile.html` together in one folder.
 
 - [Celestial teacher app with T01 Home / Today integrated](prototype/class-register.html)
 
