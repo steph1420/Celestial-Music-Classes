@@ -24,7 +24,7 @@ Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress ·
 
 | ID | Screen / flow | Status | Current decision / next action |
 |---|---|---|---|
-| T01 | Home / Today | 🟡 | Added to `prototype/class-register.html`, preserving the exact Celestial teacher shell and drawer; summarises the existing register data (no timetable model exists yet) |
+| T01 | Home / Today | 🟡 | Added to `prototype/class-register.html`; route is available from the same five-tab teacher drawer on all teacher pages. Summarises existing register data; no timetable model exists yet |
 | T02 | Record lesson — context | 🔄 | Original multi-screen concept streamlined into Class Register. Reconcile remaining context selection during UX review; do not reintroduce unnecessary steps |
 | T03 | Lesson capture / Class Register | 🔒 | Class Register v1.3 approved and locked |
 | T03a | Lesson Notes pop-up | 🔒 | Existing pop-up design approved; preserve it exactly unless user asks to change it |
@@ -113,7 +113,7 @@ Notes:
 - ⏸ Group session activation in V1.
 - ⏸ Guardian requirements for minors.
 
-## 6. Next actions
+## 6. Navigation stability checkpoint (28 November 2026)\n\n- All teacher pages now use the same drawer order: Today, Class Register, My Students, History, Account & Preferences.\n- Canonical routes: Today and Class Register are views inside the main teacher app; My Students, History and Student Profile use their matching approved pages.\n- GitHub Pages entry point now opens the actual teacher app/Class Register, not the Student Directory.\n- Automated JavaScript syntax and navigation-contract checks passed in GitHub Actions run `46168293794`.\n- Local preview must be distributed as a complete same-folder package; opening a single isolated HTML file cannot provide all cross-screen links.\n\n## 7. Next actions
 
 1. Review and refine T01 Home / Today inside `prototype/class-register.html`; preserve its compact header, dark theme, drawer and existing register workflow. Do not substitute another app shell. Lock only after explicit user approval.
 2. Reconcile T02, T04 and T10 against the approved daily workflows.
