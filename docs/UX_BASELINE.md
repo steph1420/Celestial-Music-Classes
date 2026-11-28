@@ -6,7 +6,7 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 
 | ID | UX v1.0 screen | Current status / treatment |
 |---|---|---|
-| T01 | Home / Today | Interactive prototype created; awaiting review and approval. Prototype: `prototype/teacher-home-today-t01.html` |
+| T01 | Home / Today | Integrated into the existing Celestial application shell at `prototype/music-school-pwa-preview.html`; uses shared navigation, page routing and existing schedule data. Awaiting review. |
 | T02 | Record lesson — context | Streamlined into the approved Class Register context; review if any separate step remains useful |
 | T03 | Lesson record editor | Implemented as the approved Class Register + integrated Lesson Notes pop-up |
 | T04 | Save result / session detail | To reconcile; avoid duplicate confirmation screens if status can be shown in the current workflow |
@@ -60,9 +60,9 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 - Class Register v1.3: `prototype/class-register.html`
 - History v1.2: `prototype/history-v1.2.html`
 - T09 Lesson Detail / Edit: `prototype/teacher-lesson-detail-t09.html` (approved and locked)
-- T01 Home / Today: `prototype/teacher-home-today-t01.html` (prototype under review)
+- Existing Celestial application with T01 Home / Today integrated: `prototype/music-school-pwa-preview.html` (T01 under review)
 - Lesson Notes pop-up: integrated into the Class Register; do not redesign.
 
 ## Locked Teacher Student Directory and Profile
 
-T05 Student Directory v1.2 is approved and locked: `prototype/teacher-student-directory-v1.2.html`; specification: `docs/locked-student-directory-v1.2.md`. T06 Student Profile v2 is approved and locked: `prototype/teacher-student-profile-v2.html`; specification: `docs/locked-student-profile-v2.md`. T09 Lesson Detail / Edit is approved and locked. The next teacher screen is T01 Home / Today.
+T05 Student Directory v1.2 is approved and locked: `prototype/teacher-student-directory-v1.2.html`; specification: `docs/locked-student-directory-v1.2.md`. T06 Student Profile v2 is approved and locked: `prototype/teacher-student-profile-v2.html`; specification: `docs/locked-student-profile-v2.md`. T09 Lesson Detail / Edit is approved and locked. The next teacher screen under review is T01 Home / Today, integrated into the existing application shell.
