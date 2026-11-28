@@ -148,3 +148,12 @@ This file records approved decisions and constraints. New decisions should be ap
 - Prototype: `prototype/teacher-lesson-detail-t09.html`; specification: `docs/locked-lesson-detail-t09.md`.
 - Prototype data is illustrative. Final record-level edit permissions and server persistence remain backend-enforced and are not granted by the UI.
 - Next teacher screen: T01 Home / Today.
+
+
+## Existing application shell — required integration baseline (28 November 2026)
+- The user clarified that new screens must be built on top of the existing Celestial application, not delivered as separate standalone mini-apps.
+- The existing application foundation is preserved at `prototype/music-school-pwa-preview.html`.
+- New screens must extend its existing `.app-shell`, sidebar/navigation, page routing, shared styles and existing data model wherever applicable.
+- Do not duplicate the application shell, create new top-level navigation systems or invent disconnected datasets when the existing app already has the relevant data.
+- T01 Home / Today is integrated into the existing app as the `today` page and uses the existing `data.sessions` schedule data. Its class actions route into the existing Attendance page.
+- This is a prototyping/integration rule; it does not authorise production deployment or backend implementation.
