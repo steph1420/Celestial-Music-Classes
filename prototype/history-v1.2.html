@@ -110,8 +110,7 @@ const KEY='celestial-register-v2';const initial={theme:'light',teacher:'Stephen 
 }
 function go(p){
   if(p==='today'||p==='register'||p==='students'){toggleMenu(false);openAppPage(p);return}
-  if(p==='history'){toggleMenu(false);setActiveNav('history');return}
-  if(p!=='preferences')return;
+  if(p!=='history'&&p!=='preferences')return;
   if(page!==p){navStack.push(p);page=p}
   toggleMenu(false);selected.clear();selectMode=false;renderPage()
  }let historyMode='date',historyQuery='',historyDate='',selectedHistoryStudent='',studentHistoryFilter='present';
