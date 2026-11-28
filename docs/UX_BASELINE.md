@@ -6,7 +6,7 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 
 | ID | UX v1.0 screen | Current status / treatment |
 |---|---|---|
-| T01 | Home / Today | Pending |
+| T01 | Home / Today | Interactive prototype created; awaiting review and approval. Prototype: `prototype/teacher-home-today-t01.html` |
 | T02 | Record lesson — context | Streamlined into the approved Class Register context; review if any separate step remains useful |
 | T03 | Lesson record editor | Implemented as the approved Class Register + integrated Lesson Notes pop-up |
 | T04 | Save result / session detail | To reconcile; avoid duplicate confirmation screens if status can be shown in the current workflow |
@@ -14,7 +14,7 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 | T06 | Student profile — teacher view | v2 approved and locked; conditional guardian information, one Edit profile form and shared Additional Notes. See `docs/locked-student-profile-v2.md` |
 | T07 | History — by date | Combined into approved History screen, default mode |
 | T08 | History — by student | Combined into approved History screen, select a student then inspect that student's timeline |
-| T09 | Lesson detail/edit | Next screen to design; reuse established detail/pop-up pattern. Confirm fields, edit permissions and correction history without changing locked Lesson Notes or History. |
+| T09 | Lesson detail/edit | Approved and locked. Lesson-only detail/edit for Topic Covered, Homework and Remarks; lesson change history; no attendance controls. See `docs/locked-lesson-detail-t09.md`. |
 | T10 | Profile & preferences | Pending |
 
 ## Administrator workspace — 17 screens
@@ -59,8 +59,10 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 
 - Class Register v1.3: `prototype/class-register.html`
 - History v1.2: `prototype/history-v1.2.html`
+- T09 Lesson Detail / Edit: `prototype/teacher-lesson-detail-t09.html` (approved and locked)
+- T01 Home / Today: `prototype/teacher-home-today-t01.html` (prototype under review)
 - Lesson Notes pop-up: integrated into the Class Register; do not redesign.
 
 ## Locked Teacher Student Directory and Profile
 
-T05 Student Directory v1.2 is approved and locked: `prototype/teacher-student-directory-v1.2.html`; specification: `docs/locked-student-directory-v1.2.md`. T06 Student Profile v2 is approved and locked: `prototype/teacher-student-profile-v2.html`; specification: `docs/locked-student-profile-v2.md`. The next teacher screen is T09 Lesson Detail / Edit.
+T05 Student Directory v1.2 is approved and locked: `prototype/teacher-student-directory-v1.2.html`; specification: `docs/locked-student-directory-v1.2.md`. T06 Student Profile v2 is approved and locked: `prototype/teacher-student-profile-v2.html`; specification: `docs/locked-student-profile-v2.md`. T09 Lesson Detail / Edit is approved and locked. The next teacher screen is T01 Home / Today.
