@@ -2,7 +2,7 @@
 
 **Last updated:** 28 November 2026  
 **Current phase:** UX design + interactive prototype approval  
-**Next item:** T09 — Lesson Detail / Edit
+**Next item:** T01 — Home / Today
 
 Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress · ⬜ not started · ⏸ blocked by policy/decision
 
@@ -15,7 +15,7 @@ Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress ·
 | 2 | Continuity architecture | ✅ | Effective dating, successor enrolments, traceability |
 | 3 | Technical blueprint v1.1 | ✅ | Approved with conditions; open gates remain |
 | 4 | Complete application UX | 🟡 | Screen-by-screen refinement; earlier UX v1.0 is a baseline, not final screen approval |
-| 4.5 | Interactive prototypes and user approval | 🟡 | Register, Notes, History and Student Directory approved |
+| 4.5 | Interactive prototypes and user approval | 🟡 | Register, Notes, History, Student Directory/Profile and T09 approved |
 | 5 | Application foundation/design system | ⬜ | Wait for UX sign-off |
 | 6 | Feature implementation | ⬜ | Production code not yet authorised |
 | 7 | Testing, sync and deployment | ⬜ | Backend/auth/PWA decisions and implementation pending |
@@ -24,7 +24,7 @@ Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress ·
 
 | ID | Screen / flow | Status | Current decision / next action |
 |---|---|---|---|
-| T01 | Home / Today | ⬜ | Design after core daily workflows; keep operational, not an analytics dashboard |
+| T01 | Home / Today | 🟡 | Interactive prototype created; review daily schedule, next-class card, summary and quick navigation |
 | T02 | Record lesson — context | 🔄 | Original multi-screen concept streamlined into Class Register. Reconcile remaining context selection during UX review; do not reintroduce unnecessary steps |
 | T03 | Lesson capture / Class Register | 🔒 | Class Register v1.3 approved and locked |
 | T03a | Lesson Notes pop-up | 🔒 | Existing pop-up design approved; preserve it exactly unless user asks to change it |
@@ -33,7 +33,7 @@ Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress ·
 | T06 | Student Profile — teacher view | 🔒 | v2 approved and locked; conditional guardians, unified editing and shared Additional Notes. See `docs/locked-student-profile-v2.md` |
 | T07 | History — by date | 🔒 | Combined History screen v1.2; default view |
 | T08 | History — by student | 🔒 | Combined History screen v1.2; select a student, then show that student's dates; Present default, All records switch |
-| T09 | Lesson detail / edit | 🔄 | Detail pop-up pattern established; editing permissions/history behaviour to be confirmed in context |
+| T09 | Lesson detail / edit | 🔒 | Approved and locked; lesson-only detail/edit, lesson change history, no attendance controls. See `docs/locked-lesson-detail-t09.md` |
 | T10 | Profile & preferences | ⬜ | Basic identity/preferences/sign-out; avoid duplicating admin teacher management |
 
 Notes:
@@ -71,6 +71,9 @@ Notes:
 | Class Register prototype | `prototype/class-register.html` | 🔒 v1.3 approved |
 | Class Register specification | `docs/locked-class-register.md` | 🔒 |
 | History prototype | `prototype/history-v1.2.html` | 🔒 v1.2 approved and committed |
+| T09 Lesson Detail / Edit | `prototype/teacher-lesson-detail-t09.html` | 🔒 Approved and locked |
+| T09 locked specification | `docs/locked-lesson-detail-t09.md` | 🔒 Approved and committed |
+| T01 Home / Today | `prototype/teacher-home-today-t01.html` | 🟡 Interactive prototype; awaiting review |
 | Teacher Student Directory prototype | `prototype/teacher-student-directory-v1.html` | 🔒 v1 approved and committed |
 | Teacher Student Directory v1.1 | `prototype/teacher-student-directory-v1.1.html` | ⏸ Superseded by v1.2 |
 | Teacher Student Directory v1.2 | `prototype/teacher-student-directory-v1.2.html` | 🔒 Approved and locked |
@@ -112,8 +115,6 @@ Notes:
 
 ## 6. Next actions
 
-1. Design T09 Lesson Detail / Edit using the established detail/pop-up pattern. Preserve the locked Class Register Lesson Notes pop-up and History screen.
-2. Confirm which fields are visible, which can be edited, who can edit them and how corrections appear in history.
-3. Build and test the T09 interactive prototype; lock only after explicit user approval.
-4. Reconcile T01, T02, T04 and T10 against the approved daily workflows.
-5. Complete remaining teacher and administrator UX before production implementation is considered.
+1. Review and refine the T01 Home / Today interactive prototype; lock only after explicit user approval.
+2. Reconcile T02, T04 and T10 against the approved daily workflows.
+3. Complete remaining teacher and administrator UX before production implementation is considered.
