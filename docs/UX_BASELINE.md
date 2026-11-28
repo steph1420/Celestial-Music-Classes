@@ -6,7 +6,7 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 
 | ID | UX v1.0 screen | Current status / treatment |
 |---|---|---|
-| T01 | Home / Today | Integrated into the existing Celestial application shell at `prototype/music-school-pwa-preview.html`; uses shared navigation, page routing and existing schedule data. Awaiting review. |
+| T01 | Home / Today | Integrated into the exact existing Celestial teacher app at `prototype/class-register.html`; reuses the existing header, drawer, theme and register data. No timetable model exists yet. Awaiting review. |
 | T02 | Record lesson — context | Streamlined into the approved Class Register context; review if any separate step remains useful |
 | T03 | Lesson record editor | Implemented as the approved Class Register + integrated Lesson Notes pop-up |
 | T04 | Save result / session detail | To reconcile; avoid duplicate confirmation screens if status can be shown in the current workflow |
@@ -60,7 +60,7 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 - Class Register v1.3: `prototype/class-register.html`
 - History v1.2: `prototype/history-v1.2.html`
 - T09 Lesson Detail / Edit: `prototype/teacher-lesson-detail-t09.html` (approved and locked)
-- Existing Celestial application with T01 Home / Today integrated: `prototype/music-school-pwa-preview.html` (T01 under review)
+- Existing Celestial teacher app with T01 Home / Today integrated: `prototype/class-register.html` (T01 under review)
 - Lesson Notes pop-up: integrated into the Class Register; do not redesign.
 
 ## Locked Teacher Student Directory and Profile
