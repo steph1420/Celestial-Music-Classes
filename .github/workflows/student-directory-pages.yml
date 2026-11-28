@@ -60,7 +60,7 @@ jobs:
               print('JavaScript syntax OK:', name)
           directory = Path('prototype/teacher-student-directory-v1.2.html').read_text()
           profile = Path('prototype/teacher-student-profile-v2.html').read_text()
-          required_directory = ['function openFullProfile', "onclick=\"openFullProfile(this.dataset.id)\"", 'student-profile.html?studentId=']
+          required_directory = ['function openFullProfile', "onclick=\"openFullProfile(this.dataset.id)\"", 'student-profile.html', "target.searchParams.set('studentId',studentId)"]
           assert all(token in directory for token in required_directory), 'T05 direct profile navigation is incomplete'
           assert 'function showStudent(id)' not in directory, 'T05 quick overview function must be removed'
           assert 'Student overview' not in directory, 'T05 quick overview must be removed'
