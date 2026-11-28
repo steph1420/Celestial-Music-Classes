@@ -282,4 +282,4 @@ A static diagram is not a substitute for the interactive prototype requested by 
 
 ## 12. Project continuation
 
-The immediate next UX task is **T09 — Lesson Detail / Edit**. Use the established detail/pop-up pattern. Clarify the full detail shown when opening a lesson from History, permitted edits, correction behaviour and audit visibility. Preserve the locked Class Register, Lesson Notes pop-up, History, T05 Student Directory v1.2 and T06 Student Profile v2. Build an interactive prototype and obtain explicit approval before locking.
+T09 Lesson Detail / Edit is approved and locked at `prototype/teacher-lesson-detail-t09.html`, with its specification in `docs/locked-lesson-detail-t09.md`. The immediate next UX task is **T01 — Home / Today**. Keep it operational and action-oriented: show the day's classes, the next relevant class, a compact daily summary and quick access to the teacher's core screens. Do not turn it into an analytics dashboard. Preserve all previously locked screens. Build and test the interactive prototype, then obtain explicit approval before locking.
