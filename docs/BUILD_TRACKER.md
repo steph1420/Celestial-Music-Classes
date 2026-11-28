@@ -24,7 +24,7 @@ Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress ·
 
 | ID | Screen / flow | Status | Current decision / next action |
 |---|---|---|---|
-| T01 | Home / Today | 🟡 | Interactive prototype created; review daily schedule, next-class card, summary and quick navigation |
+| T01 | Home / Today | 🟡 | Added as a page inside the existing app shell; reuses shared navigation, routing and `data.sessions`. Review schedule and quick actions |
 | T02 | Record lesson — context | 🔄 | Original multi-screen concept streamlined into Class Register. Reconcile remaining context selection during UX review; do not reintroduce unnecessary steps |
 | T03 | Lesson capture / Class Register | 🔒 | Class Register v1.3 approved and locked |
 | T03a | Lesson Notes pop-up | 🔒 | Existing pop-up design approved; preserve it exactly unless user asks to change it |
@@ -73,7 +73,7 @@ Notes:
 | History prototype | `prototype/history-v1.2.html` | 🔒 v1.2 approved and committed |
 | T09 Lesson Detail / Edit | `prototype/teacher-lesson-detail-t09.html` | 🔒 Approved and locked |
 | T09 locked specification | `docs/locked-lesson-detail-t09.md` | 🔒 Approved and committed |
-| T01 Home / Today | `prototype/teacher-home-today-t01.html` | 🟡 Interactive prototype; awaiting review |
+| Existing application + T01 Home / Today | `prototype/music-school-pwa-preview.html` | 🟡 T01 integrated into the original app shell; awaiting review |
 | Teacher Student Directory prototype | `prototype/teacher-student-directory-v1.html` | 🔒 v1 approved and committed |
 | Teacher Student Directory v1.1 | `prototype/teacher-student-directory-v1.1.html` | ⏸ Superseded by v1.2 |
 | Teacher Student Directory v1.2 | `prototype/teacher-student-directory-v1.2.html` | 🔒 Approved and locked |
@@ -115,6 +115,6 @@ Notes:
 
 ## 6. Next actions
 
-1. Review and refine the T01 Home / Today interactive prototype; lock only after explicit user approval.
+1. Review and refine T01 Home / Today inside `prototype/music-school-pwa-preview.html`; continue extending this app shell, navigation, routing and shared data model rather than creating standalone screen files. Lock only after explicit user approval.
 2. Reconcile T02, T04 and T10 against the approved daily workflows.
 3. Complete remaining teacher and administrator UX before production implementation is considered.
