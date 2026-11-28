@@ -12,6 +12,7 @@ on:
       - 'prototype/teacher-student-profile-v2.html'
       - 'prototype/class-register.html'
       - 'prototype/history-v1.2.html'
+      - 'prototype/teacher-lesson-detail-t09.html'
       - '.github/workflows/student-directory-pages.yml'
   workflow_dispatch:
 
@@ -49,6 +50,7 @@ jobs:
               'prototype/teacher-student-profile-v2.html',
               'prototype/class-register.html',
               'prototype/history-v1.2.html',
+              'prototype/teacher-lesson-detail-t09.html',
           ]:
               source = Path(name).read_text()
               script = source.split('<script>', 1)[1].split('</script>', 1)[0]
@@ -76,11 +78,19 @@ jobs:
       - name: Prepare preview site
         run: |
           mkdir -p _site/prototype
-          cp prototype/teacher-student-directory-v1.2.html _site/index.html
+          # The actual teacher app is the entry point. Today is a route inside it.
+          cp prototype/class-register.html _site/index.html
+          cp prototype/class-register.html _site/class-register.html
+          # Approved feature screens use the same Celestial navigation destinations.
           cp prototype/teacher-student-directory-v1.2.html _site/student-directory.html
           cp prototype/teacher-student-profile-v2.html _site/student-profile.html
+          cp prototype/history-v1.2.html _site/history.html
+          # Keep the source prototype paths available for direct review.
           cp prototype/class-register.html _site/prototype/class-register.html
           cp prototype/history-v1.2.html _site/prototype/history-v1.2.html
+          cp prototype/teacher-student-directory-v1.2.html _site/prototype/teacher-student-directory-v1.2.html
+          cp prototype/teacher-student-profile-v2.html _site/prototype/teacher-student-profile-v2.html
+          cp prototype/teacher-lesson-detail-t09.html _site/prototype/teacher-lesson-detail-t09.html
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
