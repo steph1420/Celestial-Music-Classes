@@ -136,3 +136,15 @@ This file records approved decisions and constraints. New decisions should be ap
 - Parent/Guardian information is controlled per child by a checkbox. When unchecked, the read-only section is omitted while existing guardian links/data are retained. When enabled, at least one guardian must be linked and each listed guardian must have a phone number; other guardian fields are optional.
 - Additional Notes is one continuous note shared with teachers assigned to the student.
 - Next teacher screen: T09 Lesson Detail / Edit. Preserve the locked Class Register Lesson Notes pop-up and History screen.
+
+
+## T09 Lesson Detail / Edit — approved and locked (28 November 2026)
+- User reviewed the interactive T09 prototype and approved it (“Looks good”).
+- The detail view shows student, subject, date, time and responsible teacher, followed by Topic Covered, Homework and Remarks.
+- Lesson details are read-only by default. A deliberate Edit lesson action opens edit mode with Save and Cancel.
+- The Change history disclosure is lesson-only and records lesson changes, timestamp and actor.
+- T09 does not show or modify attendance. A lesson note may have been captured through the attendance pop-up, but T09 remains a lesson-information editor.
+- Preserve the approved Class Register, its Lesson Notes pop-up and History v1.2 unchanged.
+- Prototype: `prototype/teacher-lesson-detail-t09.html`; specification: `docs/locked-lesson-detail-t09.md`.
+- Prototype data is illustrative. Final record-level edit permissions and server persistence remain backend-enforced and are not granted by the UI.
+- Next teacher screen: T01 Home / Today.
