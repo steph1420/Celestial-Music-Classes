@@ -170,11 +170,11 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:backgr
   <div class="menu" id="menu" onclick="if(event.target===this)toggleMenu(false)">
     <aside class="drawer">
       <div class="brand">Celestial</div>
-      <div style="font-size:10px;color:var(--muted);letter-spacing:.12em;font-weight:750;margin:24px 12px 8px">TEACHER WORKSPACE</div>
-      <button class="navitem" onclick="openReference('prototype/class-register.html')">▤ &nbsp; Class Register</button>
-      <button class="navitem active" onclick="toggleMenu(false)">♙ &nbsp; My Students</button>
-      <button class="navitem" onclick="openReference('prototype/history-v1.2.html')">◷ &nbsp; History</button>
-      <button class="navitem" onclick="showPreferences()">⚙ &nbsp; Account & Preferences</button>
+      <button class="navitem" data-nav="today" onclick="openAppPage('today')">⌂ &nbsp; Today</button>
+      <button class="navitem" data-nav="register" onclick="openAppPage('register')">▤ &nbsp; Class Register</button>
+      <button class="navitem active" data-nav="students" aria-current="page" onclick="toggleMenu(false)">♙ &nbsp; My Students</button>
+      <button class="navitem" data-nav="history" onclick="openAppPage('history')">◷ &nbsp; History</button>
+      <button class="navitem" data-nav="preferences" onclick="showPreferences()">⚙ &nbsp; Account & Preferences</button>
       <div style="font-size:10px;color:var(--muted);line-height:1.55;margin:24px 12px 0">Student records shown here are illustrative prototype data. Access to real records must be restricted by the signed-in teacher's permissions.</div>
     </aside>
   </div>
@@ -301,16 +301,21 @@ function toggleMenu(force){
   const el = document.getElementById('menu');
   if(force === false) el.classList.remove('open'); else el.classList.toggle('open');
 }
-function openReference(relativePath){
-  toggleMenu(false);
-  const root = 'https://steph1420.github.io/Celestial-Music-Classes/';
-  const target = relativePath.includes('class-register.html')
-    ? root + 'prototype/class-register.html?v=navfix-20261127'
-    : relativePath.includes('history-v1.2.html')
-      ? root + 'prototype/history-v1.2.html?v=navfix-20261127'
-      : root;
-  window.location.href = target;
+function openAppPage(page, studentId){
+ const paths={today:'index.html?view=today',register:'index.html?view=register',students:'student-directory.html',history:'history.html',profile:'student-profile.html'};
+ if(!paths[page])return;
+ let target;
+ if(location.protocol==='file:')target=new URL(paths[page],location.href);
+ else if(location.hostname==='steph1420.github.io')target=new URL(paths[page],'https://steph1420.github.io/Celestial-Music-Classes/');
+ else target=new URL(paths[page],new URL('./',location.href));
+ if(page==='profile'&&studentId)target.searchParams.set('studentId',studentId);
+ window.location.href=target.href;
 }
+function openReference(relativePath){
+ const key=relativePath.includes('class-register')?'register':relativePath.includes('history')?'history':'students';
+ openAppPage(key);
+}
+
 function showPreferences(){
   toggleMenu(false);
   const options = ['light','dark','system'].map(value =>
@@ -391,8 +396,7 @@ function clearFilters(){
 function openFullProfile(id){
   const selected=state.students.find(item=>item.id===id);
   if(!selected){toast('Student record not found.');return}
-  const url='https://steph1420.github.io/Celestial-Music-Classes/student-profile.html?studentId='+encodeURIComponent(selected.id)+'&v=profile-v2-20261128';
-  window.location.href=url;
+  openAppPage('profile',selected.id);
 }
 function addStudent(){
   const subjects = ['Piano','Vocals','Guitar'].map(value=>
