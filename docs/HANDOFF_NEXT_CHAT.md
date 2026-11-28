@@ -4,7 +4,7 @@
 **Current repository:** https://github.com/steph1420/Celestial-Music-Classes  
 **Branch:** `main`  
 **Project stage:** UX screen-by-screen prototyping and approval  
-**Current screen:** T01 Home / Today — interactive prototype under review
+**Current screen:** T01 Home / Today — integrated into the existing Celestial app; awaiting review
 
 ## 1. Immediate status
 
@@ -26,7 +26,7 @@ T05 v1 remains preserved as a historical locked baseline. The current locked ver
 - `prototype/teacher-student-directory-v1.2.html` — current locked T05 Student Directory.
 - `prototype/teacher-student-profile-v2.html` — current locked T06 Student Profile.
 - `prototype/teacher-lesson-detail-t09.html` — approved and locked T09 lesson-only detail/edit.
-- `prototype/teacher-home-today-t01.html` — T01 Home / Today prototype currently under review.
+- `prototype/music-school-pwa-preview.html` — existing Celestial application shell, with T01 Home / Today integrated as a new page.
 - `docs/locked-lesson-detail-t09.md` — T09 locked specification.
 - `docs/locked-class-register.md` — locked Class Register specification.
 - `docs/locked-lesson-notes-panel.md` — locked pop-up decision.
@@ -78,9 +78,11 @@ The user tested v1.2 and said: **“Looks perfect!”** Treat it as approved and
 
 T09 Lesson Detail / Edit is approved and locked. It shows lesson context and Topic Covered, Homework and Remarks; editing is deliberate, and its change history is lesson-only. Attendance does not appear in or change through T09. See `docs/locked-lesson-detail-t09.md`.
 
-T01 prototype: `prototype/teacher-home-today-t01.html`.
+T01 is integrated inside `prototype/music-school-pwa-preview.html`; open the existing app and select **Teaching → Today** in its sidebar.
 - Keep Home / Today operational, not an analytics dashboard.
-- Review the date control, next-class area, daily class list, compact class counts and quick access links.
+- Review the next-class area, daily class list and quick access links inside the existing shared app shell.
+- Its schedule is derived from the app's existing `data.sessions` model; class actions route into the existing Attendance module.
+- Do not create a separate app shell or duplicate navigation/data model for future screens.
 - Ensure the screen remains useful on a phone; preserve existing approved screens.
 - Test all interactions and obtain explicit user approval before locking.
 - Tracker: `docs/BUILD_TRACKER.md`; screen list: `docs/UX_BASELINE.md`.
@@ -104,7 +106,7 @@ Read `docs/PROJECT_PLAN.md`, `docs/BUILD_TRACKER.md`, `docs/ARCHITECTURE_BASELIN
 - If corrected, reconsider from scratch; do not argue.
 - Be direct and avoid unnecessary explanation or overcomplication.
 - Use all clues and prior decisions; do not ask the same question again.
-- When the user asks for a prototype, actually produce an interactive prototype.
+- When the user asks for a prototype, add it to the existing Celestial app shell and make it interactive; do not create a separate standalone mini-app.
 - Do not move to the next screen until the current one is tested and approved.
 - Do not redesign locked screens.
 - Avoid excessive gradients, glow, ornamental decoration and AI-dashboard visuals.
@@ -116,4 +118,4 @@ See `docs/OPEN_DECISIONS.md`. Especially authentication/deployment identity, tim
 
 ## 10. Handoff prompt
 
-Continue Celestial from this repository and these documents. Class Register v1.3, Lesson Notes pop-up, History v1.2, T05 Student Directory v1.2, T06 Student Profile v2 and T09 Lesson Detail / Edit are approved and locked. Continue by reviewing T01 Home / Today at `prototype/teacher-home-today-t01.html`. Preserve all locked screens. Do not start production coding yet.
+Continue Celestial from this repository and these documents. Class Register v1.3, Lesson Notes pop-up, History v1.2, T05 Student Directory v1.2, T06 Student Profile v2 and T09 Lesson Detail / Edit are approved and locked. Continue by reviewing T01 Home / Today in `prototype/music-school-pwa-preview.html` (sidebar: Teaching → Today). All upcoming screens must be added to this existing app shell, reusing its navigation, routing and data model. Preserve all locked screens. Do not start production coding yet.
