@@ -73,6 +73,26 @@ jobs:
           profile_records = dict(re.findall(r"\{id:'(STU-\d{4,})',name:'([^']+)'", profile))
           assert directory_records == profile_records, 'T05 and T06 seeded Student IDs/names do not match'
           print('T05/T06 direct navigation and seeded student records match')
+
+          # Navigation must remain identical across every teacher-facing page.
+          teacher_pages = [
+              'prototype/class-register.html',
+              'prototype/teacher-student-directory-v1.2.html',
+              'prototype/teacher-student-profile-v2.html',
+              'prototype/history-v1.2.html',
+          ]
+          required_tabs = ['Today', 'Class Register', 'My Students', 'History', 'Account & Preferences']
+          for name in teacher_pages:
+              source = Path(name).read_text()
+              for tab in required_tabs:
+                  assert tab in source, f'{name} is missing navigation tab: {tab}'
+              assert 'function openAppPage(page, studentId)' in source, f'{name} is missing the shared app route helper'
+              assert 'navfix-20261127' not in source, f'{name} still contains the old inconsistent root redirect'
+              print('Shared teacher navigation OK:', name)
+          register = Path('prototype/class-register.html').read_text()
+          assert "requestedView==='today'" in register, 'Today deep link is not handled by the teacher app'
+          assert 'function renderToday()' in register, 'Today page renderer is missing'
+          print('Today route and renderer OK')
           PY
 
       - name: Prepare preview site
