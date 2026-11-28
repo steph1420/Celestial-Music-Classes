@@ -32,7 +32,7 @@ Celestial is a mobile-first music-school management application for teachers and
 
 ## Existing application and interactive prototypes
 
-- [Celestial application with T01 Home / Today integrated](prototype/music-school-pwa-preview.html)
+- [Celestial teacher app with T01 Home / Today integrated](prototype/class-register.html)
 
 ## Approved screen prototypes
 
