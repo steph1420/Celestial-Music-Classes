@@ -4,7 +4,7 @@
 **Repository:** `steph1420/Celestial-Music-Classes`  
 **Baseline date:** 27 November 2026  
 **Current phase:** Stage 4.5 — interactive UX prototyping and approval  
-**Next screen:** Lesson Detail / Edit (T09)
+**Next screen:** Home / Today (T01)
 
 T05 Student Directory v1.2 and T06 Student Profile v2 are approved and locked. See `docs/locked-student-directory-v1.2.md` and `docs/locked-student-profile-v2.md`.
 
@@ -139,7 +139,7 @@ The application should be responsive and mobile-first. An installable/offline PW
 
 ### Existing prototype technology
 
-The approved register/history deliverables are standalone HTML/CSS/JS prototypes. The eventual production stack should be decided against the existing repository and dependencies before implementation. Do not rewrite approved prototypes into another framework just to change technology. Preserve the interaction contract and visual result.
+The existing application baseline is `prototype/music-school-pwa-preview.html`. New screen work must be added inside this app's existing shell, navigation, page routing and shared data model. Do not create a separate mini-app or duplicate application shell for each screen. The screen-specific HTML files remain references for approved interaction details where applicable; integrate them into the main application without redesigning locked behaviour.
 
 ## 7. UX principles and locked screens
 
