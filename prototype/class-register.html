@@ -377,7 +377,11 @@ function persistAdminStudents(){
 }
 function goAdmin(view){
  if(!['overview','students'].includes(view))return;
- adminCurrentView=view;toggleMenu(false);renderAdminDrawer(view);
+ adminCurrentView=view;
+ const route=new URL(location.href);route.searchParams.set('workspace','admin');
+ if(view==='students')route.searchParams.set('view','students');else route.searchParams.delete('view');
+ history.replaceState({celestialAdmin:view},'',route.href);
+ toggleMenu(false);renderAdminDrawer(view);
  if(view==='overview')renderAdminOverview();else renderAdminDirectory();
 }
 function adminStudentMatches(st){
