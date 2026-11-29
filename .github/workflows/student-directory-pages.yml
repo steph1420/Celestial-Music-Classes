@@ -90,7 +90,7 @@ jobs:
               assert 'navfix-20261127' not in source, f'{name} still contains the old inconsistent root redirect'
               print('Shared teacher navigation OK:', name)
           register = Path('prototype/class-register.html').read_text()
-          assert "requestedView==='today'" in register, 'Today deep link is not handled by the teacher app'
+          assert "requestedView==='today'||requestedView==='preferences'" in register, 'Today / Preferences deep links are not handled by the teacher app'
           assert 'function renderToday()' in register, 'Today page renderer is missing'
           assert "renderPreferences();return" in register and "if(page==='preferences')" in register, 'T10 preferences route is missing'
           assert 'function renderPreferences()' in register, 'T10 preferences renderer is missing'
