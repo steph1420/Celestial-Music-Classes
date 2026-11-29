@@ -340,9 +340,7 @@ function renderAdminOverview(){
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
  });
  document.querySelectorAll('[data-admin-session]').forEach(el=>{
-  const open=()=>openAdminSession(el.dataset.adminSession);
-  el.addEventListener('click',open);
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  el.addEventListener('click',()=>openAdminSession(el.dataset.adminSession));
  });
 }
 function renderAdminSessions(){
