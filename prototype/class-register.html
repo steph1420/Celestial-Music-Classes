@@ -164,6 +164,83 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:backgr
  .today-card-footer{align-items:flex-start;flex-direction:column}
 }
 
+
+/* A01 Administrator Home / School Overview — shared Celestial app shell */
+.admin-page{display:flex;flex-direction:column;gap:17px}
+.admin-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.admin-kicker{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.admin-title{font:29px/1.15 Georgia,serif;letter-spacing:-.3px;margin:5px 0 5px;color:var(--ink)}
+.admin-subtitle{font-size:12px;color:var(--muted);margin:0}
+.admin-date{font-size:11px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 10px;white-space:nowrap}
+.admin-demo-note{border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));background:var(--gold-soft);color:var(--ink);padding:9px 12px;border-radius:10px;font-size:10px;line-height:1.45}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.admin-stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px 15px;min-width:0}
+.admin-stat-label{font-size:10px;color:var(--muted);font-weight:650}
+.admin-stat-value{font:27px/1.1 Georgia,serif;margin-top:8px;color:var(--ink)}
+.admin-stat-note{font-size:10px;color:var(--muted);margin-top:5px}
+.admin-main-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.9fr);gap:13px;align-items:start}
+.admin-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;box-shadow:var(--shadow)}
+.admin-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.admin-panel-head h2{font:19px Georgia,serif;margin:0;color:var(--ink)}
+.admin-panel-head p{font-size:10px;color:var(--muted);margin:4px 0 0}
+.admin-mini-badge{font-size:9px;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:5px 8px;white-space:nowrap}
+.admin-filter{display:flex;gap:4px;background:var(--surface2);padding:3px;border:1px solid var(--line);border-radius:9px;margin-bottom:9px;width:max-content;max-width:100%}
+.admin-filter button{border:0;background:transparent;border-radius:6px;padding:6px 9px;font-size:10px;color:var(--muted);font-weight:650}
+.admin-filter button.active{background:var(--gold-soft);color:var(--ink)}
+.admin-session{display:grid;grid-template-columns:57px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line);width:100%;border-right:0;border-left:0;border-bottom:0;background:transparent;text-align:left;cursor:pointer}
+.admin-session:first-of-type{border-top:0}
+.admin-session-time{font-size:10px;color:var(--muted);font-weight:750;white-space:nowrap}
+.admin-session-main{min-width:0}
+.admin-session-main strong{display:block;font-size:11px;color:var(--ink);font-weight:700}
+.admin-session-main small{display:block;font-size:9px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-session-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.admin-status{font-size:9px;font-weight:700;border-radius:6px;padding:4px 7px;white-space:nowrap}
+.admin-status.complete{background:var(--green-bg);color:var(--green)}
+.admin-status.progress{background:var(--amber-bg);color:var(--amber)}
+.admin-status.upcoming{background:var(--surface2);color:var(--muted)}
+.admin-status.review{background:var(--red-bg);color:var(--red)}
+.admin-session-side small{font-size:9px;color:var(--muted)}
+.admin-attention{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.admin-attention:first-of-type{border-top:0}
+.admin-attention-mark{width:8px;height:8px;border-radius:50%;background:var(--amber);margin-top:4px;flex:none}
+.admin-attention-mark.critical{background:var(--red)}
+.admin-attention-copy{min-width:0;flex:1}
+.admin-attention-copy strong{font-size:11px;display:block;color:var(--ink)}
+.admin-attention-copy small{font-size:9px;color:var(--muted);display:block;margin-top:4px;line-height:1.45}
+.admin-attention-arrow{color:var(--muted);font-size:17px;line-height:1}
+.admin-lower-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}
+.admin-activity{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.admin-activity:first-of-type{border-top:0}
+.admin-activity-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:5px;flex:none}
+.admin-activity-main{min-width:0}
+.admin-activity-main strong{display:block;font-size:10px;color:var(--ink)}
+.admin-activity-main small{font-size:9px;color:var(--muted);display:block;margin-top:3px}
+.admin-quickline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.admin-quickline:first-of-type{border-top:0}
+.admin-quickline span{font-size:10px;color:var(--muted)}
+.admin-quickline strong{font-size:12px;color:var(--ink)}
+.admin-drawer-kicker{font-size:10px;color:var(--muted);letter-spacing:.11em;font-weight:750;margin:23px 12px 8px}
+.admin-drawer-switch{position:absolute;left:22px;right:22px;bottom:22px;border-top:1px solid var(--line);padding-top:13px}
+.admin-drawer-switch button{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);text-align:left;font-size:11px;font-weight:700;color:var(--ink)}
+.admin-drawer-switch small{display:block;color:var(--muted);font-size:9px;margin:5px 0 0 12px}
+.admin-readonly-note{font-size:9px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+.admin-modal-list{margin:10px 0 0;border-top:1px solid var(--line)}
+.admin-modal-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}
+.admin-modal-row span{color:var(--muted)}
+@media(max-width:720px){
+ .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-main-grid{grid-template-columns:1fr}
+ .admin-lower-grid{grid-template-columns:1fr}
+ .admin-heading{align-items:flex-start;flex-direction:column}
+ .admin-title{font-size:26px}
+}
+@media(max-width:420px){
+ .admin-panel{padding:13px}
+ .admin-session{grid-template-columns:51px minmax(0,1fr) auto;gap:7px}
+ .admin-session-side small{display:none}
+ .admin-session-main small{max-width:190px}
+}
+
 </style></head><body><div class="app" id="app"><header class="topbar"><button class="icon" aria-label="Open menu" onclick="toggleMenu()">☰</button><div class="brand">Celestial</div><div class="top-divider"></div><div class="top-title" id="topTitle">Class Register</div><div class="spacer"></div><span class="saved" id="saveState">✓ Saved</span><button class="icon" id="undoBtn" title="Undo register change" onclick="undo()">↶</button><button class="icon" id="redoBtn" title="Redo register change" onclick="redo()">↷</button><button class="icon theme-toggle" id="themeBtn" title="Switch theme" onclick="cycleTheme()">☾</button></header><main class="layout"><div id="screen" class="page"></div></main><div class="bulkbar" id="bulkbar"></div><button class="fab" id="fab" onclick="addStudent()" aria-label="Add student">＋</button><div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><section class="modal" id="modal"></section></div><div class="menu" id="menu" onclick="if(event.target===this)toggleMenu()"><aside class="drawer"><div class="brand">Celestial</div><button class="navitem" data-nav="today" onclick="go('today')">⌂ &nbsp; Today</button><button class="navitem" data-nav="register" onclick="go('register')">▤ &nbsp; Class Register</button><button class="navitem" data-nav="students" onclick="go('students')">♙ &nbsp; My Students</button><button class="navitem" data-nav="history" onclick="go('history')">◷ &nbsp; History</button><button class="navitem" data-nav="preferences" onclick="go('preferences')">⚙ &nbsp; Account & Preferences</button></aside></div><div class="toast" id="toast"></div></div>
 <script>
 const KEY='celestial-register-v2';const initial={theme:'light',teacher:'Stephen Lakra',subject:'Piano',date:'2026-11-27',students:[{id:1,name:'Aarav Sharma',subject:'Piano',status:'Present',topic:'C major scale and broken chords',homework:'Practise hands separately, 10 minutes daily.',remarks:'Good progress with finger positioning.'},{id:2,name:'Ananya Das',subject:'Piano',status:'Present',topic:'',homework:'',remarks:''},{id:3,name:'Misha Singh',subject:'Piano',status:'Unmarked',topic:'',homework:'',remarks:''},{id:4,name:'Rohan Kumar',subject:'Piano',status:'Unmarked',topic:'',homework:'',remarks:''},{id:5,name:'Ishita Roy',subject:'Vocals',status:'Unmarked',topic:'',homework:'',remarks:''}],audit:[]};let state=load(),registerUndo=[],registerRedo=[],generalUndo=[],generalRedo=[],navStack=['register'],selected=new Set(),selectMode=false,longTimer=null,longTriggered=false,clipboard=null,currentStudent=null,toastTimer=null,themePref=state.theme||'light';function load(){try{return {...structuredClone(initial),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return structuredClone(initial)}}function persist(){document.getElementById('saveState').textContent='Saving…';localStorage.setItem(KEY,JSON.stringify(state));setTimeout(()=>document.getElementById('saveState').textContent='✓ Saved',180)}function snapshot(){return JSON.stringify(state.students)}function commit(label,before){registerUndo.push({label,before,after:snapshot()});if(registerUndo.length>100)registerUndo.shift();registerRedo=[];state.audit.push({label,when:new Date().toLocaleString()});if(state.audit.length>150)state.audit.shift();persist();updateHistoryButtons()}function updateHistoryButtons(){undoBtn.disabled=!registerUndo.length;redoBtn.disabled=!registerRedo.length}function undo(){if(!registerUndo.length)return;let x=registerUndo.pop();registerRedo.push({label:x.label,before:x.before,after:snapshot()});state.students=JSON.parse(x.before);persist();render();toast('Undid: '+x.label);updateHistoryButtons()}function redo(){if(!registerRedo.length)return;let x=registerRedo.pop();registerUndo.push({label:x.label,before:snapshot(),after:x.after});state.students=JSON.parse(x.after);persist();render();toast('Redid: '+x.label);updateHistoryButtons()}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function initials(n){return n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1900)}function applyTheme(){document.documentElement.dataset.theme=themePref==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):themePref;themeBtn.textContent=themePref==='dark'?'☀':themePref==='light'?'☾':'◐';document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}function cycleTheme(){themePref=themePref==='light'?'dark':themePref==='dark'?'system':'light';state.theme=themePref;persist();applyTheme();toast('Theme: '+themePref[0].toUpperCase()+themePref.slice(1))}function count(s){return state.students.filter(x=>x.subject===state.subject&&x.status===s).length}function visible(){return state.students.filter(x=>x.subject===state.subject)}function render(){setActiveNav('register');applyTheme();let rows=visible();let html=`<section class="class-meta"><div class="fieldbox"><label>Subject</label><select aria-label="Subject" onchange="state.subject=this.value;selected.clear();selectMode=false;persist();render()"><option ${state.subject==='Piano'?'selected':''}>Piano</option><option ${state.subject==='Vocals'?'selected':''}>Vocals</option><option ${state.subject==='Guitar'?'selected':''}>Guitar</option></select></div><div class="fieldbox"><label>Class date</label><input class="date-input" aria-label="Class date" type="date" value="${state.date}" onchange="state.date=this.value;persist();render()"></div></section><section class="summary"><div class="stat present">${count('Present')} Present</div><div class="stat absent">${count('Absent')} Absent</div><div class="stat leave">${count('Leave')} Leave</div><div class="stat unmarked">${count('Unmarked')} Unmarked</div></section><div class="list-head"><strong>${rows.length} students</strong><span class="hint">${selectMode?'Tap students to select':'Press and hold to select multiple'}</span></div><div class="student-list ${selectMode?'selecting':''}" id="studentList">${rows.map(s=>`<article class="student ${selected.has(s.id)?'selected':''}" data-id="${s.id}" onpointerdown="pointerDown(event,${s.id})" onpointerup="pointerUp()" onpointerleave="pointerCancel()" onpointercancel="pointerCancel()" onclick="rowClick(event,${s.id})"><div class="check">${selected.has(s.id)?'✓':''}</div><div class="student-info"><div class="student-name">${esc(s.name)}</div><div class="student-sub">${s.topic?esc(s.topic):'Lesson details not added'}</div></div><div class="quick-attendance" role="group" aria-label="Quick attendance for ${esc(s.name)}"><button class="quick-mark ${s.status==='Present'?'is-present':''}" aria-label="Mark ${esc(s.name)} present" aria-pressed="${s.status==='Present'}" onclick="event.stopPropagation();changeStatus(${s.id},'Present')">P</button><button class="quick-mark ${s.status==='Absent'?'is-absent':''}" aria-label="Mark ${esc(s.name)} absent" aria-pressed="${s.status==='Absent'}" onclick="event.stopPropagation();changeStatus(${s.id},'Absent')">A</button></div><span class="arrow">›</span></article>`).join('')||'<div class="empty">No students for this subject.</div>'}</div>`;document.getElementById('screen').innerHTML=html;topTitle.textContent=({register:'Class Register',students:'My Students',history:'History',preferences:'Account & Preferences'})[navStack.at(-1)]||'Class Register';fab.style.display=navStack.at(-1)==='register'?'block':'none';updateHistoryButtons();renderBulk()}let page='register';function openAppPage(page, studentId){
@@ -181,7 +258,112 @@ function setActiveNav(key){document.querySelectorAll('.drawer .navitem[data-nav]
   if(!['today','register','preferences'].includes(p))return;
   if(page!==p){navStack.push(p);page=p}
   toggleMenu(false);selected.clear();selectMode=false;setActiveNav(p);renderPage()
- }function renderPage(){page=navStack.at(-1);setActiveNav(page);if(page==='register'){render();return}if(page==='today'){renderToday();return}if(page==='preferences'){renderPreferences();return}applyTheme();topTitle.textContent=page==='students'?'My Students':page==='history'?'History':'Account & Preferences';fab.style.display='none';let content=page==='students'?`<div class="list-head"><strong>My Students</strong><span class="hint">${state.students.length} records</span></div>${state.students.map(s=>`<article class="student"><div class="avatar">${initials(s.name)}</div><div class="student-info"><div class="student-name">${esc(s.name)}</div><div class="student-sub">${esc(s.subject)}</div></div><span class="pill status ${s.status.toLowerCase()}">${s.status}</span></article>`).join('')}`:page==='history'?`<h2 style="font:25px Georgia,serif">Recent register activity</h2><p class="hint">Undo/Redo changes are recorded in this session.</p>${state.audit.slice().reverse().map(a=>`<article class="student"><div class="student-info"><b>${esc(a.label)}</b><div class="student-sub">${esc(a.when)}</div></div></article>`).join('')||'<div class="empty">No changes recorded yet.</div>'}`:`<h2 style="font:25px Georgia,serif">Account & Preferences</h2><div class="card" style="padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)"><b>${esc(state.teacher)}</b><p class="hint">Teacher account</p><label class="fieldbox"><label>APPEARANCE</label><select onchange="themePref=this.value;state.theme=themePref;persist();applyTheme()"><option value="light" ${themePref==='light'?'selected':''}>Light</option><option value="dark" ${themePref==='dark'?'selected':''}>Dark</option><option value="system" ${themePref==='system'?'selected':''}>System</option></select></label></div>`;document.getElementById('screen').innerHTML=`<div class="page"><div class="list-head"><button class="action" onclick="back()">← Back</button></div>${content}</div>`}function renderToday(){
+ }function renderPage(){page=navStack.at(-1);setActiveNav(page);if(page==='register'){render();return}if(page==='today'){renderToday();return}if(page==='preferences'){renderPreferences();return}applyTheme();topTitle.textContent=page==='students'?'My Students':page==='history'?'History':'Account & Preferences';fab.style.display='none';let content=page==='students'?`<div class="list-head"><strong>My Students</strong><span class="hint">${state.students.length} records</span></div>${state.students.map(s=>`<article class="student"><div class="avatar">${initials(s.name)}</div><div class="student-info"><div class="student-name">${esc(s.name)}</div><div class="student-sub">${esc(s.subject)}</div></div><span class="pill status ${s.status.toLowerCase()}">${s.status}</span></article>`).join('')}`:page==='history'?`<h2 style="font:25px Georgia,serif">Recent register activity</h2><p class="hint">Undo/Redo changes are recorded in this session.</p>${state.audit.slice().reverse().map(a=>`<article class="student"><div class="student-info"><b>${esc(a.label)}</b><div class="student-sub">${esc(a.when)}</div></div></article>`).join('')||'<div class="empty">No changes recorded yet.</div>'}`:`<h2 style="font:25px Georgia,serif">Account & Preferences</h2><div class="card" style="padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)"><b>${esc(state.teacher)}</b><p class="hint">Teacher account</p><label class="fieldbox"><label>APPEARANCE</label><select onchange="themePref=this.value;state.theme=themePref;persist();applyTheme()"><option value="light" ${themePref==='light'?'selected':''}>Light</option><option value="dark" ${themePref==='dark'?'selected':''}>Dark</option><option value="system" ${themePref==='system'?'selected':''}>System</option></select></label></div>`;document.getElementById('screen').innerHTML=`<div class="page"><div class="list-head"><button class="action" onclick="back()">← Back</button></div>${content}</div>`}const ADMIN_DEMO={
+ stats:{students:86,teachers:6,sessions:12,attention:6},
+ sessions:[
+  {id:'S-101',time:'09:00 AM',subject:'Piano',teacher:'Maya Sen',students:4,status:'Completed',room:'Studio 1',note:'Attendance recorded for all four students.'},
+  {id:'S-102',time:'10:00 AM',subject:'Guitar',teacher:'Arjun Das',students:5,status:'Completed',room:'Studio 2',note:'Lesson records saved.'},
+  {id:'S-103',time:'11:30 AM',subject:'Vocals',teacher:'Nisha Roy',students:6,status:'In progress',room:'Vocal Room',note:'Session is currently in progress.'},
+  {id:'S-104',time:'02:00 PM',subject:'Piano',teacher:'Stephen Lakra',students:3,status:'Upcoming',room:'Studio 1',note:'Session has not started yet.'},
+  {id:'S-105',time:'04:00 PM',subject:'Guitar',teacher:'Arjun Das',students:4,status:'Upcoming',room:'Studio 2',note:'Session has not started yet.'}
+ ],
+ attention:[
+  {id:'Q-01',type:'Attendance',title:'Attendance still unmarked',detail:'3 student records · Piano · 09:00 AM session',level:'critical',explanation:'Three participation records in the sample completed session remain unmarked. Unmarked is not treated as Present.'},
+  {id:'Q-02',type:'Enrolment review',title:'Future session needs review',detail:'1 session · Teacher reassignment',level:'normal',explanation:'A future session is attached to an enrolment version that has been superseded. It is flagged for administrator review and is not moved automatically.'},
+  {id:'Q-03',type:'Finance review',title:'Invoice previews awaiting confirmation',detail:'2 draft previews · November 2026',level:'normal',explanation:'These are draft previews only. No invoice is issued until an administrator reviews and confirms it.'}
+ ],
+ activity:[
+  {time:'08:42 AM',title:'Student enrolment created',detail:'Piano · Demonstration record'},
+  {time:'08:16 AM',title:'Session marked completed',detail:'Guitar · Studio 2'},
+  {time:'Yesterday',title:'Invoice preview generated',detail:'November 2026 · Draft only'}
+ ]
+};
+let adminSessionFilter='all';
+let adminDate=new Date();
+function renderAdminDrawer(){
+ const drawer=document.querySelector('.drawer');
+ drawer.innerHTML='<div class="brand">Celestial</div><div class="admin-drawer-kicker">ADMINISTRATOR WORKSPACE</div><button class="navitem active" data-nav="admin" aria-current="page">▦ &nbsp; School Overview</button><div class="admin-drawer-kicker">SCHOOL MANAGEMENT</div><button class="navitem" disabled aria-disabled="true">♙ &nbsp; Students</button><button class="navitem" disabled aria-disabled="true">♧ &nbsp; Teachers</button><button class="navitem" disabled aria-disabled="true">▤ &nbsp; Enrolments</button><button class="navitem" disabled aria-disabled="true">◷ &nbsp; Sessions</button><button class="navitem" disabled aria-disabled="true">₹ &nbsp; Finance</button><button class="navitem" disabled aria-disabled="true">▧ &nbsp; Reports</button><div class="admin-drawer-switch"><button onclick="switchToTeacherWorkspace()">← Switch to Teacher Workspace</button><small>Administrator screens are being reviewed one at a time.</small></div>';
+}
+function switchToTeacherWorkspace(){
+ const url=new URL('index.html?view=today',location.href);
+ location.href=url.href;
+}
+function adminFmtDate(date){
+ return date.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function renderAdminOverview(){
+ applyTheme();
+ adminWorkspace=true;
+ topTitle.textContent='School Overview';
+ fab.style.display='none';
+ saveState.style.display='none';undoBtn.style.display='none';redoBtn.style.display='none';
+ document.getElementById('screen').innerHTML=
+ '<div class="admin-page">'+
+  '<header class="admin-heading"><div><div class="admin-kicker">ADMINISTRATOR WORKSPACE</div><h1 class="admin-title">School Overview</h1><p class="admin-subtitle">Daily operations and items that need attention.</p></div><div class="admin-date" id="adminDateLabel">'+adminFmtDate(adminDate)+'</div></header>'+
+  '<div class="admin-demo-note"><strong>Demonstration data.</strong> These school figures and activity examples are illustrative only; they are not connected to live school records.</div>'+
+  '<section class="admin-stats" aria-label="School summary">'+
+   '<article class="admin-stat"><div class="admin-stat-label">Active students</div><div class="admin-stat-value">'+ADMIN_DEMO.stats.students+'</div><div class="admin-stat-note">Across all subjects</div></article>'+
+   '<article class="admin-stat"><div class="admin-stat-label">Active teachers</div><div class="admin-stat-value">'+ADMIN_DEMO.stats.teachers+'</div><div class="admin-stat-note">Teacher accounts</div></article>'+
+   '<article class="admin-stat"><div class="admin-stat-label">Sessions today</div><div class="admin-stat-value">'+ADMIN_DEMO.stats.sessions+'</div><div class="admin-stat-note">Scheduled occurrences</div></article>'+
+   '<article class="admin-stat"><div class="admin-stat-label">Open exceptions</div><div class="admin-stat-value">'+ADMIN_DEMO.stats.attention+'</div><div class="admin-stat-note">Require administrator review</div></article>'+
+  '</section>'+
+  '<section class="admin-main-grid">'+
+   '<section class="admin-panel"><div class="admin-panel-head"><div><h2>Today’s sessions</h2><p>School-wide schedule overview</p></div><span class="admin-mini-badge">12 scheduled</span></div>'+
+    '<div class="admin-filter" role="group" aria-label="Filter sessions"><button class="'+(adminSessionFilter==='all'?'active':'')+'" data-admin-filter="all">All</button><button class="'+(adminSessionFilter==='attention'?'active':'')+'" data-admin-filter="attention">In progress</button><button class="'+(adminSessionFilter==='upcoming'?'active':'')+'" data-admin-filter="upcoming">Upcoming</button></div>'+
+    '<div id="adminSessionList">'+renderAdminSessions()+'</div>'+
+   '</section>'+
+   '<section class="admin-panel"><div class="admin-panel-head"><div><h2>Needs attention</h2><p>Exceptions and pending reviews</p></div><span class="admin-mini-badge">'+ADMIN_DEMO.attention.length+' examples</span></div>'+
+    ADMIN_DEMO.attention.map(item=>'<div class="admin-attention" role="button" tabindex="0" data-admin-attention="'+item.id+'"><span class="admin-attention-mark '+(item.level==='critical'?'critical':'')+'"></span><span class="admin-attention-copy"><strong>'+item.title+'</strong><small>'+item.detail+'</small></span><span class="admin-attention-arrow">›</span></div>').join('')+
+    '<p class="admin-readonly-note">Selecting an item shows its review context. No records are changed from this overview.</p>'+
+   '</section>'+
+  '</section>'+
+  '<section class="admin-lower-grid">'+
+   '<section class="admin-panel"><div class="admin-panel-head"><div><h2>Recent activity</h2><p>Latest school operations</p></div></div>'+
+    ADMIN_DEMO.activity.map(a=>'<div class="admin-activity"><span class="admin-activity-dot"></span><span class="admin-activity-main"><strong>'+a.title+'</strong><small>'+a.detail+' · '+a.time+'</small></span></div>').join('')+
+   '</section>'+
+   '<section class="admin-panel"><div class="admin-panel-head"><div><h2>Operational snapshot</h2><p>What the school office should review</p></div></div>'+
+    '<div class="admin-quickline"><span>Attendance records needing completion</span><strong>3</strong></div>'+
+    '<div class="admin-quickline"><span>Future sessions flagged for review</span><strong>1</strong></div>'+
+    '<div class="admin-quickline"><span>Invoice previews awaiting approval</span><strong>2</strong></div>'+
+    '<p class="admin-readonly-note">Draft previews are not issued invoices. Finance rules and permissions remain subject to the approved release gates.</p>'+
+   '</section>'+
+  '</section>'+
+ '</div>';
+ document.querySelectorAll('[data-admin-filter]').forEach(button=>button.addEventListener('click',()=>{
+  adminSessionFilter=button.dataset.adminFilter;
+  document.querySelectorAll('[data-admin-filter]').forEach(b=>b.classList.toggle('active',b===button));
+  document.getElementById('adminSessionList').innerHTML=renderAdminSessions();
+ }));
+ document.querySelectorAll('[data-admin-attention]').forEach(el=>{
+  const open=()=>openAdminAttention(el.dataset.adminAttention);
+  el.addEventListener('click',open);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ });
+ document.querySelectorAll('[data-admin-session]').forEach(el=>{
+  const open=()=>openAdminSession(el.dataset.adminSession);
+  el.addEventListener('click',open);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ });
+}
+function renderAdminSessions(){
+ let items=ADMIN_DEMO.sessions;
+ if(adminSessionFilter==='attention')items=items.filter(s=>s.status==='In progress');
+ if(adminSessionFilter==='upcoming')items=items.filter(s=>s.status==='Upcoming');
+ if(!items.length)return '<div class="empty">No sessions in this view.</div>';
+ return items.map(item=>{
+  const cls=item.status==='Completed'?'complete':item.status==='In progress'?'progress':'upcoming';
+  return '<button type="button" class="admin-session" data-admin-session="'+item.id+'"><span class="admin-session-time">'+item.time+'</span><span class="admin-session-main"><strong>'+item.subject+'</strong><small>'+item.teacher+' · '+item.room+'</small></span><span class="admin-session-side"><span class="admin-status '+cls+'">'+item.status+'</span><small>'+item.students+' students</small></span></button>';
+ }).join('');
+}
+function openAdminSession(id){
+ const item=ADMIN_DEMO.sessions.find(s=>s.id===id);if(!item)return;
+ showModal('Session overview','<p class="sub">'+item.subject+' · '+item.time+'</p><div class="admin-modal-list"><div class="admin-modal-row"><span>Teacher</span><strong>'+item.teacher+'</strong></div><div class="admin-modal-row"><span>Room</span><strong>'+item.room+'</strong></div><div class="admin-modal-row"><span>Students</span><strong>'+item.students+'</strong></div><div class="admin-modal-row"><span>Status</span><strong>'+item.status+'</strong></div></div><p class="hint">'+item.note+'</p><p class="admin-readonly-note">Demonstration record — read-only in A01.</p>',[['Close','gold',closeModal]]);
+}
+function openAdminAttention(id){
+ const item=ADMIN_DEMO.attention.find(s=>s.id===id);if(!item)return;
+ showModal(item.type,'<p class="sub">'+item.title+'</p><p>'+item.explanation+'</p><div class="admin-modal-list"><div class="admin-modal-row"><span>Reference</span><strong>'+item.id+'</strong></div><div class="admin-modal-row"><span>Queue</span><strong>Administrator review</strong></div></div><p class="admin-readonly-note">Demonstration item — this preview does not perform attendance, enrolment or finance mutations.</p>',[['Close','gold',closeModal]]);
+}
+function renderToday(){
  applyTheme();
  topTitle.textContent='Today';
  fab.style.display='none';
@@ -231,6 +413,13 @@ function renderPreferences(){
   '</section>';
 }
 function toggleMenu(force){let m=menu;if(force===false)m.classList.remove('open');else m.classList.toggle('open')}function back(){if(modalBackdrop.classList.contains('open')){closeModal();return}if(menu.classList.contains('open')){toggleMenu(false);return}if(navStack.length>1){navStack.pop();page=navStack.at(-1);renderPage();return}if(Date.now()-(window.lastBack||0)<1800){toast('Closing is handled by your browser or device.');window.lastBack=0}else{window.lastBack=Date.now();toast('Press Back again to exit')}}window.addEventListener('keydown',e=>{if(e.key==='Escape'){back()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}});window.addEventListener('popstate',()=>back());history.pushState({celestial:true},'','#app');function pointerDown(e,id){if(e.target.closest('button'))return;longTriggered=false;clearTimeout(longTimer);longTimer=setTimeout(()=>{longTriggered=true;selectMode=true;selected.add(id);render();navigator.vibrate?.(18)},480)}function pointerUp(){clearTimeout(longTimer)}function pointerCancel(){clearTimeout(longTimer)}function rowClick(e,id){if(longTriggered){longTriggered=false;return}if(selectMode){selected.has(id)?selected.delete(id):selected.add(id);if(!selected.size)selectMode=false;renderBulk();document.querySelectorAll('.student[data-id]').forEach(el=>{let n=+el.dataset.id;el.classList.toggle('selected',selected.has(n));el.querySelector('.check').textContent=selected.has(n)?'✓':''});return}openStudent(id)}function renderBulk(){bulkbar.classList.toggle('show',selectMode);if(!selectMode){bulkbar.innerHTML='';return}bulkbar.innerHTML=`<span class="bulk-count">${selected.size} selected</span><button class="action" onclick="bulkStatus('Present')">Present</button><button class="action" onclick="bulkStatus('Absent')">Absent</button><button class="action" onclick="bulkStatus('Leave')">Leave</button><button class="action" onclick="commonLesson()">Lesson notes</button><button class="action" onclick="pasteBulk()" ${clipboard?'':'disabled'}>Paste</button><button class="action" onclick="clearSelection()">✕</button>`}function clearSelection(){selected.clear();selectMode=false;render()}function changeStatus(id,status){let before=snapshot(),s=state.students.find(x=>x.id===id);s.status=status;commit('Attendance · '+s.name,before);render();toast(s.name+' marked '+status)}function statusMenu(id){let s=state.students.find(x=>x.id===id);currentStudent=id;showModal(s.name,`<div class="hint">Set attendance</div><div class="status-options">${['Present','Absent','Leave','Unmarked'].map(v=>`<button class="action ${s.status===v?'gold':''}" onclick="setStatusInModal(${id},'${v}')">${v}</button>`).join('')}</div>`,[['Done','gold',closeModal]])}function setStatusInModal(id,v){changeStatus(id,v);closeModal()}function openStudent(id){currentStudent=id;let s=state.students.find(x=>x.id===id);showModal(s.name,`<div class="sub">${s.subject} · ${new Date(state.date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</div><div class="formrow"><label>ATTENDANCE</label><div class="status-options">${['Present','Absent','Leave','Unmarked'].map(v=>`<button class="action ${s.status===v?'gold':''}" onclick="setModalStatus('${v}')">${v}</button>`).join('')}</div></div><div class="formrow"><label>TOPIC COVERED</label><textarea id="topic" placeholder="What did you cover?">${esc(s.topic)}</textarea></div><div class="formrow"><label>HOMEWORK</label><textarea id="homework" placeholder="What should the student practise?">${esc(s.homework)}</textarea></div><div class="formrow"><label>REMARKS</label><textarea id="remarks" placeholder="Optional observations">${esc(s.remarks)}</textarea></div><div class="modal-actions"><button class="action" onclick="copyDetails(${id})">Copy details</button><button class="action" onclick="pasteDetails()" ${clipboard?'':'disabled'}>Paste details</button></div>`,[['Cancel','',closeModal],['Save details','gold',()=>saveDetails(id)]]);currentStudent=id}function setModalStatus(v){let id=currentStudent,s=state.students.find(x=>x.id===id);let before=snapshot();s.status=v;commit('Attendance · '+s.name,before);openStudent(id)}function saveDetails(id){let before=snapshot(),s=state.students.find(x=>x.id===id);s.topic=topic.value;s.homework=homework.value;s.remarks=remarks.value;commit('Lesson details · '+s.name,before);closeModal();render();toast('Saved automatically')}function copyDetails(id){let s=state.students.find(x=>x.id===id);clipboard={topic:topic.value,homework:homework.value,remarks:remarks.value};toast('Lesson details copied');renderBulk()}function pasteDetails(){if(!clipboard)return;['topic','homework','remarks'].forEach(k=>{let el=document.getElementById(k);if(el&&!el.value)el.value=clipboard[k]});toast('Empty fields filled; existing text preserved')}function bulkStatus(v){let before=snapshot(),ids=[...selected];ids.forEach(id=>state.students.find(x=>x.id===id).status=v);commit('Bulk attendance · '+ids.length+' students',before);toast(v+' applied to '+ids.length+' students');clearSelection()}function commonLesson(){let ids=[...selected];showModal('Common lesson notes',`<p class="sub">Apply to ${ids.length} selected students. Existing non-empty fields will be preserved.</p><div class="formrow"><label>TOPIC COVERED</label><textarea id="ctopic"></textarea></div><div class="formrow"><label>HOMEWORK</label><textarea id="chomework"></textarea></div><div class="formrow"><label>REMARKS</label><textarea id="cremarks"></textarea></div>`,[['Cancel','',closeModal],['Apply','gold',()=>{let before=snapshot();ids.forEach(id=>{let s=state.students.find(x=>x.id===id);['topic','homework','remarks'].forEach(k=>{let val=document.getElementById('c'+k).value;if(val&&!s[k])s[k]=val})});commit('Common lesson notes · '+ids.length+' students',before);clipboard={topic:ctopic.value,homework:chomework.value,remarks:cremarks.value};closeModal();clearSelection();toast('Lesson notes applied')}]] )}function pasteBulk(){if(!clipboard)return;let ids=[...selected],before=snapshot();ids.forEach(id=>{let s=state.students.find(x=>x.id===id);['topic','homework','remarks'].forEach(k=>{if(clipboard[k]&&!s[k])s[k]=clipboard[k]})});commit('Paste lesson notes · '+ids.length+' students',before);clearSelection();toast('Pasted into empty fields')}function showModal(title,body,actions=[]){modal.innerHTML=`<div class="modal-head"><div><h2>${title}</h2></div><button class="icon close" onclick="closeModal()">×</button></div>${body}<div class="modal-actions">${actions.map((a,i)=>`<button class="action ${a[1]==='gold'?'gold':''}" onclick="(${a[2].toString()})()">${a[0]}</button>`).join('')}</div>`;modalBackdrop.classList.add('open')}function closeModal(){modalBackdrop.classList.remove('open')}function addStudent(){showModal('Add a student',`<div class="formrow"><label>STUDENT NAME</label><textarea id="newName" style="min-height:42px"></textarea></div><div class="formrow"><label>SUBJECT</label><select id="newSubject" class="fieldbox"><option>Piano</option><option>Vocals</option><option>Guitar</option></select></div>`,[['Cancel','',closeModal],['Add student','gold',()=>{let name=newName.value.trim();if(!name)return toast('Enter a student name');let before=snapshot();state.students.push({id:Math.max(0,...state.students.map(x=>x.id))+1,name,subject:newSubject.value,status:'Unmarked',topic:'',homework:'',remarks:''});commit('Add student · '+name,before);closeModal();render();toast('Student added')}]] )}applyTheme();
-const requestedView=new URLSearchParams(location.search).get('view');
-if(requestedView==='today'||requestedView==='preferences'){navStack=[requestedView];page=requestedView;renderPage()}else render();
+const entryParams=new URLSearchParams(location.search);
+const requestedView=entryParams.get('view');
+const requestedWorkspace=entryParams.get('workspace');
+let adminWorkspace=false;
+if(requestedWorkspace==='admin'){
+ navStack=['admin'];page='admin';renderAdminDrawer();renderAdminOverview();
+}else if(requestedView==='today'||requestedView==='preferences'){
+ navStack=[requestedView];page=requestedView;renderPage();
+}else render();
 </script></body></html>
