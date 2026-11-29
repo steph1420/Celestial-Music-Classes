@@ -2,7 +2,7 @@
 
 **Last updated:** 28 November 2026  
 **Current phase:** UX design + interactive prototype approval  
-**Next item:** T01 — Home / Today
+**Next item:** T10 — Profile & Preferences
 
 Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress · ⬜ not started · ⏸ blocked by policy/decision
 
@@ -24,7 +24,7 @@ Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress ·
 
 | ID | Screen / flow | Status | Current decision / next action |
 |---|---|---|---|
-| T01 | Home / Today | 🟡 | Added to `prototype/class-register.html`; uses the actual `#screen` element (not the browser `window.screen` global). Distinct Today/Register switching and five-tab navigation browser-tested; summaries existing register data; no timetable model exists yet |
+| T01 | Home / Today | 🟡 | User confirmed it works and is good for now; not formally locked. Distinct Today/Register switching and five-tab navigation browser-tested; summarizes existing register data; no timetable model exists yet |
 | T02 | Record lesson — context | 🔄 | Original multi-screen concept streamlined into Class Register. Reconcile remaining context selection during UX review; do not reintroduce unnecessary steps |
 | T03 | Lesson capture / Class Register | 🔒 | Class Register v1.3 approved and locked |
 | T03a | Lesson Notes pop-up | 🔒 | Existing pop-up design approved; preserve it exactly unless user asks to change it |
@@ -34,7 +34,7 @@ Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress ·
 | T07 | History — by date | 🔒 | Combined History screen v1.2; default view |
 | T08 | History — by student | 🔒 | Combined History screen v1.2; select a student, then show that student's dates; Present default, All records switch |
 | T09 | Lesson detail / edit | 🔒 | Approved and locked; lesson-only detail/edit, lesson change history, no attendance controls. See `docs/locked-lesson-detail-t09.md` |
-| T10 | Profile & preferences | ⬜ | Basic identity/preferences/sign-out; avoid duplicating admin teacher management |
+| T10 | Profile & preferences | 🟡 | Interactive page added to the existing Account & Preferences destination; teacher identity, Light/Dark/System and gated sign-out. Await user review; avoid duplicating admin teacher management |
 
 Notes:
 - T07 and T08 are now two modes of one History screen, not separate navigation destinations.
@@ -73,7 +73,7 @@ Notes:
 | History prototype | `prototype/history-v1.2.html` | 🔒 v1.2 approved and committed |
 | T09 Lesson Detail / Edit | `prototype/teacher-lesson-detail-t09.html` | 🔒 Approved and locked |
 | T09 locked specification | `docs/locked-lesson-detail-t09.md` | 🔒 Approved and committed |
-| Existing teacher app + T01 Home / Today | `prototype/class-register.html` | 🟡 T01 added to the existing teacher app shell; awaiting review |
+| Existing teacher app: T01 + T10 | `prototype/class-register.html` | T01 accepted for now; T10 interactive prototype under review |
 | Teacher Student Directory prototype | `prototype/teacher-student-directory-v1.html` | 🔒 v1 approved and committed |
 | Teacher Student Directory v1.1 | `prototype/teacher-student-directory-v1.1.html` | ⏸ Superseded by v1.2 |
 | Teacher Student Directory v1.2 | `prototype/teacher-student-directory-v1.2.html` | 🔒 Approved and locked |
@@ -115,6 +115,6 @@ Notes:
 
 ## 6. Navigation stability checkpoint (28 November 2026)\n\n- All teacher pages now use the same drawer order: Today, Class Register, My Students, History, Account & Preferences.\n- Canonical routes: Today and Class Register are views inside the main teacher app; My Students, History and Student Profile use their matching approved pages.\n- GitHub Pages entry point now opens the actual teacher app/Class Register, not the Student Directory.\n- Automated JavaScript syntax and navigation-contract checks passed in GitHub Actions run `46214193019`. Browser test also confirmed Today/Register content switching, drawer routes, Preferences rendering and zero runtime exceptions.\n- Local preview must be distributed as a complete same-folder package; opening a single isolated HTML file cannot provide all cross-screen links.\n\n## 7. Next actions
 
-1. Review and refine T01 Home / Today inside `prototype/class-register.html`; preserve its compact header, dark theme, drawer and existing register workflow. Do not substitute another app shell. Lock only after explicit user approval.
-2. Reconcile T02, T04 and T10 against the approved daily workflows.
+1. Review and refine T10 Profile & Preferences inside `prototype/class-register.html`; preserve the existing shell and do not add teacher-management powers here. Keep sign-out gated until authentication is implemented and approved.
+2. Reconcile T02 and T04 against the approved Class Register/History workflows; do not create redundant screens if the approved workflow already covers them.
 3. Complete remaining teacher and administrator UX before production implementation is considered.
