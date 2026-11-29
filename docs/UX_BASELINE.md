@@ -6,7 +6,7 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 
 | ID | UX v1.0 screen | Current status / treatment |
 |---|---|---|
-| T01 | Home / Today | Integrated into the exact existing Celestial teacher app at `prototype/class-register.html`; reuses the existing header, drawer, theme and register data. No timetable model exists yet. Awaiting review. |
+| T01 | Home / Today | Integrated into the exact existing Celestial teacher app at `prototype/class-register.html`; reuses the existing header, drawer, theme and register data. User confirmed it works and is good for now; not formally locked. No timetable model exists yet. |
 | T02 | Record lesson — context | Streamlined into the approved Class Register context; review if any separate step remains useful |
 | T03 | Lesson record editor | Implemented as the approved Class Register + integrated Lesson Notes pop-up |
 | T04 | Save result / session detail | To reconcile; avoid duplicate confirmation screens if status can be shown in the current workflow |
@@ -15,7 +15,7 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 | T07 | History — by date | Combined into approved History screen, default mode |
 | T08 | History — by student | Combined into approved History screen, select a student then inspect that student's timeline |
 | T09 | Lesson detail/edit | Approved and locked. Lesson-only detail/edit for Topic Covered, Homework and Remarks; lesson change history; no attendance controls. See `docs/locked-lesson-detail-t09.md`. |
-| T10 | Profile & preferences | Pending |
+| T10 | Profile & preferences | Interactive prototype added to the existing Account & Preferences route in `prototype/class-register.html`; teacher identity, theme preference, sign-out shown as unavailable until authentication exists. Awaiting review. |
 
 ## Administrator workspace — 17 screens
 
@@ -65,4 +65,4 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 
 ## Locked Teacher Student Directory and Profile
 
-T05 Student Directory v1.2 is approved and locked: `prototype/teacher-student-directory-v1.2.html`; specification: `docs/locked-student-directory-v1.2.md`. T06 Student Profile v2 is approved and locked: `prototype/teacher-student-profile-v2.html`; specification: `docs/locked-student-profile-v2.md`. T09 Lesson Detail / Edit is approved and locked. The next teacher screen under review is T01 Home / Today, integrated into the existing application shell.
+T05 Student Directory v1.2 is approved and locked: `prototype/teacher-student-directory-v1.2.html`; specification: `docs/locked-student-directory-v1.2.md`. T06 Student Profile v2 is approved and locked: `prototype/teacher-student-profile-v2.html`; specification: `docs/locked-student-profile-v2.md`. T09 Lesson Detail / Edit is approved and locked. T01 Home / Today works and is accepted for now, but is not formally locked. The next teacher screen under review is T10 Profile & Preferences, integrated into the same existing application shell.
