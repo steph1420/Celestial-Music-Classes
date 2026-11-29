@@ -18,7 +18,8 @@ Celestial is a mobile-first music-school management application for teachers and
 - **Teacher Student Profile v2: approved and locked.**
 - **T09 Lesson Detail / Edit: approved and locked.**
 - **T01 Home / Today: working on the user's device; accepted for now (not formally locked).**
-- **T10 Profile & Preferences: interactive prototype under review in the existing teacher app.**
+- **T10 Profile & Preferences: approved and locked.**
+- **A01 School Overview: interactive administrator prototype under review in the same application.**
 - **Teacher navigation:** unified across Today, Class Register, My Students, History and Account & Preferences.
 - Production implementation, backend sync, authentication and deployment: not yet authorised/completed.
 
@@ -36,7 +37,8 @@ Celestial is a mobile-first music-school management application for teachers and
 
 The GitHub Pages entry point is the actual teacher app (Class Register). My Students, History and Student Profile are available through the same five-item teacher drawer. For local/offline preview, keep `index.html`, `student-directory.html`, `history.html` and `student-profile.html` together in one folder.
 
-- [Celestial teacher app with T01 Home / Today integrated](prototype/class-register.html)
+- [Celestial app: Teacher workspace, T01/T10 and administrator A01](prototype/class-register.html)
+- A01 administrator preview: append `?workspace=admin` to the hosted application URL.
 
 ## Approved screen prototypes
 
@@ -46,6 +48,8 @@ The GitHub Pages entry point is the actual teacher app (Class Register). My Stud
 - [T05 v1.2 locked specification](docs/locked-student-directory-v1.2.md)
 - [Teacher Student Profile v2 — locked](prototype/teacher-student-profile-v2.html)
 - [T06 v2 locked specification](docs/locked-student-profile-v2.md)
+- [T10 Profile & Preferences locked specification](docs/locked-teacher-profile-preferences-t10.md)
+- [A01 School Overview review specification](docs/a01-school-overview-review.md)
 
 Historical T05/T06 review prototypes remain in the repository but are not the current approved versions.
 
