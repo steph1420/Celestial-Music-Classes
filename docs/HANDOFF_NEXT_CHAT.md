@@ -106,6 +106,12 @@ Canonical destinations:
 
 The GitHub Pages entry point now opens the actual teacher app / Class Register, not T05. Do not reintroduce the prior root redirect from My Students to the site root. Keep the route helper consistent on all pages. A local preview must contain all four top-level HTML files in one folder; do not distribute a single isolated page as if the entire app were included. The site build and JavaScript/navigation contract checks passed in Actions run 46168293794.
 
+## T01 rendering fix — 29 November 2026
+
+The Today page initially showed the Class Register body because the renderer wrote to the browser-native `window.screen` object instead of the app content element. Both unsafe assignments in `prototype/class-register.html` were corrected to `document.getElementById('screen').innerHTML`. The build now has a CI regression assertion for this.
+
+Browser-tested against the deployed artifact: Today content is distinct; Class Register controls and Add button return when switching back; Today → Class Register CTA works; five drawer routes remain present; no runtime JS errors. GitHub Actions run: 46214193019 (success). Continue to preserve the single shared teacher drawer and do not mark T01 approved until the user verifies it on-device.
+
 ## 7. Overall plan and architecture
 
 - V1 product scope is frozen.
