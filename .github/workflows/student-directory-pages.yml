@@ -113,6 +113,16 @@ jobs:
           assert 'data-admin-filter' in register and 'data-admin-session' in register and 'data-admin-attention' in register, 'A01 interactive controls are incomplete'
           assert 'does not perform attendance, enrolment or finance mutations' in register, 'A01 detail actions must remain read-only'
           print('A01 administrator workspace route, demo-data notice and read-only interactions OK')
+          assert "requestedView==='students'?'students':'overview'" in register, 'A02 direct route is missing'
+          assert 'function renderAdminDirectory()' in register, 'A02 Student Directory renderer is missing'
+          assert 'function adminStudentMatches(st)' in register, 'A02 search/filter matching is missing'
+          for text in ['Search by student name, ID or school', 'data-admin-student-subject', 'data-admin-student-status', 'function openAdminAddStudent()', 'function saveAdminStudent(event)', 'function askArchiveAdminStudent(id)', 'function restoreAdminStudent(id)', 'One student, one permanent record.']:
+              assert text in register, f'A02 is missing required behaviour: {text}'
+          assert 'function persistAdminStudents()' in register and 'localStorage.setItem(ADMIN_STUDENT_KEY' in register, 'A02 demo changes are not persisted locally'
+          assert 'st.archived=true;st.archivedAt=' in register and 'delete st.archivedAt' in register, 'A02 archive must preserve and restore records'
+          assert "data-nav=\\"admin-students\\"" in register, 'A02 is not added to the administrator drawer'
+          assert register.count("id:'STU-000") >= 8, 'A02 sample records are incomplete'
+          print('A02 directory, filters, create, archive/restore and shared drawer checks OK')
           PY
 
       - name: Prepare preview site
