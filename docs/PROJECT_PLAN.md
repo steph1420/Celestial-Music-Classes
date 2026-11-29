@@ -4,7 +4,7 @@
 **Repository:** `steph1420/Celestial-Music-Classes`  
 **Baseline date:** 27 November 2026  
 **Current phase:** Stage 4.5 — interactive UX prototyping and approval  
-**Next screen:** Profile & Preferences (T10)
+**Next screen:** A01 — School Overview
 
 T05 Student Directory v1.2 and T06 Student Profile v2 are approved and locked. See `docs/locked-student-directory-v1.2.md` and `docs/locked-student-profile-v2.md`.
 
