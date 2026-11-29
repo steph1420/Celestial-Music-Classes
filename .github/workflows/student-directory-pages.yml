@@ -111,7 +111,7 @@ jobs:
               assert text in register, f'A01 is missing required content: {text}'
           assert 'function switchToTeacherWorkspace()' in register, 'A01 must provide a route back to Teacher Workspace'
           assert 'data-admin-filter' in register and 'data-admin-session' in register and 'data-admin-attention' in register, 'A01 interactive controls are incomplete'
-          assert 'do not perform attendance, enrolment or finance mutations' in register, 'A01 detail actions must remain read-only'
+          assert 'does not perform attendance, enrolment or finance mutations' in register, 'A01 detail actions must remain read-only'
           print('A01 administrator workspace route, demo-data notice and read-only interactions OK')
           PY
 
