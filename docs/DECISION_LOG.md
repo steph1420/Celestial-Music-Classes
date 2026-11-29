@@ -157,3 +157,12 @@ This file records approved decisions and constraints. New decisions should be ap
 - Do not duplicate the application shell, create new top-level navigation systems or invent disconnected datasets when the existing app already has the relevant data.
 - T01 Home / Today is integrated into the existing app as the `today` page and uses the existing `data.sessions` schedule data. Its class actions route into the existing Attendance page.
 - This is a prototyping/integration rule; it does not authorise production deployment or backend implementation.
+
+
+## T01 render-target regression — corrected (29 November 2026)
+- The first Today implementation hid the floating Add button and changed the title, but the page body remained the Class Register.
+- Root cause: the renderer used the unqualified identifier `screen.innerHTML`. In browsers, `screen` is the built-in `window.screen` object, not the app's `<div id="screen">` content node.
+- Corrected both the Today renderer and the other internal page renderer to write through `document.getElementById('screen').innerHTML`.
+- GitHub Actions now asserts that no unqualified `screen.innerHTML` assignment remains and that Today renders into the actual content element.
+- Browser verification: Today displays a distinct greeting, current-register summary, attendance counts, quick navigation and recent activity; it does not show the Class Register selectors/student attendance rows. Class Register restores its subject/date selectors, student rows and floating Add button. Today → Class Register CTA works. No browser runtime exceptions were recorded.
+- Keep T01 under review until the user confirms on their device.
