@@ -166,3 +166,22 @@ This file records approved decisions and constraints. New decisions should be ap
 - GitHub Actions now asserts that no unqualified `screen.innerHTML` assignment remains and that Today renders into the actual content element.
 - Browser verification: Today displays a distinct greeting, current-register summary, attendance counts, quick navigation and recent activity; it does not show the Class Register selectors/student attendance rows. Class Register restores its subject/date selectors, student rows and floating Add button. Today → Class Register CTA works. No browser runtime exceptions were recorded.
 - Keep T01 under review until the user confirms on their device.
+
+
+## A01 Administrator School Overview — approved and locked (29 November 2026)
+- User reviewed A01 and said: “It's good. Next.”
+- A01 is integrated into the existing Celestial app shell at `prototype/class-register.html`, route `?workspace=admin`.
+- The page is operational and exception-focused: four school summary metrics, today's sessions, needs-attention queue, recent activity and operational snapshot.
+- All displayed records and metrics are illustrative; session and exception detail modals are read-only.
+- Unbuilt administrator modules remain disabled; switch to Teacher Workspace is available.
+- Locked specification: `docs/locked-admin-school-overview-a01.md`.
+
+## A02 Administrator Student Directory — prototype under review (29 November 2026)
+- Integrated inside the same Celestial app at `prototype/class-register.html`, route `?workspace=admin&view=students`.
+- One list row per permanent Student_ID, regardless of number of subject/teacher enrolments.
+- Supports search by name, ID, school or school class; subject/status filters; add student; record summary; archive/restore.
+- Add Student creates only a Student master record; enrolment is not created automatically. Full student create/edit is A03 and full administrator profile is A04.
+- Archive retains the record, history and enrolments; it does not hard-delete or automatically end relationships.
+- DATA-01 guardian requirement remains unresolved; guardian contact is not forced in this prototype.
+- Illustrative sample data and changes are stored separately in browser local storage; no backend sync.
+- A02 is not approved/locked until user review.
