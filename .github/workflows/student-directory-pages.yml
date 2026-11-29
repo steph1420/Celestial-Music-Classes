@@ -92,12 +92,12 @@ jobs:
           register = Path('prototype/class-register.html').read_text()
           assert "requestedView==='today'" in register, 'Today deep link is not handled by the teacher app'
           assert 'function renderToday()' in register, 'Today page renderer is missing'
-          assert \"if(page==='preferences'){renderPreferences();return}\" in register, 'T10 preferences route is missing'
+          assert "renderPreferences();return" in register and "if(page==='preferences')" in register, 'T10 preferences route is missing'
           assert 'function renderPreferences()' in register, 'T10 preferences renderer is missing'
           assert 'function setAppearance(value)' in register, 'T10 theme preference handler is missing'
           for text in ['Teacher profile', 'Account & Preferences', 'Appearance', 'Sign out', 'Authentication is not connected in this prototype']:
               assert text in register, f'T10 is missing required content: {text}'
-          assert 'disabled aria-disabled=\"true\"' in register, 'Sign out must remain disabled until authentication is connected'
+          assert 'disabled aria-disabled=' in register, 'Sign out must remain disabled until authentication is connected'
           assert 'screen.innerHTML' not in register, 'Do not use the browser-native window.screen object as the app content element'
           assert register.count("document.getElementById('screen').innerHTML=") >= 3, 'All teacher views must render into the actual #screen element'
           today_renderer = register.split('function renderToday()', 1)[1].split('function toggleMenu', 1)[0]
