@@ -2,7 +2,7 @@
 
 **Last updated:** 29 November 2026  
 **Current phase:** UX design + interactive prototype approval  
-**Next item:** A01 — School Overview
+**Next item:** A02 — Student Directory
 
 Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress · ⬜ not started · ⏸ blocked by policy/decision
 
@@ -45,8 +45,8 @@ Notes:
 
 | ID | Screen | Status | Notes |
 |---|---|---|---|
-| A01 | School overview | 🟡 | Interactive prototype added to the same app shell at `?workspace=admin`; illustrative data notice, school metrics, sessions, exceptions and recent activity. Await review |
-| A02 | Student directory | ⬜ | Search/filter/create/archive/open profile |
+| A01 | School overview | 🔒 | Approved and locked. Operational overview, sessions, attention queue and recent activity; illustrative/read-only. See `docs/locked-admin-school-overview-a01.md` |
+| A02 | Student directory | 🟡 | Prototype added to same app at `?workspace=admin&view=students`; search, subject/status filters, create, summary, archive/restore. Await review |
 | A03 | Student create/edit | ⬜ | Student master and guardian details |
 | A04 | Student profile | ⬜ | Overview, guardians, enrolments, lessons, attendance, fees, invoices, payments, changes |
 | A05 | Enrolment editor | ⬜ | Create, Change Teacher, end/re-enrol and fee mode |
@@ -74,8 +74,10 @@ Notes:
 | T09 Lesson Detail / Edit | `prototype/teacher-lesson-detail-t09.html` | 🔒 Approved and locked |
 | T09 locked specification | `docs/locked-lesson-detail-t09.md` | 🔒 Approved and committed |
 | T10 Profile & Preferences specification | `docs/locked-teacher-profile-preferences-t10.md` | 🔒 Approved and committed |
-| A01 School Overview review specification | `docs/a01-school-overview-review.md` | 🟡 Awaiting approval |
-| Existing Celestial app: Teacher T01/T10 + Admin A01 | `prototype/class-register.html` | T01 accepted for now; T10 locked; A01 under review |
+| A01 School Overview locked specification | `docs/locked-admin-school-overview-a01.md` | 🔒 Approved and committed |
+| A01 School Overview review notes | `docs/a01-school-overview-review.md` | ✅ Superseded by locked specification |
+| A02 Student Directory review specification | `docs/a02-student-directory-review.md` | 🟡 Awaiting approval |
+| Existing Celestial app: Teacher T01/T10 + Admin A01/A02 | `prototype/class-register.html` | T01 accepted for now; T10 and A01 locked; A02 under review |
 | Teacher Student Directory prototype | `prototype/teacher-student-directory-v1.html` | 🔒 v1 approved and committed |
 | Teacher Student Directory v1.1 | `prototype/teacher-student-directory-v1.1.html` | ⏸ Superseded by v1.2 |
 | Teacher Student Directory v1.2 | `prototype/teacher-student-directory-v1.2.html` | 🔒 Approved and locked |
@@ -117,6 +119,6 @@ Notes:
 
 ## 6. Navigation stability checkpoint (28 November 2026)\n\n- All teacher pages now use the same drawer order: Today, Class Register, My Students, History, Account & Preferences.\n- Canonical routes: Today and Class Register are views inside the main teacher app; My Students, History and Student Profile use their matching approved pages.\n- GitHub Pages entry point now opens the actual teacher app/Class Register, not the Student Directory.\n- Automated JavaScript syntax and navigation-contract checks passed in GitHub Actions run `46214193019`. Browser test also confirmed Today/Register content switching, drawer routes, Preferences rendering and zero runtime exceptions.\n- Local preview must be distributed as a complete same-folder package; opening a single isolated HTML file cannot provide all cross-screen links.\n\n## 7. Next actions
 
-1. Review A01 School Overview at `?workspace=admin` inside `prototype/class-register.html`; preserve the single shared shell and distinguish demonstration data from live records. Lock only after explicit user approval.
-2. Continue with A02 Administrator Student Directory after A01 approval. Keep T02/T04 reconciled with the approved Register/History workflows; do not create redundant teacher screens.
+1. Review A02 Administrator Student Directory at `?workspace=admin&view=students` inside `prototype/class-register.html`; test search, filters, create, summary and archive/restore. Lock only after explicit approval.
+2. Continue with A03 Student Create/Edit after A02 approval. Keep T02/T04 reconciled with the approved Register/History workflows; do not create redundant teacher screens.
 3. Complete remaining administrator UX before production implementation is considered.
