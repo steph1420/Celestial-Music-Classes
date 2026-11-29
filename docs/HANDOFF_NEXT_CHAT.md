@@ -4,7 +4,7 @@
 **Current repository:** https://github.com/steph1420/Celestial-Music-Classes  
 **Branch:** `main`  
 **Project stage:** UX screen-by-screen prototyping and approval  
-**Current screen:** A01 School Overview — interactive administrator-mode prototype in `prototype/class-register.html`; awaiting review
+**Current screen:** A02 Administrator Student Directory — interactive prototype in `prototype/class-register.html`; awaiting review
 
 ## 1. Immediate status
 
@@ -32,7 +32,8 @@ T05 v1 remains preserved as a historical locked baseline. The current locked ver
 - `prototype/teacher-lesson-detail-t09.html` — approved and locked T09 lesson-only detail/edit.
 - `prototype/class-register.html` — existing Celestial app; includes teacher T01/T10 and administrator A01 as workspace-specific routes.
 - `docs/locked-teacher-profile-preferences-t10.md` — approved T10 specification.
-- `docs/a01-school-overview-review.md` — A01 review specification.
+- `docs/locked-admin-school-overview-a01.md` — approved A01 specification.
+- `docs/a02-student-directory-review.md` — A02 review specification.
 - `docs/locked-lesson-detail-t09.md` — T09 locked specification.
 - `docs/locked-class-register.md` — locked Class Register specification.
 - `docs/locked-lesson-notes-panel.md` — locked pop-up decision.
@@ -80,20 +81,24 @@ The user said the existing pop-up is perfect and there is no need to reinvent th
 
 The user tested v1.2 and said: **“Looks perfect!”** Treat it as approved and locked.
 
-## 6. Current task — A01 School Overview (Administrator)
+## 6. Current task — A02 Administrator Student Directory
 
-T10 Profile & Preferences is approved and locked. T01 Home / Today is accepted by the user for now, but not formally locked.
+A01 School Overview is approved and locked. It remains available at `?workspace=admin`.
 
-A01 is added inside the existing Celestial app shell at `prototype/class-register.html`, using the preview route `?workspace=admin`.
-- Review operational metrics, today's schedule, exceptions requiring attention, recent activity and operational snapshot.
-- All data is explicitly illustrative. It is not connected to live school records.
-- Session details and attention-item details are read-only; no attendance, enrolment or finance mutations.
-- The administrator drawer shows School Overview; unbuilt admin modules are disabled rather than fake links. Use its switch action to return to Teacher Workspace.
-- Preserve the same shared header, theme and app shell. Do not create a second standalone administrator app.
+A02 is integrated into the same existing Celestial app shell in `prototype/class-register.html`; direct preview route: `?workspace=admin&view=students`.
+- One row per permanent Student_ID, even if the student has multiple subject/teacher enrolments.
+- Search by student name, ID, school or class.
+- Subject filters: All, Piano, Vocals and Guitar.
+- Status filters: Active (default), Inactive, Archived and All.
+- Row selection/View opens a compact A02 Student Summary; full administrator profile is a separate planned A04 screen.
+- Add student creates a base Student record; it does not create an enrolment. The full create/edit UX remains A03.
+- Archive requires explicit confirmation and retains the record and its enrolments/history. Restore is available from Archived.
+- DATA-01 guardian requirement for minors remains unresolved; do not make guardian contact mandatory.
+- All sample data and mutations are browser-local demonstration data, not live school records or backend-connected.
 - Obtain explicit user approval before locking.
-- Specification: `docs/a01-school-overview-review.md`.
+- Specification: `docs/a02-student-directory-review.md`.
 
-T02 and T04 remain workflow-reconciliation items. The approved Register already contains lesson context and save feedback; History holds recorded changes. Do not create redundant standalone screens unless an actual gap is identified.
+A03 Student Create/Edit is the next administrator screen after A02 approval. A04 is the full administrator Student Profile.
 
 ## 6A. Navigation stability baseline — 28 November 2026
 
@@ -150,4 +155,4 @@ See `docs/OPEN_DECISIONS.md`. Especially authentication/deployment identity, tim
 
 ## 10. Handoff prompt
 
-Continue Celestial from this repository and these documents. Class Register v1.3, Lesson Notes pop-up, History v1.2, T05 Student Directory v1.2, T06 Student Profile v2 and T09 Lesson Detail / Edit are approved and locked. Continue by reviewing A01 School Overview in `prototype/class-register.html` at `?workspace=admin`. T10 Profile & Preferences is approved and locked; T01 Home / Today works on the user's device and is accepted for now. This is the exact teacher app shell from the user's screenshots. Extend it; do not replace it with another app. Preserve all locked screens. Do not start production coding yet.
+Continue Celestial from this repository and these documents. Class Register v1.3, Lesson Notes pop-up, History v1.2, T05 Student Directory v1.2, T06 Student Profile v2 and T09 Lesson Detail / Edit are approved and locked. Continue by reviewing A02 Administrator Student Directory in `prototype/class-register.html` at `?workspace=admin&view=students`. A01 School Overview is approved and locked. T10 Profile & Preferences is approved and locked; T01 Home / Today works on the user's device and is accepted for now. This is the exact teacher app shell from the user's screenshots. Extend it; do not replace it with another app. Preserve all locked screens. Do not start production coding yet.
