@@ -15,13 +15,13 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 | T07 | History — by date | Combined into approved History screen, default mode |
 | T08 | History — by student | Combined into approved History screen, select a student then inspect that student's timeline |
 | T09 | Lesson detail/edit | Approved and locked. Lesson-only detail/edit for Topic Covered, Homework and Remarks; lesson change history; no attendance controls. See `docs/locked-lesson-detail-t09.md`. |
-| T10 | Profile & preferences | Interactive prototype added to the existing Account & Preferences route in `prototype/class-register.html`; teacher identity, theme preference, sign-out shown as unavailable until authentication exists. Awaiting review. |
+| T10 | Profile & preferences | Approved and locked in `prototype/class-register.html`; teacher identity, Light/Dark/System preference and sign-out disabled until AUTH-01 is resolved. See `docs/locked-teacher-profile-preferences-t10.md`. |
 
 ## Administrator workspace — 17 screens
 
 | ID | Screen | Main purpose |
 |---|---|---|
-| A01 | School overview | Students, teachers, recent lessons, provisional items and finance exceptions |
+| A01 | School overview | Interactive prototype under review inside `prototype/class-register.html` at `?workspace=admin`; operational metrics, today's sessions, attention queue and recent activity. Demo-only/read-only. |
 | A02 | Student directory | Search, filter, create, archive and open student |
 | A03 | Student create/edit | Student master and guardians/contact details |
 | A04 | Student profile | Overview, guardians, enrolments, lessons, attendance, fees, invoices, payments and changes |
@@ -60,9 +60,9 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 - Class Register v1.3: `prototype/class-register.html`
 - History v1.2: `prototype/history-v1.2.html`
 - T09 Lesson Detail / Edit: `prototype/teacher-lesson-detail-t09.html` (approved and locked)
-- Existing Celestial teacher app with T01 Home / Today integrated: `prototype/class-register.html` (T01 under review)
+- Existing Celestial app: T01 Home / Today (user accepted for now), T10 Profile & Preferences (approved/locked), and A01 School Overview (under review), all in `prototype/class-register.html`
 - Lesson Notes pop-up: integrated into the Class Register; do not redesign.
 
 ## Locked Teacher Student Directory and Profile
 
-T05 Student Directory v1.2 is approved and locked: `prototype/teacher-student-directory-v1.2.html`; specification: `docs/locked-student-directory-v1.2.md`. T06 Student Profile v2 is approved and locked: `prototype/teacher-student-profile-v2.html`; specification: `docs/locked-student-profile-v2.md`. T09 Lesson Detail / Edit is approved and locked. T01 Home / Today works and is accepted for now, but is not formally locked. The next teacher screen under review is T10 Profile & Preferences, integrated into the same existing application shell.
+T05 Student Directory v1.2 is approved and locked: `prototype/teacher-student-directory-v1.2.html`; specification: `docs/locked-student-directory-v1.2.md`. T06 Student Profile v2 is approved and locked: `prototype/teacher-student-profile-v2.html`; specification: `docs/locked-student-profile-v2.md`. T09 Lesson Detail / Edit is approved and locked. T01 Home / Today works and is accepted for now, but is not formally locked. T10 Profile & Preferences is approved and locked. The current administrator screen under review is A01 School Overview, available inside the same application shell at `?workspace=admin`.
