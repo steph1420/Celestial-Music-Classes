@@ -370,7 +370,7 @@ function loadAdminStudents(){
  try{const saved=JSON.parse(localStorage.getItem(ADMIN_STUDENT_KEY)||'null');if(saved&&Array.isArray(saved.students))return saved.students}catch(e){}
  return JSON.parse(JSON.stringify(ADMIN_STUDENT_SEED));
 }
-let adminStudents=loadAdminStudents(),adminStudentQuery='',adminStudentSubject='All',adminStudentStatus='Active',pendingAdminArchiveId='';
+let adminStudents=loadAdminStudents(),adminStudentQuery='',adminStudentSubject='All',adminStudentStatus='Active',pendingAdminArchiveId='',currentAdminStudentModalId='';
 function persistAdminStudents(){
  try{localStorage.setItem(ADMIN_STUDENT_KEY,JSON.stringify({students:adminStudents}));toast('Saved in this browser only')}
  catch(e){toast('Browser storage unavailable. Changes may not persist.')}
@@ -426,12 +426,13 @@ function renderAdminDirectory(){
 function clearAdminStudentFilters(){adminStudentQuery='';adminStudentSubject='All';adminStudentStatus='Active';renderAdminDirectory()}
 function openAdminStudentSummary(id){
  const st=adminStudents.find(x=>x.id===id);if(!st)return;
+ currentAdminStudentModalId=id;
  const archived=!!st.archived,enrolments=(st.enrolments||[]).map(e=>'<span class="admin-dir-enroltag">'+esc(e.subject)+' · '+esc(e.teacher)+' · '+esc(e.status)+'</span>').join('')||'<span class="hint">No enrolments recorded.</span>';
  const body='<p class="sub">'+esc(st.id)+' · '+(archived?'Archived':esc(st.status))+'</p><div class="admin-dir-modalgrid">'+
  '<div class="admin-dir-modalfield"><span>Date of birth</span><strong>'+(st.dob?esc(st.dob):'Not recorded')+'</strong></div><div class="admin-dir-modalfield"><span>School / class</span><strong>'+esc([st.school,st.schoolClass].filter(Boolean).join(' · ')||'Not recorded')+'</strong></div>'+
  '<div class="admin-dir-modalfield"><span>Address</span><strong>'+esc(st.address||'Not recorded')+'</strong></div><div class="admin-dir-modalfield"><span>Student phone</span><strong>'+esc(st.studentPhone||'Not recorded')+'</strong></div>'+
  '<div class="admin-dir-modalfield"><span>Guardian links</span><strong>'+Number(st.guardianCount||0)+'</strong></div></div><div class="admin-dir-enrolments"><h3>Enrolments</h3>'+enrolments+'</div><p class="admin-dir-foot" style="margin-top:12px">Directory summary only. The full administrator profile is planned for A04.</p>';
- const actions=archived?[['Close','',closeModal],['Restore record','gold',()=>restoreAndCloseAdminStudent(id)]]:[['Close','',closeModal],['Archive student','',()=>askArchiveAdminStudentFromModal(id)]];
+ const actions=archived?[['Close','',closeModal],['Restore record','gold',()=>restoreCurrentAdminStudentFromModal()]]:[['Close','',closeModal],['Archive student','',()=>askArchiveCurrentAdminStudentFromModal()]];
  showModal(st.name,body,actions);
 }
 function openAdminAddStudent(){
@@ -455,7 +456,9 @@ function askArchiveAdminStudent(id){
  const st=adminStudents.find(x=>x.id===id);if(!st||st.archived)return;pendingAdminArchiveId=id;
  showModal('Archive student','<p>Archive <strong>'+esc(st.name)+'</strong> ('+esc(st.id)+')?</p><p class="hint">The record and existing history are retained. It is hidden from the default Active list. This does not delete the student or end enrolments.</p>',[['Cancel','',closeModal],['Archive record','gold',()=>confirmArchiveAdminStudent()]]);
 }
-function askArchiveAdminStudentFromModal(id){closeModal();askArchiveAdminStudent(id)}
+function askArchiveAdminStudentFromModal(id){currentAdminStudentModalId=id;closeModal();askArchiveAdminStudent(id)}
+function askArchiveCurrentAdminStudentFromModal(){askArchiveAdminStudentFromModal(currentAdminStudentModalId)}
+function restoreCurrentAdminStudentFromModal(){const id=currentAdminStudentModalId;closeModal();restoreAdminStudent(id)}
 function confirmArchiveAdminStudent(){
  const st=adminStudents.find(x=>x.id===pendingAdminArchiveId);if(!st)return closeModal();
  st.archived=true;st.archivedAt=new Date().toISOString();persistAdminStudents();pendingAdminArchiveId='';closeModal();renderAdminDirectory();toast('Student archived; record retained');
