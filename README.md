@@ -17,7 +17,8 @@ Celestial is a mobile-first music-school management application for teachers and
 - **Teacher Student Directory v1.1: superseded review refinement.**
 - **Teacher Student Profile v2: approved and locked.**
 - **T09 Lesson Detail / Edit: approved and locked.**
-- **T01 Home / Today: under review, integrated into the existing teacher application.**
+- **T01 Home / Today: working on the user's device; accepted for now (not formally locked).**
+- **T10 Profile & Preferences: interactive prototype under review in the existing teacher app.**
 - **Teacher navigation:** unified across Today, Class Register, My Students, History and Account & Preferences.
 - Production implementation, backend sync, authentication and deployment: not yet authorised/completed.
 
