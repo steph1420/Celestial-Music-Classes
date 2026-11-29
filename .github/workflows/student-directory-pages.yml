@@ -92,7 +92,11 @@ jobs:
           register = Path('prototype/class-register.html').read_text()
           assert "requestedView==='today'" in register, 'Today deep link is not handled by the teacher app'
           assert 'function renderToday()' in register, 'Today page renderer is missing'
-          print('Today route and renderer OK')
+          assert 'screen.innerHTML' not in register, 'Do not use the browser-native window.screen object as the app content element'
+          assert register.count("document.getElementById('screen').innerHTML=") >= 3, 'All teacher views must render into the actual #screen element'
+          today_renderer = register.split('function renderToday()', 1)[1].split('function toggleMenu', 1)[0]
+          assert "document.getElementById('screen').innerHTML=" in today_renderer, 'Today does not render into the actual app content element'
+          print('Today route, renderer target and screen-element regression checks OK')
           PY
 
       - name: Prepare preview site
