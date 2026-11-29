@@ -4,7 +4,7 @@
 **Current repository:** https://github.com/steph1420/Celestial-Music-Classes  
 **Branch:** `main`  
 **Project stage:** UX screen-by-screen prototyping and approval  
-**Current screen:** T10 Profile & Preferences — interactive prototype added inside `prototype/class-register.html`; awaiting review
+**Current screen:** A01 School Overview — interactive administrator-mode prototype in `prototype/class-register.html`; awaiting review
 
 ## 1. Immediate status
 
@@ -19,6 +19,8 @@ Six teacher-facing experiences are approved:
 
 T01 Home / Today has been tested on the user's device and the user said it works and is good for now. It is integrated in `prototype/class-register.html`, but has not been formally locked.
 
+**T10 Profile & Preferences** has been reviewed and approved. It is locked in `docs/locked-teacher-profile-preferences-t10.md`.
+
 T05 v1 remains preserved as a historical locked baseline. The current locked version is T05 v1.2, which opens T06 directly from the student row. T06 v2 is also approved and locked. Previous review prototypes v1/v1.1 remain in the repository as historical files.
 
 ## 2. Files in GitHub
@@ -28,7 +30,9 @@ T05 v1 remains preserved as a historical locked baseline. The current locked ver
 - `prototype/teacher-student-directory-v1.2.html` — current locked T05 Student Directory.
 - `prototype/teacher-student-profile-v2.html` — current locked T06 Student Profile.
 - `prototype/teacher-lesson-detail-t09.html` — approved and locked T09 lesson-only detail/edit.
-- `prototype/class-register.html` — existing Celestial teacher app; includes T01 Home / Today and the T10 Profile & Preferences page via the existing drawer.
+- `prototype/class-register.html` — existing Celestial app; includes teacher T01/T10 and administrator A01 as workspace-specific routes.
+- `docs/locked-teacher-profile-preferences-t10.md` — approved T10 specification.
+- `docs/a01-school-overview-review.md` — A01 review specification.
 - `docs/locked-lesson-detail-t09.md` — T09 locked specification.
 - `docs/locked-class-register.md` — locked Class Register specification.
 - `docs/locked-lesson-notes-panel.md` — locked pop-up decision.
@@ -76,20 +80,20 @@ The user said the existing pop-up is perfect and there is no need to reinvent th
 
 The user tested v1.2 and said: **“Looks perfect!”** Treat it as approved and locked.
 
-## 6. Current task — T10 Profile & Preferences
+## 6. Current task — A01 School Overview (Administrator)
 
-T01 Home / Today is working on the user's device and is accepted for now (not formally locked). T10 is next.
+T10 Profile & Preferences is approved and locked. T01 Home / Today is accepted by the user for now, but not formally locked.
 
-T10 is integrated in the existing **Account & Preferences** drawer destination in `prototype/class-register.html`.
-- Review the teacher identity card and ensure it stays teacher-scoped.
-- Review Light / Dark / System preference selection. It updates the existing local theme preference.
-- Sign out is intentionally disabled. Authentication/deployment identity (AUTH-01) is unresolved and must not be simulated as a real sign-out.
-- Do not add teacher record management, contact editing, finance details or administrator-only controls to this teacher page.
-- Preserve the existing compact Celestial header, drawer, theme and locked Class Register behaviour.
-- Test all interactions and obtain explicit user approval before locking.
-- Tracker: `docs/BUILD_TRACKER.md`; screen list: `docs/UX_BASELINE.md`.
+A01 is added inside the existing Celestial app shell at `prototype/class-register.html`, using the preview route `?workspace=admin`.
+- Review operational metrics, today's schedule, exceptions requiring attention, recent activity and operational snapshot.
+- All data is explicitly illustrative. It is not connected to live school records.
+- Session details and attention-item details are read-only; no attendance, enrolment or finance mutations.
+- The administrator drawer shows School Overview; unbuilt admin modules are disabled rather than fake links. Use its switch action to return to Teacher Workspace.
+- Preserve the same shared header, theme and app shell. Do not create a second standalone administrator app.
+- Obtain explicit user approval before locking.
+- Specification: `docs/a01-school-overview-review.md`.
 
-T02 (Record lesson — context) and T04 (Save result/session detail) remain workflow reconciliation items. The approved Class Register already contains subject/date context and immediate save feedback; History holds recorded changes. Do not create redundant standalone screens unless a real gap is identified and the user approves it.
+T02 and T04 remain workflow-reconciliation items. The approved Register already contains lesson context and save feedback; History holds recorded changes. Do not create redundant standalone screens unless an actual gap is identified.
 
 ## 6A. Navigation stability baseline — 28 November 2026
 
@@ -146,4 +150,4 @@ See `docs/OPEN_DECISIONS.md`. Especially authentication/deployment identity, tim
 
 ## 10. Handoff prompt
 
-Continue Celestial from this repository and these documents. Class Register v1.3, Lesson Notes pop-up, History v1.2, T05 Student Directory v1.2, T06 Student Profile v2 and T09 Lesson Detail / Edit are approved and locked. Continue by reviewing T10 Profile & Preferences in `prototype/class-register.html` (hamburger drawer → Account & Preferences). T01 Home / Today works on the user's device and is accepted for now. This is the exact teacher app shell from the user's screenshots. Extend it; do not replace it with another app. Preserve all locked screens. Do not start production coding yet.
+Continue Celestial from this repository and these documents. Class Register v1.3, Lesson Notes pop-up, History v1.2, T05 Student Directory v1.2, T06 Student Profile v2 and T09 Lesson Detail / Edit are approved and locked. Continue by reviewing A01 School Overview in `prototype/class-register.html` at `?workspace=admin`. T10 Profile & Preferences is approved and locked; T01 Home / Today works on the user's device and is accepted for now. This is the exact teacher app shell from the user's screenshots. Extend it; do not replace it with another app. Preserve all locked screens. Do not start production coding yet.
