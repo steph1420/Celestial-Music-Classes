@@ -106,7 +106,7 @@ jobs:
           print('T10 Profile & Preferences route and gated sign-out checks OK')
           assert "requestedWorkspace==='admin'" in register, 'A01 administrator preview route is missing'
           assert 'function renderAdminOverview()' in register, 'A01 School Overview renderer is missing'
-          assert 'function renderAdminDrawer()' in register, 'A01 administrator drawer is missing'
+          assert "function renderAdminDrawer(active='overview')" in register, 'A01 administrator drawer is missing'
           for text in ['School Overview', 'Demonstration data.', 'Today’s sessions', 'Needs attention', 'Recent activity', 'Operational snapshot']:
               assert text in register, f'A01 is missing required content: {text}'
           assert 'function switchToTeacherWorkspace()' in register, 'A01 must provide a route back to Teacher Workspace'
