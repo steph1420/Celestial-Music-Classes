@@ -120,7 +120,7 @@ jobs:
               assert text in register, f'A02 is missing required behaviour: {text}'
           assert 'function persistAdminStudents()' in register and 'localStorage.setItem(ADMIN_STUDENT_KEY' in register, 'A02 demo changes are not persisted locally'
           assert 'st.archived=true;st.archivedAt=' in register and 'delete st.archivedAt' in register, 'A02 archive must preserve and restore records'
-          assert "data-nav=\\"admin-students\\"" in register, 'A02 is not added to the administrator drawer'
+          assert 'data-nav="admin-students"' in register, 'A02 is not added to the administrator drawer'
           assert register.count("id:'STU-000") >= 8, 'A02 sample records are incomplete'
           print('A02 directory, filters, create, archive/restore and shared drawer checks OK')
           PY
