@@ -670,7 +670,7 @@ function renderAdminStudentProfile(){
  const student=adminStudents.find(st=>st.id===id);
  if(!student){
   adminWorkspace=true;adminCurrentView='student-profile';renderAdminDrawer('students');topTitle.textContent='Student Profile';fab.style.display='none';
-  document.getElementById('screen').innerHTML='<section class="admin-student-profile"><button class="admin-profile-back" type="button" onclick="goAdmin(\\'students\\')">← Back to students</button>'+adminProfileEmpty('Student not found','This Student_ID does not exist in the current directory store. No other student profile has been opened.')+'</section>';
+  document.getElementById('screen').innerHTML='<section class="admin-student-profile"><button class="admin-profile-back" type="button" onclick="goAdmin(\'students\')">← Back to students</button>'+adminProfileEmpty('Student not found','This Student_ID does not exist in the current directory store. No other student profile has been opened.')+'</section>';
   return;
  }
  applyTheme();adminWorkspace=true;adminCurrentView='student-profile';renderAdminDrawer('students');
@@ -716,9 +716,9 @@ function renderAdminStudentProfile(){
   '<p class="admin-profile-footer-note" style="margin-top:10px">Production audit history must be recorded and enforced by the backend; browser-local entries are not an authoritative audit log.</p></section>';
  document.getElementById('screen').innerHTML=
  '<section class="admin-student-profile">'+
-  '<div class="admin-profile-topline"><button class="admin-profile-back" type="button" onclick="goAdmin(\\'students\\')">← Back to students</button><span class="admin-profile-kicker">ADMINISTRATOR / STUDENT RECORD</span></div>'+
+  '<div class="admin-profile-topline"><button class="admin-profile-back" type="button" onclick="goAdmin(\'students\')">← Back to students</button><span class="admin-profile-kicker">ADMINISTRATOR / STUDENT RECORD</span></div>'+
   '<header class="admin-profile-hero"><div class="admin-profile-avatar" aria-label="'+esc(student.name)+'">'+initialsHTML+'</div><div class="admin-profile-identity"><h1 class="admin-profile-name">'+esc(student.name)+'</h1><div class="admin-profile-id">'+esc(student.id)+(age?' · '+age:'')+'</div><div class="admin-profile-badges"><span class="admin-profile-badge '+(archived?'archived':String(student.status).toLowerCase())+'">'+(archived?'Archived':esc(student.status))+'</span><span class="admin-profile-badge">'+enrolments.length+' enrolment'+(enrolments.length===1?'':'s')+'</span></div></div></header>'+
-  '<div class="admin-profile-actions"><button class="action" type="button" onclick="goAdmin(\\'students\\')">Back</button>'+(archived?'<button class="action gold" type="button" onclick="restoreFromAdminProfile(\\''+esc(student.id)+'\\')">Restore record</button>':'<button class="action gold" type="button" onclick="openAdminStudentForm(\\''+esc(student.id)+'\\')">Edit student</button>')+'</div>'+
+  '<div class="admin-profile-actions"><button class="action" type="button" onclick="goAdmin(\'students\')">Back</button>'+(archived?'<button class="action gold" type="button" onclick="restoreFromAdminProfile(\''+esc(student.id)+'\')">Restore record</button>':'<button class="action gold" type="button" onclick="openAdminStudentForm(\''+esc(student.id)+'\')">Edit student</button>')+'</div>'+
   adminProfileTabs()+
   '<section class="admin-profile-section" id="admin-profile-overview"><div class="admin-profile-section-head"><div><h2>Overview</h2><p>Permanent student information and current relationships.</p></div></div><div class="admin-profile-grid">'+personalFields.map(([label,value])=>'<div class="admin-profile-field"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div></section>'+
   guardianSection+
