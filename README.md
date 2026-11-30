@@ -20,7 +20,8 @@ Celestial is a mobile-first music-school management application for teachers and
 - **T01 Home / Today: working on the user's device; accepted for now (not formally locked).**
 - **T10 Profile & Preferences: approved and locked.**
 - **A01 School Overview: approved and locked.**
-- **A02 Administrator Student Directory: interactive prototype under review in the same application.**
+- **A02 Administrator Student Directory: approved and locked.**
+- **A03 Administrator Student Create/Edit: interactive prototype under review in the same application.**
 - **Teacher navigation:** unified across Today, Class Register, My Students, History and Account & Preferences.
 - Production implementation, backend sync, authentication and deployment: not yet authorised/completed.
 
@@ -51,7 +52,8 @@ The GitHub Pages entry point is the actual teacher app (Class Register). My Stud
 - [T06 v2 locked specification](docs/locked-student-profile-v2.md)
 - [T10 Profile & Preferences locked specification](docs/locked-teacher-profile-preferences-t10.md)
 - [A01 School Overview locked specification](docs/locked-admin-school-overview-a01.md)
-- [A02 Student Directory review specification](docs/a02-student-directory-review.md)
+- [A02 Student Directory locked specification](docs/locked-admin-student-directory-a02.md)
+- [A03 Student Create/Edit review specification](docs/a03-student-create-edit-review.md)
 
 Historical T05/T06 review prototypes remain in the repository but are not the current approved versions.
 
