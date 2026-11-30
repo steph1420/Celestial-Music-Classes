@@ -206,3 +206,24 @@ This file records approved decisions and constraints. New decisions should be ap
 - Save/Cancel are explicit and at the end of the form. Enrolments are not created/edited here; A05 handles them.
 - DATA-01 remains unresolved, so no guardian admission requirement is imposed.
 - Prototype data and saves use browser local storage and a demonstration audit array, not a backend. A03 is not approved/locked until user review.
+
+
+## A03 Administrator Student Create/Edit — approved and locked (30 November 2026)
+- User reviewed the deployed A03 form and said: “Looks good enough for now. Lock it. Next.”
+- A03 is integrated in the existing app at `prototype/class-register.html`, route `?workspace=admin&view=student-form`.
+- Personal Details, optional Parent/Guardian information with shared Guardian links, and Additional Notes are the three form sections.
+- Student_ID is generated on Create and immutable on Edit; Save/Cancel are explicit and at the end.
+- DATA-01 remains unresolved; guardian information is optional. When enabled, each linked Guardian needs a phone number and at least one Guardian link.
+- Enrolments remain separate in A05; no enrolment is created from A03.
+- Locked specification: `docs/locked-admin-student-create-edit-a03.md`.
+
+## A04 Administrator Student Profile — prototype under review (30 November 2026)
+- Integrated in the same Celestial app at `prototype/class-register.html`, route `?workspace=admin&view=student-profile&studentId=...`.
+- A02 Student Summary now offers a Full profile action; A04 also supports direct Student_ID routing.
+- Sections: Overview, Guardians, Enrolments, Learning, Attendance, Finance and Changes.
+- Admin profile resolves shared Guardian records through Student_Guardians links. It makes clear when guardian info is hidden from the teacher workspace while links remain stored.
+- Current local Class Register snapshot may be shown for Learning/Attendance; it is explicitly not a complete historical record.
+- Finance is shown as unavailable/empty until financial data and FIN-01 currency/policies are configured. No balances or amounts are invented.
+- Changes are limited to local A03 demonstration audit events for the selected Student_ID. This is not production audit.
+- Unknown Student_ID has an explicit not-found state.
+- A04 is not approved/locked until user review.
