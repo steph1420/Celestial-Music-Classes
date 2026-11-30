@@ -4,7 +4,7 @@
 **Current repository:** https://github.com/steph1420/Celestial-Music-Classes  
 **Branch:** `main`  
 **Project stage:** UX screen-by-screen prototyping and approval  
-**Current screen:** A03 Administrator Student Create/Edit — interactive prototype in `prototype/class-register.html`; awaiting review
+**Current screen:** A04 Administrator Student Profile — interactive prototype in `prototype/class-register.html`; awaiting review
 
 ## 1. Immediate status
 
@@ -35,7 +35,9 @@ T05 v1 remains preserved as a historical locked baseline. The current locked ver
 - `docs/locked-admin-school-overview-a01.md` — approved A01 specification.
 - `docs/locked-admin-student-directory-a02.md` — approved A02 specification.
 - `docs/a02-student-directory-review.md` — superseded A02 review notes.
-- `docs/a03-student-create-edit-review.md` — A03 review specification.
+- `docs/locked-admin-student-create-edit-a03.md` — approved A03 specification.
+- `docs/a03-student-create-edit-review.md` — superseded A03 review notes.
+- `docs/a04-student-profile-review.md` — A04 review specification.
 - `docs/locked-lesson-detail-t09.md` — T09 locked specification.
 - `docs/locked-class-register.md` — locked Class Register specification.
 - `docs/locked-lesson-notes-panel.md` — locked pop-up decision.
@@ -83,27 +85,26 @@ The user said the existing pop-up is perfect and there is no need to reinvent th
 
 The user tested v1.2 and said: **“Looks perfect!”** Treat it as approved and locked.
 
-## 6. Current task — A03 Administrator Student Create/Edit
+## 6. Current task — A04 Administrator Student Profile
 
-A01 School Overview and A02 Student Directory are approved and locked. A02 is available at `?workspace=admin&view=students`.
+A01 School Overview, A02 Student Directory and A03 Student Create/Edit are approved and locked. A02 is at `?workspace=admin&view=students`; A03 is at `?workspace=admin&view=student-form`.
 
-A03 is integrated into the same Celestial app shell in `prototype/class-register.html`.
-- Create route: `?workspace=admin&view=student-form`.
-- Edit route: `?workspace=admin&view=student-form&studentId=STU-0001` (replace with the selected permanent ID).
-- A02 Add student and Edit actions open A03.
-- Full-page form sections: Personal Details, Parent / Guardian information and Additional Notes.
-- Student_ID is generated on Create and immutable on Edit.
-- Guardian section is optional because DATA-01 remains unresolved. If enabled, at least one guardian is required and each linked guardian must have a phone number; other guardian fields are optional.
-- Guardian contact fields are shared at Guardian-record level; student relationship/primary flag belongs to the link. Removing a link does not delete the shared Guardian record.
-- Turning guardian information off hides it but preserves existing links/contact records.
-- Enrolments remain separate in A05. Do not create enrolments when saving A03.
-- Active/Inactive is record status; archive remains an A02 lifecycle action.
-- Save is explicit, Cancel discards the draft; both appear at the end of the form.
-- Sample data and changes are browser-local only. No backend, production permissions or sync.
+A04 is integrated into the same Celestial app shell in `prototype/class-register.html`.
+- Direct preview: `?workspace=admin&view=student-profile&studentId=STU-0002`.
+- Open from A02 Student Summary using **Full profile**.
+- Header includes name, permanent Student_ID, age (when DOB exists), status, enrolment count and Edit Student → A03. Archived records expose Restore.
+- Sections: Overview, Guardians, Enrolments, Learning, Attendance, Finance and Changes.
+- Shared Guardian records resolve through the student's Guardian links. If hidden from the teacher workspace, the administrator profile explains that the stored links remain retained.
+- Enrolments remain separate relationships; mutation belongs to A05.
+- Learning/Attendance shows only the current local register snapshot when available; it does not claim complete lesson or attendance history.
+- Finance is intentionally an empty/unconnected state. No currency values, fee balances, invoices or payment amounts are fabricated; FIN-01 and finance rules remain unresolved. Related workflows are A12–A14.
+- Changes shows available local A03 demonstration audit events for that Student_ID only. Production audit must be backend-enforced.
+- Unknown Student_ID shows a not-found state; never open another student's record.
+- All data is browser-local demonstration data. No backend/synchronisation.
 - Review and obtain explicit approval before locking.
-- Specification: `docs/a03-student-create-edit-review.md`.
+- Specification: `docs/a04-student-profile-review.md`.
 
-A04 Administrator Student Profile follows after A03 approval.
+A05 Enrolment Editor follows after A04 approval.
 
 ## 6A. Navigation stability baseline — 28 November 2026
 
@@ -160,4 +161,4 @@ See `docs/OPEN_DECISIONS.md`. Especially authentication/deployment identity, tim
 
 ## 10. Handoff prompt
 
-Continue Celestial from this repository and these documents. Class Register v1.3, Lesson Notes pop-up, History v1.2, T05 Student Directory v1.2, T06 Student Profile v2 and T09 Lesson Detail / Edit are approved and locked. Continue by reviewing A03 Administrator Student Create/Edit in `prototype/class-register.html` at `?workspace=admin&view=student-form`. A01 School Overview and A02 Student Directory are approved and locked. T10 Profile & Preferences is approved and locked; T01 Home / Today works on the user's device and is accepted for now. This is the exact teacher app shell from the user's screenshots. Extend it; do not replace it with another app. Preserve all locked screens. Do not start production coding yet.
+Continue Celestial from this repository and these documents. Class Register v1.3, Lesson Notes pop-up, History v1.2, T05 Student Directory v1.2, T06 Student Profile v2 and T09 Lesson Detail / Edit are approved and locked. Continue by reviewing A04 Administrator Student Profile in `prototype/class-register.html` at `?workspace=admin&view=student-profile&studentId=STU-0002`. A01–A03 are approved and locked. A01 School Overview and A02 Student Directory are approved and locked. T10 Profile & Preferences is approved and locked; T01 Home / Today works on the user's device and is accepted for now. This is the exact teacher app shell from the user's screenshots. Extend it; do not replace it with another app. Preserve all locked screens. Do not start production coding yet.
