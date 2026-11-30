@@ -185,3 +185,24 @@ This file records approved decisions and constraints. New decisions should be ap
 - DATA-01 guardian requirement remains unresolved; guardian contact is not forced in this prototype.
 - Illustrative sample data and changes are stored separately in browser local storage; no backend sync.
 - A02 is not approved/locked until user review.
+
+
+## A02 Administrator Student Directory — approved and locked (30 November 2026)
+- User reviewed A02 and said: “It's good. Next.”
+- A02 is integrated into the existing Celestial app shell at `prototype/class-register.html`, route `?workspace=admin&view=students`.
+- One row per permanent Student_ID; search, subject/status filters, compact summary, Add student and Edit entry points, archive/restore.
+- Add and Edit open A03. Full administrator profile remains A04.
+- Archive is non-destructive; it does not delete the student, history or enrolments.
+- Locked specification: `docs/locked-admin-student-directory-a02.md`.
+
+## A03 Administrator Student Create/Edit — prototype under review (30 November 2026)
+- Integrated as a full-page form inside the same Celestial application shell: `prototype/class-register.html`, route `?workspace=admin&view=student-form`.
+- Create generates a permanent Student_ID. Edit displays it read-only.
+- Personal details include name, DOB, student phone, address, school, class, optional photo URL and Active/Inactive status.
+- Optional Guardian section reuses shared Guardian records. If enabled, at least one link and a phone number for every linked guardian are required; other guardian fields are optional.
+- Guardian relationship/primary designation belongs to each student–guardian link. Shared contact edits affect all linked students. Removing a link does not delete the Guardian master.
+- Turning the Guardian section off preserves existing links and shared contact records.
+- Additional Notes are a continuous student note; they are not lesson-specific notes.
+- Save/Cancel are explicit and at the end of the form. Enrolments are not created/edited here; A05 handles them.
+- DATA-01 remains unresolved, so no guardian admission requirement is imposed.
+- Prototype data and saves use browser local storage and a demonstration audit array, not a backend. A03 is not approved/locked until user review.
