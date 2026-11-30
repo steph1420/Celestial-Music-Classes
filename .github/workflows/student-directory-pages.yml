@@ -113,16 +113,32 @@ jobs:
           assert 'data-admin-filter' in register and 'data-admin-session' in register and 'data-admin-attention' in register, 'A01 interactive controls are incomplete'
           assert 'does not perform attendance, enrolment or finance mutations' in register, 'A01 detail actions must remain read-only'
           print('A01 administrator workspace route, demo-data notice and read-only interactions OK')
-          assert "requestedView==='students'?'students':'overview'" in register, 'A02 direct route is missing'
+          assert "requestedView==='students'?'students':requestedView==='student-form'?'student-form':'overview'" in register, 'A02/A03 administrator routes are missing'
           assert 'function renderAdminDirectory()' in register, 'A02 Student Directory renderer is missing'
           assert 'function adminStudentMatches(st)' in register, 'A02 search/filter matching is missing'
-          for text in ['Search by student name, ID or school', 'data-admin-student-subject', 'data-admin-student-status', 'function openAdminAddStudent()', 'function saveAdminStudent(event)', 'function askArchiveAdminStudent(id)', 'function restoreAdminStudent(id)', 'One student, one permanent record.']:
+          for text in ['Search by student name, ID or school', 'data-admin-student-subject', 'data-admin-student-status', 'function openAdminAddStudent()', 'function openAdminStudentForm(id,skipRoute)', 'function askArchiveAdminStudent(id)', 'function restoreAdminStudent(id)', 'One student, one permanent record.']:
               assert text in register, f'A02 is missing required behaviour: {text}'
           assert 'function persistAdminStudents()' in register and 'localStorage.setItem(ADMIN_STUDENT_KEY' in register, 'A02 demo changes are not persisted locally'
           assert 'st.archived=true;st.archivedAt=' in register and 'delete st.archivedAt' in register, 'A02 archive must preserve and restore records'
           assert 'data-nav="admin-students"' in register, 'A02 is not added to the administrator drawer'
           assert register.count("id:'STU-000") >= 8, 'A02 sample records are incomplete'
           print('A02 directory, filters, create, archive/restore and shared drawer checks OK')
+          assert "requestedView==='student-form'" in register and "openAdminStudentForm(entryParams.get('studentId')||'',true)" in register, 'A03 direct create/edit route is missing'
+          assert 'function renderAdminStudentForm()' in register and 'function saveAdminStudentForm(event)' in register, 'A03 form render/save handlers are missing'
+          for text in ['Personal details', 'Parent / Guardian information', 'Additional Notes', 'STUDENT NAME', 'DATE OF BIRTH', 'HOME ADDRESS', 'PROFILE PHOTO URL', 'RECORD STATUS', 'Save is explicit; leaving this form without saving discards the draft.', 'Enrolments are not created or changed here.']:
+              assert text in register, f'A03 is missing required form content: {text}'
+          assert 'function captureAdminStudentForm()' in register, 'A03 draft capture is missing'
+          assert 'Every linked guardian must have a phone number.' in register, 'A03 required guardian phone validation is missing'
+          assert 'Add at least one guardian' in register, 'A03 guardian-link minimum validation is missing'
+          assert 'Hiding guardian information does not unlink or overwrite existing shared contacts.' in register, 'A03 must retain existing guardian links when section is disabled'
+          assert 'Shared contact · linked to ' in register, 'A03 does not identify shared guardian contacts'
+          assert 'function adminNextStudentId()' in register and "id:adminNextStudentId()" in register, 'A03 permanent Student_ID generation is missing'
+          assert 'localStorage.setItem(ADMIN_DIRECTORY_STORE_KEY' in register, 'A03 canonical local storage is missing'
+          assert 'adminDirectoryAudit.unshift' in register, 'A03 local change audit is missing'
+          assert 'openAdminStudentForm(el.dataset.adminStudentEdit)' in register, 'A03 edit action is missing from A02 rows'
+          assert 'function openAdminAddStudent(){openAdminStudentForm()}' in register, 'A02 Add student does not open the full A03 form'
+          assert 'openAdminStudentForm(currentAdminStudentModalId)' in register, 'A02 summary does not link to A03 edit'
+          print('A03 full-page create/edit, guardian linking, validation, stable IDs and navigation checks OK')
           PY
 
       - name: Prepare preview site
