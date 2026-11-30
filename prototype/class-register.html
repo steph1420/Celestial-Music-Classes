@@ -366,6 +366,84 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:backgr
  .admin-student-form-actions .action{flex:1;min-height:44px}
 }
 
+
+/* A04 Administrator Student Profile — structured record view in shared Celestial app */
+.admin-student-profile{display:flex;flex-direction:column;gap:14px;max-width:900px}
+.admin-profile-topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-profile-back{border:0;background:transparent;padding:7px 0;color:var(--muted);font-size:11px;font-weight:700}
+.admin-profile-kicker{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.admin-profile-hero{display:flex;align-items:center;gap:14px;padding:17px;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.admin-profile-avatar{width:58px;height:58px;border-radius:50%;background:var(--gold-soft);color:var(--ink);display:grid;place-items:center;font-size:17px;font-weight:800;flex:none;overflow:hidden}
+.admin-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.admin-profile-identity{min-width:0;flex:1}
+.admin-profile-name{font:25px/1.2 Georgia,serif;color:var(--ink);margin:0 0 5px;overflow-wrap:anywhere}
+.admin-profile-id{font-size:10px;color:var(--muted)}
+.admin-profile-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.admin-profile-badge{display:inline-flex;border:1px solid var(--line);background:var(--surface2);border-radius:99px;padding:5px 8px;font-size:9px;font-weight:700;color:var(--muted)}
+.admin-profile-badge.active{background:var(--green-bg);color:var(--green)}
+.admin-profile-badge.inactive{background:var(--surface2);color:var(--muted)}
+.admin-profile-badge.archived{background:var(--amber-bg);color:var(--amber)}
+.admin-profile-actions{display:flex;align-items:center;gap:7px;flex:none}
+.admin-profile-tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:2px 0 7px;border-bottom:1px solid var(--line)}
+.admin-profile-tabs::-webkit-scrollbar{display:none}
+.admin-profile-tab{flex:none;border:1px solid var(--line);border-radius:99px;background:var(--surface2);color:var(--muted);padding:8px 11px;font-size:10px;font-weight:700}
+.admin-profile-tab.active{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));color:var(--ink)}
+.admin-profile-section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;scroll-margin-top:12px;box-shadow:var(--shadow)}
+.admin-profile-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+.admin-profile-section-head h2{font:19px Georgia,serif;margin:0;color:var(--ink)}
+.admin-profile-section-head p{font-size:10px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+.admin-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.admin-profile-field{min-width:0;padding:10px 0;border-top:1px solid var(--line)}
+.admin-profile-field:nth-child(-n+2){border-top:0}
+.admin-profile-field span{display:block;font-size:9px;color:var(--muted)}
+.admin-profile-field strong{display:block;font-size:12px;color:var(--ink);margin-top:5px;overflow-wrap:anywhere}
+.admin-profile-card-list{display:flex;flex-direction:column;gap:9px}
+.admin-profile-subcard{border:1px solid var(--line);border-radius:11px;padding:12px;background:var(--surface2)}
+.admin-profile-subcard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.admin-profile-subcard-head strong{display:block;font-size:12px;color:var(--ink)}
+.admin-profile-subcard-head small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.admin-profile-subcard p{font-size:10px;color:var(--muted);line-height:1.5;margin:8px 0 0;overflow-wrap:anywhere}
+.admin-profile-contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.admin-profile-contact span{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.admin-profile-empty{border:1px dashed var(--line);border-radius:11px;padding:18px 13px;color:var(--muted);font-size:10px;line-height:1.5;text-align:center}
+.admin-profile-empty strong{display:block;color:var(--ink);font-size:12px;margin-bottom:4px}
+.admin-profile-notice{border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));background:var(--gold-soft);border-radius:9px;padding:9px 11px;color:var(--ink);font-size:9px;line-height:1.5;margin-bottom:11px}
+.admin-profile-activity{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.admin-profile-activity:first-child{border-top:0;padding-top:0}
+.admin-profile-activity-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:5px;flex:none}
+.admin-profile-activity-main{min-width:0;flex:1}
+.admin-profile-activity-main strong{display:block;font-size:11px;color:var(--ink)}
+.admin-profile-activity-main small{display:block;font-size:9px;color:var(--muted);margin-top:4px;line-height:1.45}
+.admin-profile-finance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.admin-profile-finance-tile{border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--surface2)}
+.admin-profile-finance-tile strong{display:block;font:20px Georgia,serif;color:var(--ink)}
+.admin-profile-finance-tile span{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.admin-profile-lesson-row{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:9px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.admin-profile-lesson-row:first-child{border-top:0}
+.admin-profile-lesson-date{font-size:9px;color:var(--muted)}
+.admin-profile-lesson-main strong{font-size:11px;display:block;color:var(--ink)}
+.admin-profile-lesson-main small{font-size:9px;color:var(--muted);display:block;margin-top:4px;line-height:1.45}
+.admin-profile-status{font-size:9px;font-weight:750;border-radius:99px;padding:5px 7px;white-space:nowrap}
+.admin-profile-status.present{color:var(--green);background:var(--green-bg)}
+.admin-profile-status.absent{color:var(--red);background:var(--red-bg)}
+.admin-profile-status.leave{color:var(--amber);background:var(--amber-bg)}
+.admin-profile-status.unmarked{color:var(--muted);background:var(--surface2)}
+.admin-profile-footer-note{font-size:9px;color:var(--muted);line-height:1.5;margin:0}
+@media(max-width:620px){
+ .admin-profile-hero{align-items:flex-start;flex-wrap:wrap;padding:14px}
+ .admin-profile-avatar{width:48px;height:48px}
+ .admin-profile-name{font-size:22px}
+ .admin-profile-actions{width:100%;padding-left:61px}
+ .admin-profile-actions .action{flex:1;min-height:41px}
+ .admin-profile-section{padding:13px}
+ .admin-profile-grid{grid-template-columns:1fr}
+ .admin-profile-field:nth-child(2){border-top:1px solid var(--line)}
+ .admin-profile-field:first-child{border-top:0}
+ .admin-profile-finance-grid{grid-template-columns:1fr}
+ .admin-profile-lesson-row{grid-template-columns:70px minmax(0,1fr);gap:7px}
+ .admin-profile-lesson-row .admin-profile-status{grid-column:2;justify-self:start}
+}
+
 </style></head><body><div class="app" id="app"><header class="topbar"><button class="icon" aria-label="Open menu" onclick="toggleMenu()">☰</button><div class="brand">Celestial</div><div class="top-divider"></div><div class="top-title" id="topTitle">Class Register</div><div class="spacer"></div><span class="saved" id="saveState">✓ Saved</span><button class="icon" id="undoBtn" title="Undo register change" onclick="undo()">↶</button><button class="icon" id="redoBtn" title="Redo register change" onclick="redo()">↷</button><button class="icon theme-toggle" id="themeBtn" title="Switch theme" onclick="cycleTheme()">☾</button></header><main class="layout"><div id="screen" class="page"></div></main><div class="bulkbar" id="bulkbar"></div><button class="fab" id="fab" onclick="addStudent()" aria-label="Add student">＋</button><div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><section class="modal" id="modal"></section></div><div class="menu" id="menu" onclick="if(event.target===this)toggleMenu()"><aside class="drawer"><div class="brand">Celestial</div><button class="navitem" data-nav="today" onclick="go('today')">⌂ &nbsp; Today</button><button class="navitem" data-nav="register" onclick="go('register')">▤ &nbsp; Class Register</button><button class="navitem" data-nav="students" onclick="go('students')">♙ &nbsp; My Students</button><button class="navitem" data-nav="history" onclick="go('history')">◷ &nbsp; History</button><button class="navitem" data-nav="preferences" onclick="go('preferences')">⚙ &nbsp; Account & Preferences</button></aside></div><div class="toast" id="toast"></div></div>
 <script>
 const KEY='celestial-register-v2';const initial={theme:'light',teacher:'Stephen Lakra',subject:'Piano',date:'2026-11-27',students:[{id:1,name:'Aarav Sharma',subject:'Piano',status:'Present',topic:'C major scale and broken chords',homework:'Practise hands separately, 10 minutes daily.',remarks:'Good progress with finger positioning.'},{id:2,name:'Ananya Das',subject:'Piano',status:'Present',topic:'',homework:'',remarks:''},{id:3,name:'Misha Singh',subject:'Piano',status:'Unmarked',topic:'',homework:'',remarks:''},{id:4,name:'Rohan Kumar',subject:'Piano',status:'Unmarked',topic:'',homework:'',remarks:''},{id:5,name:'Ishita Roy',subject:'Vocals',status:'Unmarked',topic:'',homework:'',remarks:''}],audit:[]};let state=load(),registerUndo=[],registerRedo=[],generalUndo=[],generalRedo=[],navStack=['register'],selected=new Set(),selectMode=false,longTimer=null,longTriggered=false,clipboard=null,currentStudent=null,toastTimer=null,themePref=state.theme||'light';function load(){try{return {...structuredClone(initial),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return structuredClone(initial)}}function persist(){document.getElementById('saveState').textContent='Saving…';localStorage.setItem(KEY,JSON.stringify(state));setTimeout(()=>document.getElementById('saveState').textContent='✓ Saved',180)}function snapshot(){return JSON.stringify(state.students)}function commit(label,before){registerUndo.push({label,before,after:snapshot()});if(registerUndo.length>100)registerUndo.shift();registerRedo=[];state.audit.push({label,when:new Date().toLocaleString()});if(state.audit.length>150)state.audit.shift();persist();updateHistoryButtons()}function updateHistoryButtons(){undoBtn.disabled=!registerUndo.length;redoBtn.disabled=!registerRedo.length}function undo(){if(!registerUndo.length)return;let x=registerUndo.pop();registerRedo.push({label:x.label,before:x.before,after:snapshot()});state.students=JSON.parse(x.before);persist();render();toast('Undid: '+x.label);updateHistoryButtons()}function redo(){if(!registerRedo.length)return;let x=registerRedo.pop();registerUndo.push({label:x.label,before:snapshot(),after:x.after});state.students=JSON.parse(x.after);persist();render();toast('Redid: '+x.label);updateHistoryButtons()}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function initials(n){return n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1900)}function applyTheme(){document.documentElement.dataset.theme=themePref==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):themePref;themeBtn.textContent=themePref==='dark'?'☀':themePref==='light'?'☾':'◐';document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}function cycleTheme(){themePref=themePref==='light'?'dark':themePref==='dark'?'system':'light';state.theme=themePref;persist();applyTheme();toast('Theme: '+themePref[0].toUpperCase()+themePref.slice(1))}function count(s){return state.students.filter(x=>x.subject===state.subject&&x.status===s).length}function visible(){return state.students.filter(x=>x.subject===state.subject)}function render(){setActiveNav('register');applyTheme();let rows=visible();let html=`<section class="class-meta"><div class="fieldbox"><label>Subject</label><select aria-label="Subject" onchange="state.subject=this.value;selected.clear();selectMode=false;persist();render()"><option ${state.subject==='Piano'?'selected':''}>Piano</option><option ${state.subject==='Vocals'?'selected':''}>Vocals</option><option ${state.subject==='Guitar'?'selected':''}>Guitar</option></select></div><div class="fieldbox"><label>Class date</label><input class="date-input" aria-label="Class date" type="date" value="${state.date}" onchange="state.date=this.value;persist();render()"></div></section><section class="summary"><div class="stat present">${count('Present')} Present</div><div class="stat absent">${count('Absent')} Absent</div><div class="stat leave">${count('Leave')} Leave</div><div class="stat unmarked">${count('Unmarked')} Unmarked</div></section><div class="list-head"><strong>${rows.length} students</strong><span class="hint">${selectMode?'Tap students to select':'Press and hold to select multiple'}</span></div><div class="student-list ${selectMode?'selecting':''}" id="studentList">${rows.map(s=>`<article class="student ${selected.has(s.id)?'selected':''}" data-id="${s.id}" onpointerdown="pointerDown(event,${s.id})" onpointerup="pointerUp()" onpointerleave="pointerCancel()" onpointercancel="pointerCancel()" onclick="rowClick(event,${s.id})"><div class="check">${selected.has(s.id)?'✓':''}</div><div class="student-info"><div class="student-name">${esc(s.name)}</div><div class="student-sub">${s.topic?esc(s.topic):'Lesson details not added'}</div></div><div class="quick-attendance" role="group" aria-label="Quick attendance for ${esc(s.name)}"><button class="quick-mark ${s.status==='Present'?'is-present':''}" aria-label="Mark ${esc(s.name)} present" aria-pressed="${s.status==='Present'}" onclick="event.stopPropagation();changeStatus(${s.id},'Present')">P</button><button class="quick-mark ${s.status==='Absent'?'is-absent':''}" aria-label="Mark ${esc(s.name)} absent" aria-pressed="${s.status==='Absent'}" onclick="event.stopPropagation();changeStatus(${s.id},'Absent')">A</button></div><span class="arrow">›</span></article>`).join('')||'<div class="empty">No students for this subject.</div>'}</div>`;document.getElementById('screen').innerHTML=html;topTitle.textContent=({register:'Class Register',students:'My Students',history:'History',preferences:'Account & Preferences'})[navStack.at(-1)]||'Class Register';fab.style.display=navStack.at(-1)==='register'?'block':'none';updateHistoryButtons();renderBulk()}let page='register';function openAppPage(page, studentId){
@@ -457,15 +535,18 @@ function persistAdminStudents(){
  }catch(e){toast('Browser storage unavailable. Changes may not persist.');return false}
 }
 function goAdmin(view,studentId){
- if(!['overview','students','student-form'].includes(view))return;
+ if(!['overview','students','student-form','student-profile'].includes(view))return;
  adminCurrentView=view;
  const route=new URL(location.href);route.searchParams.set('workspace','admin');
  if(view==='overview'){route.searchParams.delete('view');route.searchParams.delete('studentId')}
  else if(view==='students'){route.searchParams.set('view','students');route.searchParams.delete('studentId')}
- else{route.searchParams.set('view','student-form');if(studentId)route.searchParams.set('studentId',studentId);else route.searchParams.delete('studentId')}
+ else{route.searchParams.set('view',view);if(studentId)route.searchParams.set('studentId',studentId);else route.searchParams.delete('studentId')}
  history.replaceState({celestialAdmin:view},'',route.href);
  toggleMenu(false);renderAdminDrawer(view==='overview'?'overview':'students');
- if(view==='overview')renderAdminOverview();else if(view==='students')renderAdminDirectory();else renderAdminStudentForm();
+ if(view==='overview')renderAdminOverview();
+ else if(view==='students')renderAdminDirectory();
+ else if(view==='student-form')renderAdminStudentForm();
+ else renderAdminStudentProfile();
 }
 function adminStudentMatches(st){
  const q=adminStudentQuery.trim().toLocaleLowerCase();
@@ -520,7 +601,7 @@ function openAdminStudentSummary(id){
  '<div class="admin-dir-modalfield"><span>Date of birth</span><strong>'+(st.dob?esc(st.dob):'Not recorded')+'</strong></div><div class="admin-dir-modalfield"><span>School / class</span><strong>'+esc([st.school,st.schoolClass].filter(Boolean).join(' · ')||'Not recorded')+'</strong></div>'+
  '<div class="admin-dir-modalfield"><span>Address</span><strong>'+esc(st.address||'Not recorded')+'</strong></div><div class="admin-dir-modalfield"><span>Student phone</span><strong>'+esc(st.studentPhone||'Not recorded')+'</strong></div>'+
  '<div class="admin-dir-modalfield"><span>Guardian links</span><strong>'+Number(st.guardianCount||0)+'</strong></div></div><div class="admin-dir-enrolments"><h3>Enrolments</h3>'+enrolments+'</div><p class="admin-dir-foot" style="margin-top:12px">Directory summary only. The full administrator profile is planned for A04.</p>';
- const actions=archived?[['Close','',closeModal],['Restore record','gold',()=>restoreCurrentAdminStudentFromModal()]]:[['Close','',closeModal],['Archive student','',()=>askArchiveCurrentAdminStudentFromModal()],['Edit student','gold',()=>openAdminStudentForm(currentAdminStudentModalId)]];
+ const actions=archived?[['Close','',closeModal],['Restore record','gold',()=>restoreCurrentAdminStudentFromModal()],['Full profile','',()=>openAdminStudentProfile(currentAdminStudentModalId)]]:[['Close','',closeModal],['Archive student','',()=>askArchiveCurrentAdminStudentFromModal()],['Edit student','',()=>openAdminStudentForm(currentAdminStudentModalId)],['Full profile','gold',()=>openAdminStudentProfile(currentAdminStudentModalId)]];
  showModal(st.name,body,actions);
 }
 function openAdminAddStudent(){openAdminStudentForm()}
@@ -556,6 +637,105 @@ function adminGuardianSharedCount(guardianId){
  if(!guardianId)return 0;
  return adminStudents.filter(st=>st.id!==adminStudentFormId&&(st.guardianLinks||[]).some(link=>link.guardianId===guardianId)).length;
 }
+
+let adminProfileActiveSection='overview';
+function openAdminStudentProfile(id){
+ const student=adminStudents.find(st=>st.id===id);
+ if(!student){toast('Student record not found.');return}
+ closeModal();
+ goAdmin('student-profile',id);
+}
+function adminProfileAge(dob){
+ if(!dob)return '';
+ const birth=new Date(dob+'T12:00:00');if(Number.isNaN(birth.getTime()))return '';
+ const now=new Date();let age=now.getFullYear()-birth.getFullYear();
+ if(now.getMonth()<birth.getMonth()||(now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))age--;
+ return age>=0?age+' years':'';
+}
+function adminProfileDate(value){
+ if(!value)return 'Not recorded';
+ const d=new Date(value.includes('T')?value:value+'T12:00:00');
+ return Number.isNaN(d.getTime())?esc(value):d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+function adminProfileEmpty(title,body){
+ return '<div class="admin-profile-empty"><strong>'+esc(title)+'</strong>'+esc(body)+'</div>';
+}
+function adminProfileTabs(){
+ const labels=[['overview','Overview'],['guardians','Guardians'],['enrolments','Enrolments'],['learning','Learning'],['attendance','Attendance'],['finance','Finance'],['changes','Changes']];
+ return '<nav class="admin-profile-tabs" aria-label="Student profile sections">'+labels.map(([id,label])=>'<button type="button" class="admin-profile-tab '+(adminProfileActiveSection===id?'active':'')+'" data-profile-tab="'+id+'" aria-pressed="'+(adminProfileActiveSection===id)+'">'+label+'</button>').join('')+'</nav>';
+}
+function renderAdminStudentProfile(){
+ const id=new URLSearchParams(location.search).get('studentId');
+ const student=adminStudents.find(st=>st.id===id);
+ if(!student){
+  adminWorkspace=true;adminCurrentView='student-profile';renderAdminDrawer('students');topTitle.textContent='Student Profile';fab.style.display='none';
+  document.getElementById('screen').innerHTML='<section class="admin-student-profile"><button class="admin-profile-back" type="button" onclick="goAdmin(\\'students\\')">← Back to students</button>'+adminProfileEmpty('Student not found','This Student_ID does not exist in the current directory store. No other student profile has been opened.')+'</section>';
+  return;
+ }
+ applyTheme();adminWorkspace=true;adminCurrentView='student-profile';renderAdminDrawer('students');
+ topTitle.textContent='Student Profile';fab.style.display='none';saveState.style.display='none';undoBtn.style.display='none';redoBtn.style.display='none';
+ const archived=!!student.archived,age=adminProfileAge(student.dob),enrolments=Array.isArray(student.enrolments)?student.enrolments:[];
+ const guardianLinks=Array.isArray(student.guardianLinks)?student.guardianLinks:[];
+ const guardians=guardianLinks.map(link=>({link,record:adminGuardians.find(g=>g.id===link.guardianId)})).filter(x=>x.record);
+ const audit=adminDirectoryAudit.filter(e=>e.studentId===student.id).sort((a,b)=>new Date(b.at).getTime()-new Date(a.at).getTime());
+ const currentRecord=(state.students||[]).find(row=>row.name===student.name)||null;
+ const recordDate=currentRecord?state.date:'';
+ const statusClass=currentRecord?String(currentRecord.status||'Unmarked').toLowerCase():'unmarked';
+ const initialsHTML=student.photoUrl?'<img src="'+esc(student.photoUrl)+'" alt="" onerror="this.remove();this.parentElement.textContent=\\''+esc(initials(student.name))+'\\'">':esc(initials(student.name));
+ const personalFields=[
+  ['Date of birth',adminProfileDate(student.dob)],
+  ['Age',age||'Not available'],
+  ['Student phone',student.studentPhone||'Not recorded'],
+  ['Home address',student.address||'Not recorded'],
+  ['School',student.school||'Not recorded'],
+  ['School class / grade',student.schoolClass||'Not recorded'],
+  ['Guardian visibility',student.guardianEnabled?'Included in teacher profile':'Not shown in teacher profile']
+ ];
+ const overviewEnrolments=enrolments.length?'<div class="admin-profile-card-list">'+enrolments.map(e=>'<article class="admin-profile-subcard"><div class="admin-profile-subcard-head"><div><strong>'+esc(e.subject||'Subject not recorded')+'</strong><small>'+esc(e.teacher||'Teacher not recorded')+'</small></div><span class="admin-dir-status '+(String(e.status||'').toLowerCase()==='active'?'active':'inactive')+'">'+esc(e.status||'Status not recorded')+'</span></div></article>').join('')+'</div>':adminProfileEmpty('No enrolments recorded','Subject and teacher relationships are managed separately in A05.');
+ const guardianContent=guardians.length?'<div class="admin-profile-card-list">'+guardians.map(({link,record})=>'<article class="admin-profile-subcard"><div class="admin-profile-subcard-head"><div><strong>'+esc(record.name||'Guardian name not recorded')+'</strong><small>'+esc(link.relationship||'Relationship not specified')+(link.primary?' · Primary contact':'')+'</small></div>'+(student.guardianEnabled?'':'<span class="admin-dir-status inactive">Hidden from teacher</span>')+'</div><div class="admin-profile-contact">'+(record.phone?'<span>Phone · '+esc(record.phone)+'</span>':'')+(record.whatsapp?'<span>WhatsApp · '+esc(record.whatsapp)+'</span>':'')+(record.email?'<span>Email · '+esc(record.email)+'</span>':'')+'</div></article>').join('')+'</div>':'';
+ const guardianSection=student.guardianEnabled||guardians.length?'<section class="admin-profile-section" id="admin-profile-guardians"><div class="admin-profile-section-head"><div><h2>Parent / Guardian</h2><p>Shared Guardian records and this student’s relationship links.</p></div><span class="admin-dir-status '+(student.guardianEnabled?'active':'inactive')+'">'+(student.guardianEnabled?'Included':'Hidden from teacher')+'</span></div>'+(student.guardianEnabled?'':'<div class="admin-profile-notice">Guardian information is disabled for the teacher workspace. The stored links remain available to administrators and have not been deleted.</div>')+(guardianContent||adminProfileEmpty('No guardian links','No Guardian records are currently linked to this student.'))+'</section>':'<section class="admin-profile-section" id="admin-profile-guardians"><div class="admin-profile-section-head"><div><h2>Parent / Guardian</h2><p>Shared Guardian records and this student’s relationship links.</p></div></div>'+adminProfileEmpty('Guardian information not included','This student has no guardian section enabled and no retained guardian links.')+'</section>';
+ const learningHtml='<section class="admin-profile-section" id="admin-profile-learning"><div class="admin-profile-section-head"><div><h2>Learning</h2><p>Student-level notes and the latest register snapshot available in this prototype.</p></div></div>'+
+  '<div class="admin-profile-subcard"><strong style="font-size:11px">Additional Notes</strong><p>'+(student.additionalNotes?esc(student.additionalNotes):'No additional student note has been recorded.')+'</p></div>'+
+  (currentRecord?'<div style="margin-top:12px"><div class="admin-profile-subcard-head"><div><strong>Latest register snapshot</strong><small>'+esc(currentRecord.subject||state.subject)+' · '+adminProfileDate(recordDate)+'</small></div><span class="admin-profile-status '+statusClass+'">'+esc(currentRecord.status||'Unmarked')+'</span></div>'+
+   (currentRecord.topic?'<div class="admin-profile-field"><span>Topic Covered</span><strong>'+esc(currentRecord.topic)+'</strong></div>':'')+
+   (currentRecord.homework?'<div class="admin-profile-field"><span>Homework</span><strong>'+esc(currentRecord.homework)+'</strong></div>':'')+
+   (currentRecord.remarks?'<div class="admin-profile-field"><span>Remarks</span><strong>'+esc(currentRecord.remarks)+'</strong></div>':'')+
+   '<p class="admin-profile-footer-note">This is the current local register snapshot, not a complete lesson history.</p></div>':adminProfileEmpty('No lesson snapshot available','This student is not present in the current local register list. Full lesson history is not connected to this profile prototype.'))+
+ '</section>';
+ const attendanceHtml='<section class="admin-profile-section" id="admin-profile-attendance"><div class="admin-profile-section-head"><div><h2>Attendance</h2><p>Participation-level status. Unmarked is not treated as Present.</p></div></div>'+
+  (currentRecord?'<div class="admin-profile-subcard"><div class="admin-profile-subcard-head"><div><strong>'+esc(currentRecord.subject||state.subject)+'</strong><small>Current register · '+adminProfileDate(recordDate)+'</small></div><span class="admin-profile-status '+statusClass+'">'+esc(currentRecord.status||'Unmarked')+'</span></div><p>Only the current register snapshot is available in this prototype. Historical attendance totals and session-by-session records are not connected here.</p></div>':adminProfileEmpty('No attendance snapshot available','Historical attendance is not connected to this profile prototype.'))+
+ '</section>';
+ const financeHtml='<section class="admin-profile-section" id="admin-profile-finance"><div class="admin-profile-section-head"><div><h2>Finance</h2><p>Fee assignments, invoices and payments are separate financial records.</p></div></div>'+
+  '<div class="admin-profile-notice">Financial data is not connected to this prototype. Currency confirmation (FIN-01) and finance policies remain open; no balance or amount is calculated here.</div>'+
+  '<div class="admin-profile-finance-grid"><div class="admin-profile-finance-tile"><strong>—</strong><span>Fee assignments</span></div><div class="admin-profile-finance-tile"><strong>—</strong><span>Invoices</span></div><div class="admin-profile-finance-tile"><strong>—</strong><span>Payments</span></div></div>'+
+  '<div class="admin-profile-card-list"><article class="admin-profile-subcard"><strong style="font-size:11px">Fee assignments</strong><p>No fee assignment data is attached to this demonstration student. Student-level and enrolment-level assignments are managed in A12.</p></article><article class="admin-profile-subcard"><strong style="font-size:11px">Invoices</strong><p>No invoice data is attached. Preview and issue workflows are planned for A13; preview is not issue.</p></article><article class="admin-profile-subcard"><strong style="font-size:11px">Payments</strong><p>No payment receipt or allocation data is attached. These remain separate records in A14.</p></article></div>'+
+ '</section>';
+ const changesHtml='<section class="admin-profile-section" id="admin-profile-changes"><div class="admin-profile-section-head"><div><h2>Changes</h2><p>Available student-level demonstration audit entries.</p></div><span class="admin-mini-badge">'+audit.length+' entries</span></div>'+
+  (audit.length?audit.map(entry=>'<div class="admin-profile-activity"><span class="admin-profile-activity-dot"></span><div class="admin-profile-activity-main"><strong>'+esc(entry.action||'Student change')+'</strong><small>'+esc(entry.actor||'Administrator')+' · '+adminProfileDate(entry.at)+' · '+esc(entry.studentName||student.name)+'</small></div></div>').join(''):adminProfileEmpty('No recorded changes','No A03 student create/edit events are available for this record in the local demonstration audit.'))+
+  '<p class="admin-profile-footer-note" style="margin-top:10px">Production audit history must be recorded and enforced by the backend; browser-local entries are not an authoritative audit log.</p></section>';
+ document.getElementById('screen').innerHTML=
+ '<section class="admin-student-profile">'+
+  '<div class="admin-profile-topline"><button class="admin-profile-back" type="button" onclick="goAdmin(\\'students\\')">← Back to students</button><span class="admin-profile-kicker">ADMINISTRATOR / STUDENT RECORD</span></div>'+
+  '<header class="admin-profile-hero"><div class="admin-profile-avatar" aria-label="'+esc(student.name)+'">'+initialsHTML+'</div><div class="admin-profile-identity"><h1 class="admin-profile-name">'+esc(student.name)+'</h1><div class="admin-profile-id">'+esc(student.id)+(age?' · '+age:'')+'</div><div class="admin-profile-badges"><span class="admin-profile-badge '+(archived?'archived':String(student.status).toLowerCase())+'">'+(archived?'Archived':esc(student.status))+'</span><span class="admin-profile-badge">'+enrolments.length+' enrolment'+(enrolments.length===1?'':'s')+'</span></div></div></header>'+
+  '<div class="admin-profile-actions"><button class="action" type="button" onclick="goAdmin(\\'students\\')">Back</button>'+(archived?'<button class="action gold" type="button" onclick="restoreFromAdminProfile(\\''+esc(student.id)+'\\')">Restore record</button>':'<button class="action gold" type="button" onclick="openAdminStudentForm(\\''+esc(student.id)+'\\')">Edit student</button>')+'</div>'+
+  adminProfileTabs()+
+  '<section class="admin-profile-section" id="admin-profile-overview"><div class="admin-profile-section-head"><div><h2>Overview</h2><p>Permanent student information and current relationships.</p></div></div><div class="admin-profile-grid">'+personalFields.map(([label,value])=>'<div class="admin-profile-field"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div></section>'+
+  guardianSection+
+  '<section class="admin-profile-section" id="admin-profile-enrolments"><div class="admin-profile-section-head"><div><h2>Enrolments</h2><p>Each subject/teacher relationship is separate from the permanent student record.</p></div><span class="admin-mini-badge">'+enrolments.length+' linked</span></div>'+overviewEnrolments+'<p class="admin-profile-footer-note" style="margin-top:11px">Create, reassign or end enrolments in A05. No enrolment changes are made on this profile page.</p></section>'+
+  learningHtml+attendanceHtml+financeHtml+changesHtml+
+  '<p class="admin-profile-footer-note">Demonstration profile · Data shown here comes from the local prototype store only. It is not a live school record.</p>'+
+ '</section>';
+ document.querySelectorAll('[data-profile-tab]').forEach(button=>button.addEventListener('click',()=>{
+  adminProfileActiveSection=button.dataset.profileTab;
+  document.querySelectorAll('[data-profile-tab]').forEach(b=>b.classList.toggle('active',b===button));
+  document.getElementById('admin-profile-'+adminProfileActiveSection)?.scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+}
+function restoreFromAdminProfile(id){
+ restoreAdminStudent(id);
+ goAdmin('student-profile',id);
+}
+
 function renderAdminStudentForm(){
  if(!adminStudentFormDraft)return;
  applyTheme();adminWorkspace=true;adminCurrentView='student-form';renderAdminDrawer('students');
@@ -811,9 +991,10 @@ const requestedView=entryParams.get('view');
 const requestedWorkspace=entryParams.get('workspace');
 let adminWorkspace=false;
 if(requestedWorkspace==='admin'){
- adminWorkspace=true;adminCurrentView=requestedView==='students'?'students':requestedView==='student-form'?'student-form':'overview';navStack=['admin'];
+ adminWorkspace=true;adminCurrentView=requestedView==='students'?'students':requestedView==='student-form'?'student-form':requestedView==='student-profile'?'student-profile':'overview';navStack=['admin'];
  if(adminCurrentView==='students'){page='admin-students';renderAdminDirectory()}
  else if(adminCurrentView==='student-form'){page='admin-student-form';openAdminStudentForm(entryParams.get('studentId')||'',true)}
+ else if(adminCurrentView==='student-profile'){page='admin-student-profile';renderAdminStudentProfile()}
  else{page='admin';renderAdminDrawer('overview');renderAdminOverview()}
 }else if(requestedView==='today'||requestedView==='preferences'){
  navStack=[requestedView];page=requestedView;renderPage();
