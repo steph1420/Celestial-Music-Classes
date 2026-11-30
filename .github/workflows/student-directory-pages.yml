@@ -113,7 +113,7 @@ jobs:
           assert 'data-admin-filter' in register and 'data-admin-session' in register and 'data-admin-attention' in register, 'A01 interactive controls are incomplete'
           assert 'does not perform attendance, enrolment or finance mutations' in register, 'A01 detail actions must remain read-only'
           print('A01 administrator workspace route, demo-data notice and read-only interactions OK')
-          assert "requestedView==='students'?'students':requestedView==='student-form'?'student-form':'overview'" in register, 'A02/A03 administrator routes are missing'
+          assert "requestedView==='students'?'students'" in register and "requestedView==='student-form'?'student-form'" in register and "requestedView==='student-profile'?'student-profile'" in register, 'A02/A03/A04 administrator routes are missing'
           assert 'function renderAdminDirectory()' in register, 'A02 Student Directory renderer is missing'
           assert 'function adminStudentMatches(st)' in register, 'A02 search/filter matching is missing'
           for text in ['Search by student name, ID or school', 'data-admin-student-subject', 'data-admin-student-status', 'function openAdminAddStudent()', 'function openAdminStudentForm(id,skipRoute)', 'function askArchiveAdminStudent(id)', 'function restoreAdminStudent(id)', 'One student, one permanent record.']:
