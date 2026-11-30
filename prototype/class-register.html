@@ -373,8 +373,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:backgr
 .admin-profile-back{border:0;background:transparent;padding:7px 0;color:var(--muted);font-size:11px;font-weight:700}
 .admin-profile-kicker{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.1em;text-transform:uppercase}
 .admin-profile-hero{display:flex;align-items:center;gap:14px;padding:17px;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
-.admin-profile-avatar{width:58px;height:58px;border-radius:50%;background:var(--gold-soft);color:var(--ink);display:grid;place-items:center;font-size:17px;font-weight:800;flex:none;overflow:hidden}
-.admin-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.admin-profile-avatar{width:58px;height:58px;border-radius:50%;background:var(--gold-soft);color:var(--ink);display:grid;place-items:center;font-size:17px;font-weight:800;flex:none;overflow:hidden;position:relative}
+.admin-profile-avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.admin-profile-avatar-fallback{position:relative;z-index:0}
 .admin-profile-identity{min-width:0;flex:1}
 .admin-profile-name{font:25px/1.2 Georgia,serif;color:var(--ink);margin:0 0 5px;overflow-wrap:anywhere}
 .admin-profile-id{font-size:10px;color:var(--muted)}
@@ -640,6 +640,7 @@ function adminGuardianSharedCount(guardianId){
 
 let adminProfileActiveSection='overview';
 function openAdminStudentProfile(id){
+ adminProfileActiveSection='overview';
  const student=adminStudents.find(st=>st.id===id);
  if(!student){toast('Student record not found.');return}
  closeModal();
@@ -681,7 +682,7 @@ function renderAdminStudentProfile(){
  const currentRecord=(state.students||[]).find(row=>row.name===student.name)||null;
  const recordDate=currentRecord?state.date:'';
  const statusClass=currentRecord?String(currentRecord.status||'Unmarked').toLowerCase():'unmarked';
- const initialsHTML=student.photoUrl?'<img src="'+esc(student.photoUrl)+'" alt="" onerror="this.remove();this.parentElement.textContent=\\''+esc(initials(student.name))+'\\'">':esc(initials(student.name));
+ const initialsHTML='<span class="admin-profile-avatar-fallback">'+esc(initials(student.name))+'</span>'+(student.photoUrl?'<img src="'+esc(student.photoUrl)+'" alt="" onerror="this.remove()">':'');
  const personalFields=[
   ['Date of birth',adminProfileDate(student.dob)],
   ['Age',age||'Not available'],
