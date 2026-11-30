@@ -130,7 +130,7 @@ jobs:
           assert 'function captureAdminStudentForm()' in register, 'A03 draft capture is missing'
           assert 'Every linked guardian must have a phone number.' in register, 'A03 required guardian phone validation is missing'
           assert 'Add at least one guardian' in register, 'A03 guardian-link minimum validation is missing'
-          assert 'Hiding guardian information does not unlink or overwrite existing shared contacts.' in register, 'A03 must retain existing guardian links when section is disabled'
+          assert 'Hiding guardian information does not unlink or overwrite existing shared contacts.' in register and "student.guardianLinks=student.guardianLinks||[]" in register, 'A03 must retain existing guardian links when section is disabled'
           assert 'Shared contact · linked to ' in register, 'A03 does not identify shared guardian contacts'
           assert 'function adminNextStudentId()' in register and "id:adminNextStudentId()" in register, 'A03 permanent Student_ID generation is missing'
           assert 'localStorage.setItem(ADMIN_DIRECTORY_STORE_KEY' in register, 'A03 canonical local storage is missing'
@@ -138,6 +138,8 @@ jobs:
           assert 'openAdminStudentForm(el.dataset.adminStudentEdit)' in register, 'A03 edit action is missing from A02 rows'
           assert 'function openAdminAddStudent(){openAdminStudentForm()}' in register, 'A02 Add student does not open the full A03 form'
           assert 'openAdminStudentForm(currentAdminStudentModalId)' in register, 'A02 summary does not link to A03 edit'
+          assert 'function cancelAdminStudentForm()' in register and "goAdmin('students')" in register, 'A03 Cancel must return to the directory'
+          assert 'data-admin-form="guardianEnabled"' in register and 'data-admin-guardian="phone"' in register, 'A03 guardian visibility/phone inputs are missing'
           print('A03 full-page create/edit, guardian linking, validation, stable IDs and navigation checks OK')
           PY
 
