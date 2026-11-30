@@ -522,7 +522,7 @@ function openAdminStudentSummary(id){
  '<div class="admin-dir-modalfield"><span>Date of birth</span><strong>'+(st.dob?esc(st.dob):'Not recorded')+'</strong></div><div class="admin-dir-modalfield"><span>School / class</span><strong>'+esc([st.school,st.schoolClass].filter(Boolean).join(' · ')||'Not recorded')+'</strong></div>'+
  '<div class="admin-dir-modalfield"><span>Address</span><strong>'+esc(st.address||'Not recorded')+'</strong></div><div class="admin-dir-modalfield"><span>Student phone</span><strong>'+esc(st.studentPhone||'Not recorded')+'</strong></div>'+
  '<div class="admin-dir-modalfield"><span>Guardian links</span><strong>'+Number(st.guardianCount||0)+'</strong></div></div><div class="admin-dir-enrolments"><h3>Enrolments</h3>'+enrolments+'</div><p class="admin-dir-foot" style="margin-top:12px">Directory summary only. The full administrator profile is planned for A04.</p>';
- const actions=archived?[['Close','',closeModal],['Restore record','gold',()=>restoreCurrentAdminStudentFromModal()]]:[['Close','',closeModal],['Archive student','',()=>askArchiveCurrentAdminStudentFromModal()],['Edit student','gold',()=>openAdminStudentForm('${id}')]];
+ const actions=archived?[['Close','',closeModal],['Restore record','gold',()=>restoreCurrentAdminStudentFromModal()]]:[['Close','',closeModal],['Archive student','',()=>askArchiveCurrentAdminStudentFromModal()],['Edit student','gold',()=>openAdminStudentForm(currentAdminStudentModalId)]];
  showModal(st.name,body,actions);
 }
 function openAdminAddStudent(){openAdminStudentForm()}
@@ -813,8 +813,9 @@ const requestedView=entryParams.get('view');
 const requestedWorkspace=entryParams.get('workspace');
 let adminWorkspace=false;
 if(requestedWorkspace==='admin'){
- adminWorkspace=true;adminCurrentView=requestedView==='students'?'students':'overview';navStack=['admin'];
+ adminWorkspace=true;adminCurrentView=requestedView==='students'?'students':requestedView==='student-form'?'student-form':'overview';navStack=['admin'];
  if(adminCurrentView==='students'){page='admin-students';renderAdminDirectory()}
+ else if(adminCurrentView==='student-form'){page='admin-student-form';openAdminStudentForm(entryParams.get('studentId')||'',true)}
  else{page='admin';renderAdminDrawer('overview');renderAdminOverview()}
 }else if(requestedView==='today'||requestedView==='preferences'){
  navStack=[requestedView];page=requestedView;renderPage();
