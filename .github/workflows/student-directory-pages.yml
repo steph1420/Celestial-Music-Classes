@@ -130,7 +130,7 @@ jobs:
           assert 'function captureAdminStudentForm()' in register, 'A03 draft capture is missing'
           assert 'Every linked guardian must have a phone number.' in register, 'A03 required guardian phone validation is missing'
           assert 'Add at least one guardian' in register, 'A03 guardian-link minimum validation is missing'
-          assert 'Hiding guardian information does not unlink or overwrite existing shared contacts.' in register and "student.guardianLinks=student.guardianLinks||[]" in register, 'A03 must retain existing guardian links when section is disabled'
+          assert "student.guardianLinks=student.guardianLinks||[]" in register and "student.guardianCount=student.guardianLinks.length" in register, 'A03 must retain existing guardian links when section is disabled'
           assert 'Shared contact · linked to ' in register, 'A03 does not identify shared guardian contacts'
           assert 'function adminNextStudentId()' in register and "id:adminNextStudentId()" in register, 'A03 permanent Student_ID generation is missing'
           assert 'localStorage.setItem(ADMIN_DIRECTORY_STORE_KEY' in register, 'A03 canonical local storage is missing'
