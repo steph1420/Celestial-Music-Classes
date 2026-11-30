@@ -23,8 +23,8 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 |---|---|---|
 | A01 | School overview | Approved and locked inside `prototype/class-register.html` at `?workspace=admin`; operational metrics, today's sessions, attention queue and recent activity. Demo-only/read-only. See `docs/locked-admin-school-overview-a01.md`. |
 | A02 | Student directory | Approved and locked inside `prototype/class-register.html` at `?workspace=admin&view=students`; one row per Student_ID, search/filters, summary, A03 create/edit entry points and archive/restore. See `docs/locked-admin-student-directory-a02.md`. |
-| A03 | Student create/edit | Interactive full-page form under review inside `prototype/class-register.html` at `?workspace=admin&view=student-form`; personal details, optional guardian information with shared Guardian links, Additional Notes, explicit Save/Cancel. Enrolments remain A05. |
-| A04 | Student profile | Overview, guardians, enrolments, lessons, attendance, fees, invoices, payments and changes |
+| A03 | Student create/edit | Approved and locked inside `prototype/class-register.html` at `?workspace=admin&view=student-form`; full-page Personal Details, optional shared Guardian links, Additional Notes, immutable Student_ID, explicit Save/Cancel. See `docs/locked-admin-student-create-edit-a03.md`. |
+| A04 | Student profile | Interactive prototype under review inside `prototype/class-register.html` at `?workspace=admin&view=student-profile&studentId=...`; Overview, Guardians, Enrolments, Learning, Attendance, Finance and Changes. Missing finance/history data is shown as an explicit empty state; no invented balances or totals. |
 | A05 | Enrolment editor | Create, Change Teacher, end/re-enrol and fee mode |
 | A06 | Teacher directory/profile | Staff records, app-user association and workload |
 | A07 | Subject catalogue | Create/edit/archive subjects |
