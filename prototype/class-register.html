@@ -458,14 +458,16 @@ function persistAdminStudents(){
   toast('Saved in this browser only');return true;
  }catch(e){toast('Browser storage unavailable. Changes may not persist.');return false}
 }
-function goAdmin(view){
- if(!['overview','students'].includes(view))return;
+function goAdmin(view,studentId){
+ if(!['overview','students','student-form'].includes(view))return;
  adminCurrentView=view;
  const route=new URL(location.href);route.searchParams.set('workspace','admin');
- if(view==='students')route.searchParams.set('view','students');else route.searchParams.delete('view');
+ if(view==='overview'){route.searchParams.delete('view');route.searchParams.delete('studentId')}
+ else if(view==='students'){route.searchParams.set('view','students');route.searchParams.delete('studentId')}
+ else{route.searchParams.set('view','student-form');if(studentId)route.searchParams.set('studentId',studentId);else route.searchParams.delete('studentId')}
  history.replaceState({celestialAdmin:view},'',route.href);
- toggleMenu(false);renderAdminDrawer(view);
- if(view==='overview')renderAdminOverview();else renderAdminDirectory();
+ toggleMenu(false);renderAdminDrawer(view==='overview'?'overview':'students');
+ if(view==='overview')renderAdminOverview();else if(view==='students')renderAdminDirectory();else renderAdminStudentForm();
 }
 function adminStudentMatches(st){
  const q=adminStudentQuery.trim().toLocaleLowerCase();
@@ -486,9 +488,10 @@ function adminRenderDirectoryList(){
  if(!list.length){holder.innerHTML='<div class="admin-dir-list"><div class="admin-dir-empty"><strong>No students found</strong>Try another name or ID, or adjust the filters.<br><button class="action" type="button" onclick="clearAdminStudentFilters()" style="margin-top:12px">Clear filters</button></div></div>';return}
  holder.innerHTML='<div class="admin-dir-list">'+list.map(st=>{
   const subjects=[...new Set((st.enrolments||[]).map(e=>e.subject))],archived=!!st.archived,status=archived?'Archived':st.status,statusClass=archived?'archived':st.status.toLowerCase();
-  return '<article class="admin-dir-row"><button class="admin-dir-rowmain" type="button" data-admin-student-open="'+esc(st.id)+'" aria-label="Open student summary for '+esc(st.name)+'"><span class="admin-dir-avatar" aria-hidden="true">'+esc(initials(st.name))+'</span><span class="admin-dir-person"><strong>'+esc(st.name)+'</strong><small>'+esc(st.id)+' · '+(subjects.length?subjects.map(esc).join(' · '):'No enrolment recorded')+'</small></span></button><span class="admin-dir-rowmeta"><span class="admin-dir-status '+statusClass+'">'+status+'</span><span class="admin-dir-rowactions"><button class="admin-dir-action" type="button" data-admin-student-open="'+esc(st.id)+'">View</button>'+(archived?'<button class="admin-dir-action" type="button" data-admin-student-restore="'+esc(st.id)+'">Restore</button>':'<button class="admin-dir-action" type="button" data-admin-student-archive="'+esc(st.id)+'">Archive</button>')+'</span></span></article>';
+  return '<article class="admin-dir-row"><button class="admin-dir-rowmain" type="button" data-admin-student-open="'+esc(st.id)+'" aria-label="Open student summary for '+esc(st.name)+'"><span class="admin-dir-avatar" aria-hidden="true">'+esc(initials(st.name))+'</span><span class="admin-dir-person"><strong>'+esc(st.name)+'</strong><small>'+esc(st.id)+' · '+(subjects.length?subjects.map(esc).join(' · '):'No enrolment recorded')+'</small></span></button><span class="admin-dir-rowmeta"><span class="admin-dir-status '+statusClass+'">'+status+'</span><span class="admin-dir-rowactions"><button class="admin-dir-action" type="button" data-admin-student-open="'+esc(st.id)+'">View</button>'+(archived?'<button class="admin-dir-action" type="button" data-admin-student-restore="'+esc(st.id)+'">Restore</button>':'<button class="admin-dir-action" type="button" data-admin-student-edit="'+esc(st.id)+'">Edit</button><button class="admin-dir-action" type="button" data-admin-student-archive="'+esc(st.id)+'">Archive</button>')+'</span></span></article>';
  }).join('')+'</div>';
  holder.querySelectorAll('[data-admin-student-open]').forEach(el=>el.addEventListener('click',()=>openAdminStudentSummary(el.dataset.adminStudentOpen)));
+ holder.querySelectorAll('[data-admin-student-edit]').forEach(el=>el.addEventListener('click',()=>openAdminStudentForm(el.dataset.adminStudentEdit)));
  holder.querySelectorAll('[data-admin-student-archive]').forEach(el=>el.addEventListener('click',()=>askArchiveAdminStudent(el.dataset.adminStudentArchive)));
  holder.querySelectorAll('[data-admin-student-restore]').forEach(el=>el.addEventListener('click',()=>restoreAdminStudent(el.dataset.adminStudentRestore)));
 }
@@ -519,7 +522,7 @@ function openAdminStudentSummary(id){
  '<div class="admin-dir-modalfield"><span>Date of birth</span><strong>'+(st.dob?esc(st.dob):'Not recorded')+'</strong></div><div class="admin-dir-modalfield"><span>School / class</span><strong>'+esc([st.school,st.schoolClass].filter(Boolean).join(' · ')||'Not recorded')+'</strong></div>'+
  '<div class="admin-dir-modalfield"><span>Address</span><strong>'+esc(st.address||'Not recorded')+'</strong></div><div class="admin-dir-modalfield"><span>Student phone</span><strong>'+esc(st.studentPhone||'Not recorded')+'</strong></div>'+
  '<div class="admin-dir-modalfield"><span>Guardian links</span><strong>'+Number(st.guardianCount||0)+'</strong></div></div><div class="admin-dir-enrolments"><h3>Enrolments</h3>'+enrolments+'</div><p class="admin-dir-foot" style="margin-top:12px">Directory summary only. The full administrator profile is planned for A04.</p>';
- const actions=archived?[['Close','',closeModal],['Restore record','gold',()=>restoreCurrentAdminStudentFromModal()]]:[['Close','',closeModal],['Archive student','',()=>askArchiveCurrentAdminStudentFromModal()]];
+ const actions=archived?[['Close','',closeModal],['Restore record','gold',()=>restoreCurrentAdminStudentFromModal()]]:[['Close','',closeModal],['Archive student','',()=>askArchiveCurrentAdminStudentFromModal()],['Edit student','gold',()=>openAdminStudentForm('${id}')]];
  showModal(st.name,body,actions);
 }
 function openAdminAddStudent(){
