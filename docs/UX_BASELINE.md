@@ -22,8 +22,8 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 | ID | Screen | Main purpose |
 |---|---|---|
 | A01 | School overview | Approved and locked inside `prototype/class-register.html` at `?workspace=admin`; operational metrics, today's sessions, attention queue and recent activity. Demo-only/read-only. See `docs/locked-admin-school-overview-a01.md`. |
-| A02 | Student directory | Interactive prototype under review inside `prototype/class-register.html` at `?workspace=admin&view=students`; search by name/ID/school, subject/status filters, one row per Student_ID, lightweight create, summary, archive/restore. Full admin profile A04 remains separate. |
-| A03 | Student create/edit | Student master and guardians/contact details |
+| A02 | Student directory | Approved and locked inside `prototype/class-register.html` at `?workspace=admin&view=students`; one row per Student_ID, search/filters, summary, A03 create/edit entry points and archive/restore. See `docs/locked-admin-student-directory-a02.md`. |
+| A03 | Student create/edit | Interactive full-page form under review inside `prototype/class-register.html` at `?workspace=admin&view=student-form`; personal details, optional guardian information with shared Guardian links, Additional Notes, explicit Save/Cancel. Enrolments remain A05. |
 | A04 | Student profile | Overview, guardians, enrolments, lessons, attendance, fees, invoices, payments and changes |
 | A05 | Enrolment editor | Create, Change Teacher, end/re-enrol and fee mode |
 | A06 | Teacher directory/profile | Staff records, app-user association and workload |
@@ -65,4 +65,4 @@ This inventory is based on the Complete Application UX v1.0, then updated with t
 
 ## Locked Teacher Student Directory and Profile
 
-T05 Student Directory v1.2 is approved and locked: `prototype/teacher-student-directory-v1.2.html`; specification: `docs/locked-student-directory-v1.2.md`. T06 Student Profile v2 is approved and locked: `prototype/teacher-student-profile-v2.html`; specification: `docs/locked-student-profile-v2.md`. T09 Lesson Detail / Edit is approved and locked. T01 Home / Today works and is accepted for now, but is not formally locked. T10 Profile & Preferences is approved and locked. A01 School Overview is approved and locked. The current administrator screen under review is A02 Student Directory, available inside the same application shell at `?workspace=admin&view=students`.
+T05 Student Directory v1.2 is approved and locked: `prototype/teacher-student-directory-v1.2.html`; specification: `docs/locked-student-directory-v1.2.md`. T06 Student Profile v2 is approved and locked: `prototype/teacher-student-profile-v2.html`; specification: `docs/locked-student-profile-v2.md`. T09 Lesson Detail / Edit is approved and locked. T01 Home / Today works and is accepted for now, but is not formally locked. T10 Profile & Preferences is approved and locked. A01 School Overview and A02 Student Directory are approved and locked. The current administrator screen under review is A03 Student Create/Edit, available inside the same application shell at `?workspace=admin&view=student-form`.
