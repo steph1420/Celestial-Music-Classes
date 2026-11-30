@@ -525,22 +525,138 @@ function openAdminStudentSummary(id){
  const actions=archived?[['Close','',closeModal],['Restore record','gold',()=>restoreCurrentAdminStudentFromModal()]]:[['Close','',closeModal],['Archive student','',()=>askArchiveCurrentAdminStudentFromModal()],['Edit student','gold',()=>openAdminStudentForm('${id}')]];
  showModal(st.name,body,actions);
 }
-function openAdminAddStudent(){
- const body='<p class="sub">Create a permanent student record. Subject and teacher relationships are added separately through enrolment.</p><form class="admin-dir-form" id="adminAddStudentForm" onsubmit="saveAdminStudent(event)">'+
- '<div class="full"><label for="adminNewName">STUDENT NAME *</label><input id="adminNewName" maxlength="100" required autocomplete="name" placeholder="Enter full name"></div>'+
- '<div><label for="adminNewDob">DATE OF BIRTH</label><input id="adminNewDob" type="date"></div><div><label for="adminNewPhone">STUDENT PHONE</label><input id="adminNewPhone" type="tel" maxlength="30" placeholder="Optional"></div>'+
- '<div class="full"><label for="adminNewSchool">SCHOOL</label><input id="adminNewSchool" maxlength="120" placeholder="Optional"></div>'+
- '<div><label for="adminNewClass">SCHOOL CLASS</label><input id="adminNewClass" maxlength="40" placeholder="Optional"></div><div><label for="adminNewAddress">ADDRESS</label><input id="adminNewAddress" maxlength="180" placeholder="Optional"></div>'+
- '<p class="admin-dir-formhelp full">Guardian information is not required in this prototype because the school admission rule for minors remains an open decision. No enrolment is created automatically.</p>'+
- '<div class="full" style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="action" onclick="closeModal()">Cancel</button><button type="submit" class="action gold">Create student</button></div></form>';
- showModal('Add student',body,[]);setTimeout(()=>document.getElementById('adminNewName')?.focus(),80);
+function openAdminAddStudent(){openAdminStudentForm()}
+function adminGuardianDraftFromLink(link){
+ const guardian=adminGuardians.find(g=>g.id===link.guardianId)||{};
+ return {guardianId:link.guardianId||'',name:guardian.name||'',relationship:link.relationship||'',phone:guardian.phone||'',whatsapp:guardian.whatsapp||'',email:guardian.email||'',primary:!!link.primary};
 }
-function saveAdminStudent(event){
- event.preventDefault();const name=document.getElementById('adminNewName').value.trim();if(!name){toast('Enter the student’s name.');return}
- if(adminStudents.some(st=>st.name.toLocaleLowerCase()===name.toLocaleLowerCase()&&!st.archived)){toast('A current student with this name already exists. Check the directory first.');return}
- const next=adminStudents.reduce((max,st)=>Math.max(max,Number(String(st.id).replace(/^STU-/,'')||0)),0)+1;
- adminStudents.push({id:'STU-'+String(next).padStart(4,'0'),name,dob:document.getElementById('adminNewDob').value||'',studentPhone:document.getElementById('adminNewPhone').value.trim(),school:document.getElementById('adminNewSchool').value.trim(),schoolClass:document.getElementById('adminNewClass').value.trim(),address:document.getElementById('adminNewAddress').value.trim(),status:'Active',archived:false,guardianCount:0,enrolments:[]});
- persistAdminStudents();closeModal();adminStudentQuery='';adminStudentSubject='All';adminStudentStatus='Active';renderAdminDirectory();toast('Student record created');
+function openAdminStudentForm(id,skipRoute){
+ if(id){
+  const record=adminStudents.find(st=>st.id===id);
+  if(!record){toast('Student record not found.');return}
+  if(record.archived){toast('Restore this student before editing the record.');return}
+  adminStudentFormMode='edit';adminStudentFormId=id;
+  adminStudentFormDraft={id:record.id,name:record.name||'',dob:record.dob||'',studentPhone:record.studentPhone||'',address:record.address||'',school:record.school||'',schoolClass:record.schoolClass||'',photoUrl:record.photoUrl||'',status:record.status||'Active',additionalNotes:record.additionalNotes||'',guardianEnabled:!!record.guardianEnabled,originalGuardianLinks:JSON.parse(JSON.stringify(record.guardianLinks||[])),guardians:(record.guardianLinks||[]).map(adminGuardianDraftFromLink)};
+ }else{
+  adminStudentFormMode='create';adminStudentFormId='';
+  adminStudentFormDraft={id:'',name:'',dob:'',studentPhone:'',address:'',school:'',schoolClass:'',photoUrl:'',status:'Active',additionalNotes:'',guardianEnabled:false,originalGuardianLinks:[],guardians:[]};
+ }
+ if(skipRoute){adminCurrentView='student-form';renderAdminStudentForm()}
+ else goAdmin('student-form',id);
+}
+function captureAdminStudentForm(){
+ const d=adminStudentFormDraft;if(!d)return;
+ const read=key=>document.querySelector('[data-admin-form="'+key+'"]')?.value??d[key]??'';
+ d.name=read('name').trim();d.dob=read('dob');d.studentPhone=read('studentPhone').trim();d.address=read('address').trim();d.school=read('school').trim();d.schoolClass=read('schoolClass').trim();d.photoUrl=read('photoUrl').trim();d.status=read('status');d.additionalNotes=read('additionalNotes');
+ const enabled=document.querySelector('[data-admin-form="guardianEnabled"]');if(enabled)d.guardianEnabled=enabled.checked;
+ d.guardians=(d.guardians||[]).map((g,i)=>{
+  const field=key=>document.querySelector('[data-admin-guardian="'+key+'"][data-guardian-index="'+i+'"]');
+  return {...g,name:field('name')?.value.trim()??g.name,relationship:field('relationship')?.value??g.relationship,phone:field('phone')?.value.trim()??g.phone,whatsapp:field('whatsapp')?.value.trim()??g.whatsapp,email:field('email')?.value.trim()??g.email,primary:field('primary')?.checked??g.primary};
+ });
+}
+function adminGuardianSharedCount(guardianId){
+ if(!guardianId)return 0;
+ return adminStudents.filter(st=>st.id!==adminStudentFormId&&(st.guardianLinks||[]).some(link=>link.guardianId===guardianId)).length;
+}
+function renderAdminStudentForm(){
+ if(!adminStudentFormDraft)return;
+ applyTheme();adminWorkspace=true;adminCurrentView='student-form';renderAdminDrawer('students');
+ const d=adminStudentFormDraft,editing=adminStudentFormMode==='edit';
+ topTitle.textContent=editing?'Edit Student':'New Student';
+ fab.style.display='none';saveState.style.display='none';undoBtn.style.display='none';redoBtn.style.display='none';
+ const guardianCards=(d.guardians||[]).map((g,i)=>{
+  const shared=adminGuardianSharedCount(g.guardianId);
+  return '<article class="admin-guardian-card"><div class="admin-guardian-cardhead"><div><strong>Guardian '+(i+1)+'</strong>'+(shared?'<div class="admin-guardian-shared">Shared contact · linked to '+shared+' other student'+(shared===1?'':'s')+'</div>':'')+'</div><button class="admin-guardian-remove" type="button" onclick="removeAdminGuardianDraft('+i+')">Remove link</button></div>'+
+   '<div class="admin-student-form-grid">'+
+    '<div class="admin-student-form-field"><label for="adminGuardianName'+i+'">GUARDIAN NAME <span>(OPTIONAL)</span></label><input id="adminGuardianName'+i+'" data-admin-guardian="name" data-guardian-index="'+i+'" maxlength="100" value="'+esc(g.name)+'" placeholder="Full name"></div>'+
+    '<div class="admin-student-form-field"><label for="adminGuardianRelation'+i+'">RELATIONSHIP <span>(OPTIONAL)</span></label><select id="adminGuardianRelation'+i+'" data-admin-guardian="relationship" data-guardian-index="'+i+'">'+['','Father','Mother','Guardian','Other'].map(v=>'<option value="'+v+'" '+(g.relationship===v?'selected':'')+'>'+(v||'Select relationship')+'</option>').join('')+'</select></div>'+
+    '<div class="admin-student-form-field"><label for="adminGuardianPhone'+i+'">PHONE NUMBER <span class="required-mark">*</span></label><input id="adminGuardianPhone'+i+'" data-admin-guardian="phone" data-guardian-index="'+i+'" type="tel" maxlength="30" value="'+esc(g.phone)+'" placeholder="Required when enabled"></div>'+
+    '<div class="admin-student-form-field"><label for="adminGuardianWhatsapp'+i+'">WHATSAPP NUMBER <span>(OPTIONAL)</span></label><input id="adminGuardianWhatsapp'+i+'" data-admin-guardian="whatsapp" data-guardian-index="'+i+'" type="tel" maxlength="30" value="'+esc(g.whatsapp)+'" placeholder="Uses phone number when blank"></div>'+
+    '<div class="admin-student-form-field full"><label for="adminGuardianEmail'+i+'">EMAIL ADDRESS <span>(OPTIONAL)</span></label><input id="adminGuardianEmail'+i+'" data-admin-guardian="email" data-guardian-index="'+i+'" type="email" maxlength="160" value="'+esc(g.email)+'" placeholder="name@example.com"></div>'+
+   '</div><label class="admin-guardian-primary"><input type="checkbox" data-admin-guardian="primary" data-guardian-index="'+i+'" '+(g.primary?'checked':'')+'> Primary contact for this student</label></article>';
+ }).join('');
+ document.getElementById('screen').innerHTML=
+ '<section class="admin-student-form-page">'+
+  '<header class="admin-student-form-heading"><div><div class="admin-student-form-kicker">ADMINISTRATOR WORKSPACE / STUDENTS</div><h1 class="admin-student-form-title">'+(editing?'Edit student':'Create student')+'</h1><p class="admin-student-form-subtitle">'+(editing?'Update this permanent student record.':'Create a permanent student record before setting up enrolments.')+'</p></div><button class="action" type="button" onclick="cancelAdminStudentForm()">← Back to students</button></header>'+
+  '<div class="admin-demo-note"><strong>Demonstration data.</strong> Changes are stored in this browser only and are not connected to the school database.</div>'+
+  '<form id="adminStudentForm" novalidate onsubmit="saveAdminStudentForm(event)">'+
+   '<section class="admin-student-form-card"><div class="admin-student-form-cardhead"><h2>Personal details</h2><p>Core information belonging to the permanent student record.</p></div><div class="admin-student-form-grid">'+
+    (editing?'<div class="admin-student-form-field full"><label>STUDENT ID</label><span class="admin-student-form-id">'+esc(d.id)+'</span><p class="admin-student-form-help">Permanent ID. It cannot be changed.</p></div>':'')+
+    '<div class="admin-student-form-field full"><label for="adminStudentName">STUDENT NAME <span class="required-mark">*</span></label><input id="adminStudentName" data-admin-form="name" maxlength="100" value="'+esc(d.name)+'" autocomplete="name" placeholder="Enter full name"></div>'+
+    '<div class="admin-student-form-field"><label for="adminStudentDob">DATE OF BIRTH</label><input id="adminStudentDob" data-admin-form="dob" type="date" value="'+esc(d.dob)+'"></div>'+
+    '<div class="admin-student-form-field"><label for="adminStudentPhone">STUDENT PHONE</label><input id="adminStudentPhone" data-admin-form="studentPhone" type="tel" maxlength="30" value="'+esc(d.studentPhone)+'" placeholder="Optional"></div>'+
+    '<div class="admin-student-form-field full"><label for="adminStudentAddress">HOME ADDRESS</label><textarea id="adminStudentAddress" data-admin-form="address" maxlength="500" placeholder="Optional">'+esc(d.address)+'</textarea></div>'+
+    '<div class="admin-student-form-field"><label for="adminStudentSchool">SCHOOL</label><input id="adminStudentSchool" data-admin-form="school" maxlength="120" value="'+esc(d.school)+'" placeholder="Optional"></div>'+
+    '<div class="admin-student-form-field"><label for="adminStudentClass">SCHOOL CLASS / GRADE</label><input id="adminStudentClass" data-admin-form="schoolClass" maxlength="50" value="'+esc(d.schoolClass)+'" placeholder="Optional"></div>'+
+    '<div class="admin-student-form-field"><label for="adminStudentPhoto">PROFILE PHOTO URL</label><input id="adminStudentPhoto" data-admin-form="photoUrl" type="url" maxlength="500" value="'+esc(d.photoUrl)+'" placeholder="https://…"><p class="admin-student-form-help">Optional web image link. Direct photo upload is not connected in this prototype.</p></div>'+
+    '<div class="admin-student-form-field"><label for="adminStudentStatus">RECORD STATUS</label><select id="adminStudentStatus" data-admin-form="status"><option value="Active" '+(d.status==='Active'?'selected':'')+'>Active</option><option value="Inactive" '+(d.status==='Inactive'?'selected':'')+'>Inactive</option></select></div>'+
+   '</div></section>'+
+   '<section class="admin-student-form-card"><div class="admin-student-form-cardhead"><h2>Parent / Guardian information</h2><p>Guardian contacts are separate shared records linked to this student.</p></div>'+
+    '<label class="admin-guardian-toggle"><input type="checkbox" data-admin-form="guardianEnabled" '+(d.guardianEnabled?'checked':'')+'><span><strong>Include parent / guardian information for this student</strong><small>This is optional while the school-wide admission rule for minors remains undecided. Turning it off hides the section but does not remove existing guardian links.</small></span></label>'+
+    '<div class="admin-guardian-panel" id="adminGuardianPanel" '+(d.guardianEnabled?'':'hidden')+'><div class="admin-guardian-notice">Phone number is required for every linked guardian when this section is enabled. Guardian name, relationship, separate WhatsApp number and email are optional. Changes to an existing shared guardian contact affect every student linked to that contact.</div>'+
+     (guardianCards||'<div class="admin-dir-empty" style="padding:15px 0">No guardian linked yet. Add at least one guardian to enable this section.</div>')+
+     '<button class="action admin-guardian-add" type="button" onclick="addAdminGuardianDraft()">＋ Add guardian</button></div>'+
+   '</section>'+
+   '<section class="admin-student-form-card"><div class="admin-student-form-cardhead"><h2>Additional Notes</h2><p>A continuous student note, separate from lesson-specific Topic Covered, Homework and Remarks.</p></div><div class="admin-student-form-field"><label for="adminStudentNotes">NOTES <span>(OPTIONAL)</span></label><textarea id="adminStudentNotes" data-admin-form="additionalNotes" maxlength="4000" placeholder="Add relevant information about this student…">'+esc(d.additionalNotes)+'</textarea><p class="admin-student-form-help">Visible in the student profile. Teacher visibility is governed by assigned-teacher permissions.</p></div></section>'+
+   '<div class="admin-student-form-alert" id="adminStudentFormAlert" role="alert"></div>'+
+   '<div class="admin-student-form-actions"><button class="action" type="button" onclick="cancelAdminStudentForm()">Cancel</button><button class="action gold" type="submit">'+(editing?'Save changes':'Create student')+'</button></div>'+
+   '<p class="admin-student-form-foot">Enrolments are not created or changed here. Use the separate Enrolment workflow (A05). Save is explicit; leaving this form without saving discards the draft.</p>'+
+  '</form></section>';
+ document.querySelector('[data-admin-form="guardianEnabled"]').addEventListener('change',e=>{adminStudentFormDraft.guardianEnabled=e.target.checked;document.getElementById('adminGuardianPanel').hidden=!e.target.checked;});
+ document.querySelectorAll('[data-admin-guardian="primary"]').forEach(el=>el.addEventListener('change',()=>{if(el.checked)document.querySelectorAll('[data-admin-guardian="primary"]').forEach(other=>{if(other!==el)other.checked=false})}));
+}
+function addAdminGuardianDraft(){
+ captureAdminStudentForm();
+ adminStudentFormDraft.guardians.push({guardianId:'',name:'',relationship:'',phone:'',whatsapp:'',email:'',primary:adminStudentFormDraft.guardians.length===0});
+ renderAdminStudentForm();
+ const phones=document.querySelectorAll('[data-admin-guardian="phone"]');phones[phones.length-1]?.focus();
+}
+function removeAdminGuardianDraft(index){
+ captureAdminStudentForm();adminStudentFormDraft.guardians.splice(index,1);renderAdminStudentForm();
+}
+function cancelAdminStudentForm(){adminStudentFormDraft=null;adminStudentFormId='';goAdmin('students')}
+function adminNextStudentId(){
+ return 'STU-'+String(adminStudents.reduce((max,st)=>Math.max(max,Number(String(st.id).replace(/^STU-/,'')||0)),0)+1).padStart(4,'0');
+}
+function adminNextGuardianId(){
+ const nums=adminGuardians.map(g=>Number(String(g.id).replace(/^GRD-/,'')||0)).filter(Number.isFinite);
+ return 'GRD-'+String(Math.max(0,...nums)+1).padStart(4,'0');
+}
+function showAdminStudentFormError(message,selector){
+ const box=document.getElementById('adminStudentFormAlert');box.textContent=message;box.classList.add('show');if(selector)document.querySelector(selector)?.focus();
+}
+function saveAdminStudentForm(event){
+ event.preventDefault();captureAdminStudentForm();const d=adminStudentFormDraft;
+ if(!d.name){showAdminStudentFormError('Student name is required.','[data-admin-form="name"]');return}
+ const n=new Date(),today=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+ if(d.dob&&d.dob>today){showAdminStudentFormError('Date of birth cannot be in the future.','[data-admin-form="dob"]');return}
+ if(d.photoUrl){try{const u=new URL(d.photoUrl);if(!['http:','https:'].includes(u.protocol))throw new Error('scheme')}catch(e){showAdminStudentFormError('Enter a valid http or https photo URL.','[data-admin-form="photoUrl"]');return}}
+ if(d.guardianEnabled){
+  if(!d.guardians.length){showAdminStudentFormError('Add at least one guardian, or turn off the guardian information option.','[data-admin-form="guardianEnabled"]');return}
+  const missing=d.guardians.findIndex(g=>!g.phone.trim());if(missing>=0){showAdminStudentFormError('Every linked guardian must have a phone number.','[data-admin-guardian="phone"][data-guardian-index="'+missing+'"]');return}
+  const invalid=d.guardians.findIndex(g=>g.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.email));if(invalid>=0){showAdminStudentFormError('Check the guardian email address.','[data-admin-guardian="email"][data-guardian-index="'+invalid+'"]');return}
+ }
+ const oldStudents=JSON.stringify(adminStudents),oldGuardians=JSON.stringify(adminGuardians),oldAudit=JSON.stringify(adminDirectoryAudit);
+ let student=adminStudentFormMode==='edit'?adminStudents.find(st=>st.id===adminStudentFormId):null;
+ if(adminStudentFormMode==='edit'&&!student){showAdminStudentFormError('This student record no longer exists. Return to the directory.');return}
+ if(!student){student={id:adminNextStudentId(),status:'Active',archived:false,enrolments:[],guardianLinks:[]};adminStudents.push(student)}
+ Object.assign(student,{name:d.name,dob:d.dob,studentPhone:d.studentPhone,address:d.address,school:d.school,schoolClass:d.schoolClass,photoUrl:d.photoUrl,status:d.status,additionalNotes:d.additionalNotes});
+ if(d.guardianEnabled){
+  const links=[];
+  d.guardians.forEach(g=>{
+   let master=g.guardianId?adminGuardians.find(item=>item.id===g.guardianId):null;
+   if(!master){master={id:adminNextGuardianId(),name:'',phone:'',whatsapp:'',email:''};adminGuardians.push(master)}
+   Object.assign(master,{name:g.name,phone:g.phone,whatsapp:g.whatsapp,email:g.email});
+   links.push({guardianId:master.id,relationship:g.relationship,primary:!!g.primary});
+  });
+  student.guardianEnabled=true;student.guardianLinks=links;student.guardianCount=links.length;
+ }else if(adminStudentFormMode==='create'){student.guardianEnabled=false;student.guardianLinks=[];student.guardianCount=0}
+ else{student.guardianEnabled=false;student.guardianLinks=student.guardianLinks||[];student.guardianCount=student.guardianLinks.length}
+ const created=adminStudentFormMode==='create',action=created?'Created student':'Updated student';
+ adminDirectoryAudit.unshift({action,studentId:student.id,studentName:student.name,actor:'Administrator (demo)',at:new Date().toISOString()});adminDirectoryAudit=adminDirectoryAudit.slice(0,250);
+ if(!persistAdminStudents()){adminStudents=JSON.parse(oldStudents);adminGuardians=JSON.parse(oldGuardians);adminDirectoryAudit=JSON.parse(oldAudit);showAdminStudentFormError('The browser could not save these changes. Your form is still open; try again.');return}
+ const savedName=student.name,savedId=student.id;adminStudentFormDraft=null;adminStudentFormId='';adminStudentQuery='';adminStudentSubject='All';adminStudentStatus='All';
+ goAdmin('students');toast((created?'Created ':'Updated ')+savedName+' · '+savedId);
 }
 function askArchiveAdminStudent(id){
  const st=adminStudents.find(x=>x.id===id);if(!st||st.archived)return;pendingAdminArchiveId=id;
