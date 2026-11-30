@@ -4,7 +4,7 @@
 **Current repository:** https://github.com/steph1420/Celestial-Music-Classes  
 **Branch:** `main`  
 **Project stage:** UX screen-by-screen prototyping and approval  
-**Current screen:** A02 Administrator Student Directory — interactive prototype in `prototype/class-register.html`; awaiting review
+**Current screen:** A03 Administrator Student Create/Edit — interactive prototype in `prototype/class-register.html`; awaiting review
 
 ## 1. Immediate status
 
@@ -33,7 +33,9 @@ T05 v1 remains preserved as a historical locked baseline. The current locked ver
 - `prototype/class-register.html` — existing Celestial app; includes teacher T01/T10 and administrator A01 as workspace-specific routes.
 - `docs/locked-teacher-profile-preferences-t10.md` — approved T10 specification.
 - `docs/locked-admin-school-overview-a01.md` — approved A01 specification.
-- `docs/a02-student-directory-review.md` — A02 review specification.
+- `docs/locked-admin-student-directory-a02.md` — approved A02 specification.
+- `docs/a02-student-directory-review.md` — superseded A02 review notes.
+- `docs/a03-student-create-edit-review.md` — A03 review specification.
 - `docs/locked-lesson-detail-t09.md` — T09 locked specification.
 - `docs/locked-class-register.md` — locked Class Register specification.
 - `docs/locked-lesson-notes-panel.md` — locked pop-up decision.
@@ -81,24 +83,27 @@ The user said the existing pop-up is perfect and there is no need to reinvent th
 
 The user tested v1.2 and said: **“Looks perfect!”** Treat it as approved and locked.
 
-## 6. Current task — A02 Administrator Student Directory
+## 6. Current task — A03 Administrator Student Create/Edit
 
-A01 School Overview is approved and locked. It remains available at `?workspace=admin`.
+A01 School Overview and A02 Student Directory are approved and locked. A02 is available at `?workspace=admin&view=students`.
 
-A02 is integrated into the same existing Celestial app shell in `prototype/class-register.html`; direct preview route: `?workspace=admin&view=students`.
-- One row per permanent Student_ID, even if the student has multiple subject/teacher enrolments.
-- Search by student name, ID, school or class.
-- Subject filters: All, Piano, Vocals and Guitar.
-- Status filters: Active (default), Inactive, Archived and All.
-- Row selection/View opens a compact A02 Student Summary; full administrator profile is a separate planned A04 screen.
-- Add student creates a base Student record; it does not create an enrolment. The full create/edit UX remains A03.
-- Archive requires explicit confirmation and retains the record and its enrolments/history. Restore is available from Archived.
-- DATA-01 guardian requirement for minors remains unresolved; do not make guardian contact mandatory.
-- All sample data and mutations are browser-local demonstration data, not live school records or backend-connected.
-- Obtain explicit user approval before locking.
-- Specification: `docs/a02-student-directory-review.md`.
+A03 is integrated into the same Celestial app shell in `prototype/class-register.html`.
+- Create route: `?workspace=admin&view=student-form`.
+- Edit route: `?workspace=admin&view=student-form&studentId=STU-0001` (replace with the selected permanent ID).
+- A02 Add student and Edit actions open A03.
+- Full-page form sections: Personal Details, Parent / Guardian information and Additional Notes.
+- Student_ID is generated on Create and immutable on Edit.
+- Guardian section is optional because DATA-01 remains unresolved. If enabled, at least one guardian is required and each linked guardian must have a phone number; other guardian fields are optional.
+- Guardian contact fields are shared at Guardian-record level; student relationship/primary flag belongs to the link. Removing a link does not delete the shared Guardian record.
+- Turning guardian information off hides it but preserves existing links/contact records.
+- Enrolments remain separate in A05. Do not create enrolments when saving A03.
+- Active/Inactive is record status; archive remains an A02 lifecycle action.
+- Save is explicit, Cancel discards the draft; both appear at the end of the form.
+- Sample data and changes are browser-local only. No backend, production permissions or sync.
+- Review and obtain explicit approval before locking.
+- Specification: `docs/a03-student-create-edit-review.md`.
 
-A03 Student Create/Edit is the next administrator screen after A02 approval. A04 is the full administrator Student Profile.
+A04 Administrator Student Profile follows after A03 approval.
 
 ## 6A. Navigation stability baseline — 28 November 2026
 
@@ -155,4 +160,4 @@ See `docs/OPEN_DECISIONS.md`. Especially authentication/deployment identity, tim
 
 ## 10. Handoff prompt
 
-Continue Celestial from this repository and these documents. Class Register v1.3, Lesson Notes pop-up, History v1.2, T05 Student Directory v1.2, T06 Student Profile v2 and T09 Lesson Detail / Edit are approved and locked. Continue by reviewing A02 Administrator Student Directory in `prototype/class-register.html` at `?workspace=admin&view=students`. A01 School Overview is approved and locked. T10 Profile & Preferences is approved and locked; T01 Home / Today works on the user's device and is accepted for now. This is the exact teacher app shell from the user's screenshots. Extend it; do not replace it with another app. Preserve all locked screens. Do not start production coding yet.
+Continue Celestial from this repository and these documents. Class Register v1.3, Lesson Notes pop-up, History v1.2, T05 Student Directory v1.2, T06 Student Profile v2 and T09 Lesson Detail / Edit are approved and locked. Continue by reviewing A03 Administrator Student Create/Edit in `prototype/class-register.html` at `?workspace=admin&view=student-form`. A01 School Overview and A02 Student Directory are approved and locked. T10 Profile & Preferences is approved and locked; T01 Home / Today works on the user's device and is accepted for now. This is the exact teacher app shell from the user's screenshots. Extend it; do not replace it with another app. Preserve all locked screens. Do not start production coding yet.
