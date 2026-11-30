@@ -314,6 +314,58 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:backgr
  .admin-dir-form .full{grid-column:1}
 }
 
+
+/* A03 Administrator Student Create/Edit — full-page form in the shared Celestial shell */
+.admin-student-form-page{display:flex;flex-direction:column;gap:15px;max-width:780px}
+.admin-student-form-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.admin-student-form-kicker{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.admin-student-form-title{font:28px/1.15 Georgia,serif;letter-spacing:-.3px;margin:5px 0;color:var(--ink)}
+.admin-student-form-subtitle{font-size:12px;color:var(--muted);margin:0}
+.admin-student-form-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:17px;box-shadow:var(--shadow)}
+.admin-student-form-cardhead{margin-bottom:14px}
+.admin-student-form-cardhead h2{font:19px Georgia,serif;margin:0 0 4px;color:var(--ink)}
+.admin-student-form-cardhead p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}
+.admin-student-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.admin-student-form-field{min-width:0}
+.admin-student-form-field.full{grid-column:1/-1}
+.admin-student-form-field label{display:block;font-size:9px;letter-spacing:.045em;font-weight:750;color:var(--muted);margin-bottom:6px}
+.admin-student-form-field input,.admin-student-form-field textarea,.admin-student-form-field select{width:100%;min-height:43px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--ink);padding:10px 11px;font:12px/1.4 inherit;outline:none}
+.admin-student-form-field textarea{min-height:90px;resize:vertical}
+.admin-student-form-field input:focus,.admin-student-form-field textarea:focus,.admin-student-form-field select:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 16%,transparent)}
+.admin-student-form-field input[readonly]{opacity:.72}
+.admin-student-form-help{font-size:9px;color:var(--muted);line-height:1.5;margin:5px 0 0}
+.admin-student-form-id{display:inline-flex;border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:8px 10px;font-size:11px;font-weight:750;color:var(--muted)}
+.admin-guardian-toggle{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.admin-guardian-toggle input{width:18px;height:18px;accent-color:var(--gold);flex:none;margin:1px 0 0}
+.admin-guardian-toggle strong{display:block;font-size:11px;color:var(--ink)}
+.admin-guardian-toggle small{display:block;font-size:9px;color:var(--muted);margin-top:4px;line-height:1.45}
+.admin-guardian-panel{margin-top:13px}
+.admin-guardian-panel[hidden]{display:none!important}
+.admin-guardian-notice{font-size:9px;line-height:1.5;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:10px 11px;border-radius:9px;margin-bottom:12px}
+.admin-guardian-card{border:1px solid var(--line);border-radius:11px;padding:13px;margin-top:10px}
+.admin-guardian-cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.admin-guardian-cardhead strong{font-size:11px}
+.admin-guardian-shared{font-size:9px;color:var(--amber);margin-top:4px;line-height:1.4}
+.admin-guardian-remove{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface2);color:var(--muted);font-size:9px}
+.admin-guardian-primary{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--muted);margin-top:10px}
+.admin-guardian-primary input{accent-color:var(--gold)}
+.admin-guardian-add{margin-top:11px}
+.admin-student-form-actions{display:flex;justify-content:flex-end;gap:9px;padding:4px 0 18px}
+.admin-student-form-actions .action{min-width:100px}
+.admin-student-form-alert{display:none;padding:10px 12px;border:1px solid var(--red);background:var(--red-bg);border-radius:9px;color:var(--red);font-size:10px;line-height:1.45;margin-bottom:12px}
+.admin-student-form-alert.show{display:block}
+.admin-student-form-foot{font-size:9px;color:var(--muted);line-height:1.5;margin:0}
+@media(max-width:620px){
+ .admin-student-form-page{gap:12px}
+ .admin-student-form-heading{flex-direction:column}
+ .admin-student-form-title{font-size:25px}
+ .admin-student-form-card{padding:14px}
+ .admin-student-form-grid{grid-template-columns:1fr;gap:11px}
+ .admin-student-form-field.full{grid-column:1}
+ .admin-student-form-actions{padding-bottom:24px}
+ .admin-student-form-actions .action{flex:1;min-height:44px}
+}
+
 </style></head><body><div class="app" id="app"><header class="topbar"><button class="icon" aria-label="Open menu" onclick="toggleMenu()">☰</button><div class="brand">Celestial</div><div class="top-divider"></div><div class="top-title" id="topTitle">Class Register</div><div class="spacer"></div><span class="saved" id="saveState">✓ Saved</span><button class="icon" id="undoBtn" title="Undo register change" onclick="undo()">↶</button><button class="icon" id="redoBtn" title="Redo register change" onclick="redo()">↷</button><button class="icon theme-toggle" id="themeBtn" title="Switch theme" onclick="cycleTheme()">☾</button></header><main class="layout"><div id="screen" class="page"></div></main><div class="bulkbar" id="bulkbar"></div><button class="fab" id="fab" onclick="addStudent()" aria-label="Add student">＋</button><div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><section class="modal" id="modal"></section></div><div class="menu" id="menu" onclick="if(event.target===this)toggleMenu()"><aside class="drawer"><div class="brand">Celestial</div><button class="navitem" data-nav="today" onclick="go('today')">⌂ &nbsp; Today</button><button class="navitem" data-nav="register" onclick="go('register')">▤ &nbsp; Class Register</button><button class="navitem" data-nav="students" onclick="go('students')">♙ &nbsp; My Students</button><button class="navitem" data-nav="history" onclick="go('history')">◷ &nbsp; History</button><button class="navitem" data-nav="preferences" onclick="go('preferences')">⚙ &nbsp; Account & Preferences</button></aside></div><div class="toast" id="toast"></div></div>
 <script>
 const KEY='celestial-register-v2';const initial={theme:'light',teacher:'Stephen Lakra',subject:'Piano',date:'2026-11-27',students:[{id:1,name:'Aarav Sharma',subject:'Piano',status:'Present',topic:'C major scale and broken chords',homework:'Practise hands separately, 10 minutes daily.',remarks:'Good progress with finger positioning.'},{id:2,name:'Ananya Das',subject:'Piano',status:'Present',topic:'',homework:'',remarks:''},{id:3,name:'Misha Singh',subject:'Piano',status:'Unmarked',topic:'',homework:'',remarks:''},{id:4,name:'Rohan Kumar',subject:'Piano',status:'Unmarked',topic:'',homework:'',remarks:''},{id:5,name:'Ishita Roy',subject:'Vocals',status:'Unmarked',topic:'',homework:'',remarks:''}],audit:[]};let state=load(),registerUndo=[],registerRedo=[],generalUndo=[],generalRedo=[],navStack=['register'],selected=new Set(),selectMode=false,longTimer=null,longTriggered=false,clipboard=null,currentStudent=null,toastTimer=null,themePref=state.theme||'light';function load(){try{return {...structuredClone(initial),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return structuredClone(initial)}}function persist(){document.getElementById('saveState').textContent='Saving…';localStorage.setItem(KEY,JSON.stringify(state));setTimeout(()=>document.getElementById('saveState').textContent='✓ Saved',180)}function snapshot(){return JSON.stringify(state.students)}function commit(label,before){registerUndo.push({label,before,after:snapshot()});if(registerUndo.length>100)registerUndo.shift();registerRedo=[];state.audit.push({label,when:new Date().toLocaleString()});if(state.audit.length>150)state.audit.shift();persist();updateHistoryButtons()}function updateHistoryButtons(){undoBtn.disabled=!registerUndo.length;redoBtn.disabled=!registerRedo.length}function undo(){if(!registerUndo.length)return;let x=registerUndo.pop();registerRedo.push({label:x.label,before:x.before,after:snapshot()});state.students=JSON.parse(x.before);persist();render();toast('Undid: '+x.label);updateHistoryButtons()}function redo(){if(!registerRedo.length)return;let x=registerRedo.pop();registerUndo.push({label:x.label,before:snapshot(),after:x.after});state.students=JSON.parse(x.after);persist();render();toast('Redid: '+x.label);updateHistoryButtons()}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function initials(n){return n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1900)}function applyTheme(){document.documentElement.dataset.theme=themePref==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):themePref;themeBtn.textContent=themePref==='dark'?'☀':themePref==='light'?'☾':'◐';document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}function cycleTheme(){themePref=themePref==='light'?'dark':themePref==='dark'?'system':'light';state.theme=themePref;persist();applyTheme();toast('Theme: '+themePref[0].toUpperCase()+themePref.slice(1))}function count(s){return state.students.filter(x=>x.subject===state.subject&&x.status===s).length}function visible(){return state.students.filter(x=>x.subject===state.subject)}function render(){setActiveNav('register');applyTheme();let rows=visible();let html=`<section class="class-meta"><div class="fieldbox"><label>Subject</label><select aria-label="Subject" onchange="state.subject=this.value;selected.clear();selectMode=false;persist();render()"><option ${state.subject==='Piano'?'selected':''}>Piano</option><option ${state.subject==='Vocals'?'selected':''}>Vocals</option><option ${state.subject==='Guitar'?'selected':''}>Guitar</option></select></div><div class="fieldbox"><label>Class date</label><input class="date-input" aria-label="Class date" type="date" value="${state.date}" onchange="state.date=this.value;persist();render()"></div></section><section class="summary"><div class="stat present">${count('Present')} Present</div><div class="stat absent">${count('Absent')} Absent</div><div class="stat leave">${count('Leave')} Leave</div><div class="stat unmarked">${count('Unmarked')} Unmarked</div></section><div class="list-head"><strong>${rows.length} students</strong><span class="hint">${selectMode?'Tap students to select':'Press and hold to select multiple'}</span></div><div class="student-list ${selectMode?'selecting':''}" id="studentList">${rows.map(s=>`<article class="student ${selected.has(s.id)?'selected':''}" data-id="${s.id}" onpointerdown="pointerDown(event,${s.id})" onpointerup="pointerUp()" onpointerleave="pointerCancel()" onpointercancel="pointerCancel()" onclick="rowClick(event,${s.id})"><div class="check">${selected.has(s.id)?'✓':''}</div><div class="student-info"><div class="student-name">${esc(s.name)}</div><div class="student-sub">${s.topic?esc(s.topic):'Lesson details not added'}</div></div><div class="quick-attendance" role="group" aria-label="Quick attendance for ${esc(s.name)}"><button class="quick-mark ${s.status==='Present'?'is-present':''}" aria-label="Mark ${esc(s.name)} present" aria-pressed="${s.status==='Present'}" onclick="event.stopPropagation();changeStatus(${s.id},'Present')">P</button><button class="quick-mark ${s.status==='Absent'?'is-absent':''}" aria-label="Mark ${esc(s.name)} absent" aria-pressed="${s.status==='Absent'}" onclick="event.stopPropagation();changeStatus(${s.id},'Absent')">A</button></div><span class="arrow">›</span></article>`).join('')||'<div class="empty">No students for this subject.</div>'}</div>`;document.getElementById('screen').innerHTML=html;topTitle.textContent=({register:'Class Register',students:'My Students',history:'History',preferences:'Account & Preferences'})[navStack.at(-1)]||'Class Register';fab.style.display=navStack.at(-1)==='register'?'block':'none';updateHistoryButtons();renderBulk()}let page='register';function openAppPage(page, studentId){
@@ -366,14 +418,45 @@ const ADMIN_STUDENT_SEED=[
  {id:'STU-0007',name:'Tara Dutta',dob:'2015-01-20',address:'Lalpur, Ranchi',studentPhone:'',school:'St. Anthony’s School',schoolClass:'Class V',status:'Active',archived:false,guardianCount:0,enrolments:[{subject:'Piano',teacher:'Stephen',status:'Active'},{subject:'Vocals',teacher:'Mrs. Meera',status:'Active'}]},
  {id:'STU-0008',name:'Vivaan Roy',dob:'2012-09-03',address:'Morabadi, Ranchi',studentPhone:'',school:'Delhi Public School',schoolClass:'Class VIII',status:'Active',archived:false,guardianCount:0,enrolments:[{subject:'Guitar',teacher:'Stephen',status:'Active'}]}
 ];
-function loadAdminStudents(){
- try{const saved=JSON.parse(localStorage.getItem(ADMIN_STUDENT_KEY)||'null');if(saved&&Array.isArray(saved.students))return saved.students}catch(e){}
- return JSON.parse(JSON.stringify(ADMIN_STUDENT_SEED));
+const ADMIN_GUARDIAN_KEY='celestial-admin-guardians-v1-demo';
+const ADMIN_DIRECTORY_STORE_KEY='celestial-admin-directory-v2-demo';
+const ADMIN_GUARDIAN_SEED=[
+ {id:'g1',name:'Sanjay Das',phone:'+91 98765 43210',whatsapp:'+91 98765 43210',email:'sanjay.das@example.com'},
+ {id:'g2',name:'Madhuri Das',phone:'+91 98765 43211',whatsapp:'',email:''}
+];
+function loadAdminDirectoryData(){
+ let stored=null;
+ try{stored=JSON.parse(localStorage.getItem(ADMIN_DIRECTORY_STORE_KEY)||'null')}catch(e){}
+ let students=Array.isArray(stored?.students)?stored.students:null;
+ let guardians=Array.isArray(stored?.guardians)?stored.guardians:null;
+ let audit=Array.isArray(stored?.audit)?stored.audit:[];
+ if(!students){
+  try{const legacy=JSON.parse(localStorage.getItem(ADMIN_STUDENT_KEY)||'null');if(Array.isArray(legacy?.students))students=legacy.students}catch(e){}
+ }
+ if(!guardians){
+  try{const legacy=JSON.parse(localStorage.getItem(ADMIN_GUARDIAN_KEY)||'null');if(Array.isArray(legacy?.guardians))guardians=legacy.guardians}catch(e){}
+ }
+ if(!students)students=JSON.parse(JSON.stringify(ADMIN_STUDENT_SEED));
+ if(!guardians)guardians=JSON.parse(JSON.stringify(ADMIN_GUARDIAN_SEED));
+ students=students.map(st=>{
+  const legacyLinks=st.id==='STU-0002'&&Number(st.guardianCount||0)>0?[{guardianId:'g1',relationship:'Father',primary:true},{guardianId:'g2',relationship:'Mother',primary:false}]:[];
+  const links=Array.isArray(st.guardianLinks)?st.guardianLinks:legacyLinks;
+  return {...st,guardianEnabled:typeof st.guardianEnabled==='boolean'?st.guardianEnabled:links.length>0,guardianLinks:links,guardianCount:links.length,photoUrl:st.photoUrl||'',additionalNotes:st.additionalNotes||''};
+ });
+ return {students,guardians,audit};
 }
-let adminStudents=loadAdminStudents(),adminStudentQuery='',adminStudentSubject='All',adminStudentStatus='Active',pendingAdminArchiveId='',currentAdminStudentModalId='';
+const adminDirectoryData=loadAdminDirectoryData();
+let adminStudents=adminDirectoryData.students,adminGuardians=adminDirectoryData.guardians,adminDirectoryAudit=adminDirectoryData.audit;
+let adminStudentQuery='',adminStudentSubject='All',adminStudentStatus='Active',pendingAdminArchiveId='',currentAdminStudentModalId='';
+let adminStudentFormDraft=null,adminStudentFormMode='create',adminStudentFormId='';
 function persistAdminStudents(){
- try{localStorage.setItem(ADMIN_STUDENT_KEY,JSON.stringify({students:adminStudents}));toast('Saved in this browser only')}
- catch(e){toast('Browser storage unavailable. Changes may not persist.')}
+ try{
+  const payload={students:adminStudents,guardians:adminGuardians,audit:adminDirectoryAudit};
+  localStorage.setItem(ADMIN_DIRECTORY_STORE_KEY,JSON.stringify(payload));
+  localStorage.setItem(ADMIN_STUDENT_KEY,JSON.stringify({students:adminStudents}));
+  localStorage.setItem(ADMIN_GUARDIAN_KEY,JSON.stringify({guardians:adminGuardians}));
+  toast('Saved in this browser only');return true;
+ }catch(e){toast('Browser storage unavailable. Changes may not persist.');return false}
 }
 function goAdmin(view){
  if(!['overview','students'].includes(view))return;
