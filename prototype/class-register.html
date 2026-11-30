@@ -329,7 +329,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:backgr
 .admin-student-form-field{min-width:0}
 .admin-student-form-field.full{grid-column:1/-1}
 .admin-student-form-field label{display:block;font-size:9px;letter-spacing:.045em;font-weight:750;color:var(--muted);margin-bottom:6px}
-.admin-student-form-field input,.admin-student-form-field textarea,.admin-student-form-field select{width:100%;min-height:43px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--ink);padding:10px 11px;font:12px/1.4 inherit;outline:none}
+.admin-student-form-field input,.admin-student-form-field textarea,.admin-student-form-field select{width:100%;min-height:43px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--ink);padding:10px 11px;font:inherit;font-size:12px;line-height:1.4;outline:none}
 .admin-student-form-field textarea{min-height:90px;resize:vertical}
 .admin-student-form-field input:focus,.admin-student-form-field textarea:focus,.admin-student-form-field select:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 16%,transparent)}
 .admin-student-form-field input[readonly]{opacity:.72}
@@ -453,8 +453,6 @@ function persistAdminStudents(){
  try{
   const payload={students:adminStudents,guardians:adminGuardians,audit:adminDirectoryAudit};
   localStorage.setItem(ADMIN_DIRECTORY_STORE_KEY,JSON.stringify(payload));
-  localStorage.setItem(ADMIN_STUDENT_KEY,JSON.stringify({students:adminStudents}));
-  localStorage.setItem(ADMIN_GUARDIAN_KEY,JSON.stringify({guardians:adminGuardians}));
   toast('Saved in this browser only');return true;
  }catch(e){toast('Browser storage unavailable. Changes may not persist.');return false}
 }
