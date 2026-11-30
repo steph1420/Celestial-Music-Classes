@@ -1,8 +1,8 @@
 # Celestial — Build Tracker
 
-**Last updated:** 29 November 2026  
+**Last updated:** 30 November 2026  
 **Current phase:** UX design + interactive prototype approval  
-**Next item:** A03 — Student Create/Edit
+**Next item:** A04 — Administrator Student Profile
 
 Legend: ✅ complete/approved · 🔒 approved and locked · 🟡 in progress · ⬜ not started · ⏸ blocked by policy/decision
 
@@ -47,8 +47,8 @@ Notes:
 |---|---|---|---|
 | A01 | School overview | 🔒 | Approved and locked. Operational overview, sessions, attention queue and recent activity; illustrative/read-only. See `docs/locked-admin-school-overview-a01.md` |
 | A02 | Student directory | 🔒 | Approved and locked. One row per Student_ID, search/filters, summary, A03 create/edit entry points, archive/restore. See `docs/locked-admin-student-directory-a02.md` |
-| A03 | Student create/edit | 🟡 | Full-page Create/Edit form integrated at `?workspace=admin&view=student-form`; personal details, optional guardian links, Additional Notes, immutable Student_ID, explicit Save/Cancel. Await review |
-| A04 | Student profile | ⬜ | Overview, guardians, enrolments, lessons, attendance, fees, invoices, payments, changes |
+| A03 | Student create/edit | 🔒 | Approved and locked. Full-page create/edit, personal details, optional shared Guardian links, Additional Notes, immutable Student_ID, explicit Save/Cancel. See `docs/locked-admin-student-create-edit-a03.md` |
+| A04 | Student profile | 🟡 | Integrated at `?workspace=admin&view=student-profile&studentId=...`; overview, guardians, enrolments, current learning/attendance snapshot, finance empty states and local changes. Await review |
 | A05 | Enrolment editor | ⬜ | Create, Change Teacher, end/re-enrol and fee mode |
 | A06 | Teacher directory/profile | ⬜ | Teacher records and app-user association |
 | A07 | Subject catalogue | ⬜ | Create/edit/archive |
@@ -78,8 +78,10 @@ Notes:
 | A01 School Overview review notes | `docs/a01-school-overview-review.md` | ✅ Superseded by locked specification |
 | A02 Student Directory locked specification | `docs/locked-admin-student-directory-a02.md` | 🔒 Approved and committed |
 | A02 Student Directory review specification | `docs/a02-student-directory-review.md` | ✅ Superseded by locked specification |
-| A03 Student Create/Edit review specification | `docs/a03-student-create-edit-review.md` | 🟡 Awaiting approval |
-| Existing Celestial app: Teacher T01/T10 + Admin A01/A02/A03 | `prototype/class-register.html` | T01 accepted for now; T10/A01/A02 locked; A03 under review |
+| A03 Student Create/Edit locked specification | `docs/locked-admin-student-create-edit-a03.md` | 🔒 Approved and committed |
+| A03 Student Create/Edit review specification | `docs/a03-student-create-edit-review.md` | ✅ Superseded by locked specification |
+| A04 Student Profile review specification | `docs/a04-student-profile-review.md` | 🟡 Awaiting approval |
+| Existing Celestial app: Teacher T01/T10 + Admin A01/A02/A03/A04 | `prototype/class-register.html` | T01 accepted for now; T10/A01/A02/A03 locked; A04 under review |
 | Teacher Student Directory prototype | `prototype/teacher-student-directory-v1.html` | 🔒 v1 approved and committed |
 | Teacher Student Directory v1.1 | `prototype/teacher-student-directory-v1.1.html` | ⏸ Superseded by v1.2 |
 | Teacher Student Directory v1.2 | `prototype/teacher-student-directory-v1.2.html` | 🔒 Approved and locked |
@@ -121,6 +123,6 @@ Notes:
 
 ## 6. Navigation stability checkpoint (28 November 2026)\n\n- All teacher pages now use the same drawer order: Today, Class Register, My Students, History, Account & Preferences.\n- Canonical routes: Today and Class Register are views inside the main teacher app; My Students, History and Student Profile use their matching approved pages.\n- GitHub Pages entry point now opens the actual teacher app/Class Register, not the Student Directory.\n- Automated JavaScript syntax and navigation-contract checks passed in GitHub Actions run `46214193019`. Browser test also confirmed Today/Register content switching, drawer routes, Preferences rendering and zero runtime exceptions.\n- Local preview must be distributed as a complete same-folder package; opening a single isolated HTML file cannot provide all cross-screen links.\n\n## 7. Next actions
 
-1. Review A03 Student Create/Edit at `?workspace=admin&view=student-form` inside `prototype/class-register.html`; test create, edit, guardian links, validation, Save and Cancel. Lock only after explicit approval.
-2. Continue with A04 Administrator Student Profile after A03 approval. Keep T02/T04 reconciled with the approved Register/History workflows; do not create redundant teacher screens.
+1. Review A04 Administrator Student Profile at `?workspace=admin&view=student-profile&studentId=STU-0002` inside `prototype/class-register.html`; inspect each section and verify the A02 summary → full profile route. Lock only after explicit approval.
+2. Continue with A05 Enrolment Editor after A04 approval. Keep T02/T04 reconciled with the approved Register/History workflows; do not create redundant teacher screens.
 3. Complete remaining administrator UX before production implementation is considered.
