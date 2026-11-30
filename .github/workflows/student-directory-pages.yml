@@ -118,7 +118,7 @@ jobs:
           assert 'function adminStudentMatches(st)' in register, 'A02 search/filter matching is missing'
           for text in ['Search by student name, ID or school', 'data-admin-student-subject', 'data-admin-student-status', 'function openAdminAddStudent()', 'function openAdminStudentForm(id,skipRoute)', 'function askArchiveAdminStudent(id)', 'function restoreAdminStudent(id)', 'One student, one permanent record.']:
               assert text in register, f'A02 is missing required behaviour: {text}'
-          assert 'function persistAdminStudents()' in register and 'localStorage.setItem(ADMIN_STUDENT_KEY' in register, 'A02 demo changes are not persisted locally'
+          assert 'function persistAdminStudents()' in register and 'localStorage.setItem(ADMIN_DIRECTORY_STORE_KEY' in register, 'A02/A03 demo changes are not persisted in the canonical local store'
           assert 'st.archived=true;st.archivedAt=' in register and 'delete st.archivedAt' in register, 'A02 archive must preserve and restore records'
           assert 'data-nav="admin-students"' in register, 'A02 is not added to the administrator drawer'
           assert register.count("id:'STU-000") >= 8, 'A02 sample records are incomplete'
