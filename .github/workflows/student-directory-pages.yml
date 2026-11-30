@@ -141,6 +141,20 @@ jobs:
           assert 'function cancelAdminStudentForm()' in register and "goAdmin('students')" in register, 'A03 Cancel must return to the directory'
           assert 'data-admin-form="guardianEnabled"' in register and 'data-admin-guardian="phone"' in register, 'A03 guardian visibility/phone inputs are missing'
           print('A03 full-page create/edit, guardian linking, validation, stable IDs and navigation checks OK')
+          assert "requestedView==='student-profile'" in register, 'A04 direct profile route is missing'
+          assert "'student-profile'].includes(view)" in register, 'A04 route controller does not accept student-profile'
+          assert 'function renderAdminStudentProfile()' in register, 'A04 Student Profile renderer is missing'
+          assert 'function openAdminStudentProfile(id)' in register, 'A04 profile navigation action is missing'
+          assert 'Full profile' in register and 'openAdminStudentProfile(currentAdminStudentModalId)' in register, 'A02 summary does not open the full A04 profile'
+          for section in ['Overview', 'Guardians', 'Enrolments', 'Learning', 'Attendance', 'Finance', 'Changes']:
+              assert "['"+section.lower()+"','"+section+"']" in register, f'A04 profile navigation is missing: {section}'
+          assert 'No other student profile has been opened.' in register, 'A04 unknown Student_ID must not fall back to another record'
+          assert 'Unmarked is not treated as Present.' in register, 'A04 must preserve attendance status semantics'
+          assert 'Financial data is not connected to this prototype.' in register, 'A04 must not invent financial balances'
+          assert 'student.guardianEnabled' in register and 'adminGuardians.find(g=>g.id===link.guardianId)' in register, 'A04 guardian links are not resolved from shared Guardian records'
+          assert 'adminDirectoryAudit.filter(e=>e.studentId===student.id)' in register, 'A04 changes must be scoped to the selected student'
+          assert 'A05' in register and 'A12' in register and 'A13' in register and 'A14' in register, 'A04 links/notes to planned related admin workflows are missing'
+          print('A04 profile route, sections, guardian links, attendance semantics and finance empty-state checks OK')
           PY
 
       - name: Prepare preview site
